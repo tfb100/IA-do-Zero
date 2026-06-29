@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fine-Tuning — Módulo 10 | Curso Completo de IA</title>
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --bg-2: #111827;
+    --bg-3: #1a2235;
+    --border: #2a3550;
+    --text: #e4e9f2;
+    --text-dim: #8b95a8;
+    --accent: #7c5cff;
+    --accent-2: #00d4ff;
+    --success: #10b981;
+    --warn: #f59e0b;
+    --error: #ef4444;
+    --code-bg: #0d1424;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: rgba(10, 14, 26, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100; padding: 14px 24px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  nav .logo { font-weight: 700; font-size: 18px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  nav .menu { display: flex; gap: 8px; flex-wrap: wrap; }
+  nav .menu a {
+    color: var(--text-dim); text-decoration: none; font-size: 13px;
+    padding: 6px 12px; border-radius: 6px; transition: all 0.2s;
+  }
+  nav .menu a:hover { color: var(--text); background: var(--bg-3); }
+  nav .menu .current { color: var(--accent-2); background: var(--bg-3); }
+
+  header.hero {
+    padding: 120px 24px 60px;
+    text-align: center;
+    background: radial-gradient(ellipse at top, rgba(124, 92, 255, 0.15), transparent 60%);
+    border-bottom: 1px solid var(--border);
+  }
+  header.hero .tag {
+    display: inline-block; padding: 4px 12px; background: var(--bg-3);
+    border: 1px solid var(--border); border-radius: 20px;
+    font-size: 12px; color: var(--accent-2); margin-bottom: 20px;
+  }
+  header.hero .breadcrumb {
+    font-size: 13px; color: var(--text-dim); margin-bottom: 16px;
+  }
+  header.hero .breadcrumb span { color: var(--accent); }
+  header.hero h1 {
+    font-size: clamp(32px, 5vw, 56px); font-weight: 800;
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 50%, var(--accent-2) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    margin-bottom: 16px; letter-spacing: -1px;
+  }
+  header.hero p { color: var(--text-dim); font-size: 18px; max-width: 700px; margin: 0 auto 24px; }
+  header.hero .chips { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  header.hero .chip {
+    padding: 6px 14px; background: var(--bg-2); border: 1px solid var(--border);
+    border-radius: 20px; font-size: 13px; color: var(--text-dim);
+  }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 40px 24px; }
+  section.module {
+    margin-bottom: 60px; padding: 32px;
+    background: var(--bg-2); border: 1px solid var(--border);
+    border-radius: 16px;
+  }
+  section.module h2 {
+    font-size: 28px; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  section.module h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    border-radius: 8px; font-size: 16px; font-weight: 700; color: #fff;
+  }
+  section.module .subtitle { color: var(--text-dim); margin-bottom: 24px; font-size: 15px; }
+  section.module h3 { font-size: 20px; margin: 28px 0 12px; color: var(--accent-2); }
+  section.module p { margin-bottom: 14px; color: var(--text); }
+  section.module ul { margin: 10px 0 14px 24px; }
+  section.module li { margin-bottom: 6px; color: var(--text); }
+  section.module strong { color: var(--accent-2); }
+
+  .concept-box {
+    background: linear-gradient(135deg, rgba(124, 92, 255, 0.12), rgba(0, 212, 255, 0.08));
+    border: 1px solid var(--accent);
+    border-radius: 14px;
+    padding: 22px 26px;
+    margin: 20px 0 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .concept-box::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  }
+  .concept-box .concept-label {
+    display: inline-block;
+    font-size: 11px; font-weight: 700; letter-spacing: 1px;
+    color: var(--accent-2); text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .concept-box .analogy {
+    font-size: 17px; font-weight: 600; color: var(--text);
+    margin-bottom: 10px; line-height: 1.4;
+  }
+  .concept-box .analogy .emoji { font-size: 22px; margin-right: 8px; }
+  .concept-box .explanation {
+    font-size: 14px; color: var(--text-dim); line-height: 1.6;
+  }
+
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 20px 0; }
+  .card {
+    background: var(--bg-3); border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px; transition: all 0.2s;
+  }
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .card .icon { font-size: 28px; margin-bottom: 8px; }
+  .card h4 { font-size: 16px; margin-bottom: 6px; color: var(--text); }
+  .card p { font-size: 14px; color: var(--text-dim); margin: 0; }
+
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
+  @media (max-width: 700px) { .compare { grid-template-columns: 1fr; } }
+  .compare-box {
+    padding: 16px; border-radius: 10px; border: 1px solid var(--border);
+  }
+  .compare-box.bad { background: rgba(239, 68, 68, 0.08); border-color: rgba(239, 68, 68, 0.3); }
+  .compare-box.good { background: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.3); }
+  .compare-box.neutral { background: rgba(124, 92, 255, 0.08); border-color: rgba(124, 92, 255, 0.3); }
+  .compare-box h5 { margin-bottom: 8px; font-size: 14px; }
+  .compare-box.bad h5 { color: var(--error); }
+  .compare-box.good h5 { color: var(--success); }
+  .compare-box.neutral h5 { color: var(--accent); }
+
+  pre {
+    background: var(--code-bg); border: 1px solid var(--border);
+    border-radius: 10px; padding: 18px; overflow-x: auto;
+    font-family: 'Monaco', 'Consolas', monospace; font-size: 13px;
+    margin: 14px 0; line-height: 1.6;
+  }
+  code { font-family: 'Monaco', 'Consolas', monospace; }
+  .kw { color: #c792ea; }
+  .str { color: #c3e88d; }
+  .num { color: #f78c6c; }
+  .com { color: #546e7a; font-style: italic; }
+  .fn { color: #82aaff; }
+  .var { color: #ffcb6b; }
+
+  table {
+    width: 100%; border-collapse: collapse; margin: 14px 0;
+    background: var(--bg-3); border-radius: 10px; overflow: hidden;
+  }
+  th, td { padding: 12px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px; }
+  th { background: var(--bg); color: var(--accent-2); font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+
+  .tip-box {
+    background: rgba(124, 92, 255, 0.08); border-left: 3px solid var(--accent);
+    padding: 14px 18px; border-radius: 8px; margin: 16px 0;
+    font-size: 14px;
+  }
+  .tip-box.warn { background: rgba(245, 158, 11, 0.08); border-left-color: var(--warn); }
+  .tip-box strong { color: var(--accent); }
+  .tip-box.warn strong { color: var(--warn); }
+
+  .simulator {
+    background: var(--bg-3); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px; margin: 20px 0;
+  }
+  .simulator h4 { margin-bottom: 14px; color: var(--accent-2); }
+  .slider-row { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; flex-wrap: wrap; }
+  .slider-row label { min-width: 140px; font-size: 14px; }
+  .slider-row input[type="range"] { flex: 1; accent-color: var(--accent); min-width: 150px; }
+  .slider-row select, .slider-row input[type="text"] {
+    flex: 1; padding: 10px; background: var(--bg); border: 1px solid var(--border);
+    border-radius: 6px; color: var(--text); font-size: 14px;
+  }
+  .slider-row .value {
+    min-width: 100px; text-align: right; font-family: monospace;
+    background: var(--bg); padding: 4px 10px; border-radius: 6px;
+    color: var(--accent-2); font-weight: 600;
+  }
+
+  /* LORA VIZ */
+  .lora-viz {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 14px 0;
+  }
+  .matrix-container {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 14px 0;
+  }
+  .matrix {
+    display: grid;
+    gap: 1px;
+    background: var(--border);
+    padding: 1px;
+    border-radius: 4px;
+  }
+  .matrix-cell {
+    width: 8px;
+    height: 8px;
+    background: var(--bg-3);
+    transition: all 0.3s;
+  }
+  .matrix-cell.frozen { background: var(--bg-3); }
+  .matrix-cell.trainable { background: var(--accent-2); box-shadow: 0 0 4px var(--accent-2); }
+  .matrix-label {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-top: 8px;
+  }
+  .matrix-operator {
+    font-size: 32px;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* COMPARISON CHART */
+  .comparison-chart {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 14px 0;
+  }
+  .chart-row {
+    display: grid;
+    grid-template-columns: 140px 1fr 80px;
+    gap: 14px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .chart-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .chart-bar {
+    height: 28px;
+    background: var(--bg-3);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+  }
+  .chart-fill {
+    height: 100%;
+    transition: width 0.5s ease;
+    display: flex;
+    align-items: center;
+    padding-left: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+  }
+  .chart-value {
+    font-family: monospace;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: right;
+  }
+
+  /* DATASET PREVIEW */
+  .dataset-preview {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin: 14px 0;
+    font-family: 'Monaco', monospace;
+    font-size: 12px;
+    line-height: 1.6;
+    max-height: 400px;
+    overflow-y: auto;
+  }
+  .dataset-row {
+    padding: 10px;
+    background: var(--bg-3);
+    border-radius: 6px;
+    margin-bottom: 8px;
+    border-left: 3px solid var(--accent);
+  }
+  .dataset-row .field {
+    margin-bottom: 4px;
+  }
+  .dataset-row .field-label {
+    color: var(--accent-2);
+    font-weight: 700;
+  }
+  .dataset-row .field-value {
+    color: var(--text);
+  }
+
+  /* QUIZ */
+  .quiz-q {
+    background: var(--bg-3); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px; margin-bottom: 16px;
+  }
+  .quiz-q .q-text { font-weight: 600; margin-bottom: 12px; font-size: 15px; }
+  .quiz-opt {
+    display: block; padding: 10px 14px; margin-bottom: 6px;
+    background: var(--bg-2); border: 1px solid var(--border);
+    border-radius: 8px; cursor: pointer; transition: all 0.2s;
+    font-size: 14px;
+  }
+  .quiz-opt:hover { border-color: var(--accent); }
+  .quiz-opt.correct { background: rgba(16, 185, 129, 0.15); border-color: var(--success); color: var(--success); }
+  .quiz-opt.wrong { background: rgba(239, 68, 68, 0.15); border-color: var(--error); color: var(--error); }
+  .quiz-feedback { margin-top: 10px; font-size: 13px; color: var(--text-dim); display: none; }
+
+  .next-module {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(0, 212, 255, 0.08));
+    border: 1px solid var(--success);
+    border-radius: 14px;
+    padding: 22px 26px;
+    margin: 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .next-module .nm-icon { font-size: 48px; }
+  .next-module .nm-content { flex: 1; min-width: 240px; }
+  .next-module .nm-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 1px;
+    color: var(--success); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .next-module .nm-title {
+    font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 4px;
+  }
+  .next-module .nm-desc { font-size: 14px; color: var(--text-dim); }
+
+  footer {
+    text-align: center; padding: 40px 24px;
+    border-top: 1px solid var(--border); color: var(--text-dim);
+    font-size: 13px;
+  }
+  footer strong { color: var(--accent-2); }
+
+  html { scroll-behavior: smooth; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><span style="display:inline-flex; align-items:center; gap:8px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00d4ff" /><stop offset="100%" stop-color="#7c5cff" /></linearGradient></defs><path d="M12 2L2 7l10 5 10-5-10-5z" /><path d="M2 17l10 5 10-5" /><path d="M2 12l10 5 10-5" /></svg>IA do Zero</span></div>
+  <div class="menu">
+    <a href="#">Módulo 0-8</a>
+    <a href="#">Módulo 9 · Multimodal</a>
+    <a href="#" class="current">Módulo 10 · Fine-Tuning</a>
+    <a href="#">Módulo 11 · MLOps</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="breadcrumb">Curso Completo de IA · <span>Fase 4: Produção</span> · Módulo 10 de 12</div>
+  <div class="tag">Módulo 10 · Guia Interativo · 2026</div>
+  <h1>Fine-Tuning e Treinamento Próprio</h1>
+  <p>Quando RAG não basta — adaptar o modelo ao seu domínio. LoRA, QLoRA, datasets de treinamento, avaliação de modelos fine-tuned e o poderoso combo RAG + Fine-tuning.</p>
+  <div class="chips">
+    <span class="chip">🎯 Fine-Tuning</span>
+    <span class="chip">⚡ LoRA / QLoRA</span>
+    <span class="chip">📊 Datasets</span>
+    <span class="chip">🔬 Avaliação</span>
+    <span class="chip">🔗 RAG + FT</span>
+  </div>
+</header>
+
+<main>
+
+<!-- MÓDULO 1: O QUE É FINE-TUNING -->
+<section class="module" id="m1">
+  <h2><span class="num">1</span> O que é Fine-Tuning?</h2>
+  <p class="subtitle">Pegar um modelo que já sabe muito e ensiná-lo coisas específicas do seu domínio.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">🎓</span>Fine-tuning é como <strong>contratar um médico formado e treiná-lo na sua especialidade</strong>. Ele já sabe anatomia, fisiologia, farmacologia — mas precisa aprender os protocolos específicos do seu hospital, seus prontuários, suas particularidades.</div>
+    <div class="explanation">
+      Um LLM pré-treinado (como Llama 3 ou Mistral) já sabe muita coisa sobre o mundo. Mas ele não conhece os jargões, processos e documentos da sua empresa. Fine-tuning pega esse modelo e o ajusta com exemplos do seu domínio — sem treinar do zero.
+    </div>
+  </div>
+
+  <h3>Pré-treinamento vs Fine-tuning</h3>
+  <div class="compare">
+    <div class="compare-box neutral">
+      <h5>📚 Pré-treinamento</h5>
+      <p style="font-size:13px;"><strong>O que faz:</strong> Aprende padrões gerais de linguagem</p>
+      <p style="font-size:13px;"><strong>Dados:</strong> Trilhões de tokens da internet</p>
+      <p style="font-size:13px;"><strong>Custo:</strong> Milhões de dólares, semanas em GPUs</p>
+      <p style="font-size:12px; color:var(--text-dim); margin-top:8px;">Ex: Llama 3 foi treinado em ~15T tokens.</p>
+    </div>
+    <div class="compare-box good">
+      <h5>🎯 Fine-tuning</h5>
+      <p style="font-size:13px;"><strong>O que faz:</strong> Adapta o modelo ao seu domínio</p>
+      <p style="font-size:13px;"><strong>Dados:</strong> Milhares/milhões de exemplos específicos</p>
+      <p style="font-size:13px;"><strong>Custo:</strong> Centenas de dólares, horas em GPU</p>
+      <p style="font-size:12px; color:var(--success); margin-top:8px;">Ex: Llama 3 fine-tuned para suporte Nimbus Cloud.</p>
+    </div>
+  </div>
+
+  <h3>Quando usar Fine-tuning vs RAG?</h3>
+  <table>
+    <tr>
+      <th>Situação</th>
+      <th>Recomendação</th>
+      <th>Por quê?</th>
+    </tr>
+    <tr>
+      <td>Conhecimento muda frequentemente</td>
+      <td>🔍 RAG</td>
+      <td>RAG busca docs atualizados; FT precisa retreinar</td>
+    </tr>
+    <tr>
+      <td>Precisa citar fontes</td>
+      <td>🔍 RAG</td>
+      <td>RAG rastreia origem; FT não</td>
+    </tr>
+    <tr>
+      <td>Tom/estilo específico da empresa</td>
+      <td>🎯 Fine-tuning</td>
+      <td>Modelo internaliza o tom; RAG não controla estilo</td>
+    </tr>
+    <tr>
+      <td>Jargão técnico muito específico</td>
+      <td>🎯 Fine-tuning</td>
+      <td>Modelo aprende vocabulário do domínio</td>
+    </tr>
+    <tr>
+      <td>Latência crítica</td>
+      <td>🎯 Fine-tuning</td>
+      <td>Não precisa buscar chunks antes de responder</td>
+    </tr>
+    <tr>
+      <td>Base de conhecimento enorme</td>
+      <td>🔍 RAG</td>
+      <td>FT tem limite de contexto; RAG busca sob demanda</td>
+    </tr>
+    <tr>
+      <td>Precisão máxima + contexto atualizado</td>
+      <td>🔗 <strong>RAG + Fine-tuning</strong></td>
+      <td>Melhor dos dois mundos</td>
+    </tr>
+  </table>
+
+  <div class="tip-box">
+    <strong>💡 Regra prática:</strong> comece com RAG. Só adicione fine-tuning se você precisa de tom específico, jargão técnico ou latência muito baixa. RAG resolve 80% dos casos.
+  </div>
+</section>
+
+<!-- MÓDULO 2: LORA E QLORA -->
+<section class="module" id="m2">
+  <h2><span class="num">2</span> LoRA e QLoRA — fine-tuning eficiente</h2>
+  <p class="subtitle">Ajustar apenas 1% dos parâmetros em vez de 100% — 10x mais barato.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">🔧</span>LoRA é como <strong>colocar um adapter num carro</strong>. Você não reconstrói o motor inteiro — só adiciona uma peça pequena que modifica o comportamento. O carro continua o mesmo, mas com uma capacidade nova.</div>
+    <div class="explanation">
+      LoRA (Low-Rank Adaptation) congela a maior parte dos pesos do modelo e adiciona pequenas matrizes "adapter" que são treinadas. Em vez de ajustar 8 bilhões de parâmetros (Llama 3 8B), você ajusta apenas ~8 milhões (0.1%). O resultado é quase idêntico ao fine-tuning completo, mas 10x mais rápido e barato.
+    </div>
+  </div>
+
+  <h3>🎮 Simulador: LoRA em ação</h3>
+  <p style="font-size:13px; color:var(--text-dim); margin-bottom:14px;">Veja como LoRA ajusta apenas uma pequena fração dos parâmetros do modelo.</p>
+
+  <div class="simulator">
+    <h4>Ajuste o rank (r) e veja quantos parâmetros são treináveis</h4>
+    <div class="slider-row">
+      <label>Modelo base:</label>
+      <select id="baseModel" onchange="renderLora()">
+        <option value="8">Llama 3 8B (8B parâmetros)</option>
+        <option value="70">Llama 3 70B (70B parâmetros)</option>
+        <option value="7">Mistral 7B (7B parâmetros)</option>
+      </select>
+    </div>
+    <div class="slider-row">
+      <label>Rank (r):</label>
+      <input type="range" id="loraRank" min="4" max="64" value="16" step="4">
+      <span class="value" id="rankVal">16</span>
+    </div>
+    <div class="lora-viz">
+      <div class="matrix-container">
+        <div>
+          <div class="matrix" id="matrixW" style="grid-template-columns: repeat(20, 8px);">
+            <!-- Matriz W renderizada via JS -->
+          </div>
+          <div class="matrix-label">W (pesos originais)<br><span style="color:var(--text-dim);">congelados</span></div>
+        </div>
+        <div class="matrix-operator">+</div>
+        <div>
+          <div style="display:flex; gap:4px; align-items:center;">
+            <div class="matrix" id="matrixA" style="grid-template-columns: repeat(4, 8px);">
+              <!-- Matriz A -->
+            </div>
+            <div class="matrix-operator">×</div>
+            <div class="matrix" id="matrixB" style="grid-template-columns: repeat(4, 8px);">
+              <!-- Matriz B -->
+            </div>
+          </div>
+          <div class="matrix-label">A × B (adapters)<br><span style="color:var(--accent-2);">treináveis</span></div>
+        </div>
+      </div>
+      <div style="margin-top:14px; padding:12px; background:var(--bg); border-radius:8px; font-size:13px;">
+        <strong>Parâmetros totais:</strong> <span id="totalParams" style="color:var(--text-dim);">8.000.000.000</span><br>
+        <strong>Parâmetros treináveis:</strong> <span id="trainableParams" style="color:var(--accent-2); font-weight:700;">8.000.000</span> (<span id="trainablePct" style="color:var(--success);">0.10%</span>)<br>
+        <strong>Memória necessária:</strong> <span id="memoryNeeded" style="color:var(--warn);">~16 GB</span>
+      </div>
+    </div>
+    <p style="font-size:12px; color:var(--text-dim); margin-top:10px;">
+      <strong>Interpretação:</strong> quadrados ciano = parâmetros que serão ajustados durante o treinamento. Quadrados escuros = pesos congelados. Quanto maior o rank (r), mais parâmetros treináveis, mas mais memória e tempo.
+    </p>
+  </div>
+
+  <h3>A matemática do LoRA</h3>
+  <pre><span class="com"># Forward pass com LoRA</span>
+<span class="com"># Em vez de:</span>
+output = x @ W  <span class="com"># W é a matriz de pesos original (ex: 4096 x 4096)</span>
+
+<span class="com"># LoRA faz:</span>
+output = x @ W + (x @ A) @ B * alpha
+
+<span class="com"># Onde:</span>
+<span class="com"># W = matriz original (congelada, 4096 x 4096 = 16M parâmetros)</span>
+<span class="com"># A = matriz de baixa dimensão (4096 x r, treinável)</span>
+<span class="com"># B = matriz de baixa dimensão (r x 4096, treinável)</span>
+<span class="com"># r = rank (tipicamente 8, 16, 32, 64)</span>
+<span class="com"># alpha = fator de escala</span>
+
+<span class="com"># Com r=16:</span>
+<span class="com"># A: 4096 x 16 = 65.536 parâmetros</span>
+<span class="com"># B: 16 x 4096 = 65.536 parâmetros</span>
+<span class="com"># Total treinável por camada: 131.072 parâmetros</span>
+<span class="com"># vs W original: 16.777.216 parâmetros</span>
+<span class="com"># Redução: 128x menos parâmetros!</span></pre>
+
+  <h3>QLoRA — LoRA com quantização</h3>
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">📦</span>QLoRA é como <strong>comprimir uma mala antes de viajar</strong>. Você quantiza o modelo base para 4 bits (em vez de 16 bits), reduzindo a memória em 4x. Depois aplica LoRA por cima. Resultado: fine-tuning de Llama 3 70B em uma única GPU de 48GB.</div>
+  </div>
+
+  <table>
+    <tr>
+      <th>Método</th>
+      <th>Precisão</th>
+      <th>Memória (Llama 3 8B)</th>
+      <th>GPU necessária</th>
+    </tr>
+    <tr>
+      <td><strong>Full Fine-tuning</strong></td>
+      <td>FP16</td>
+      <td>~60 GB</td>
+      <td>A100 80GB</td>
+    </tr>
+    <tr>
+      <td><strong>LoRA</strong></td>
+      <td>FP16</td>
+      <td>~18 GB</td>
+      <td>RTX 4090 (24GB)</td>
+    </tr>
+    <tr>
+      <td><strong>QLoRA</strong></td>
+      <td>4-bit</td>
+      <td>~6 GB</td>
+      <td>RTX 3060 (12GB)</td>
+    </tr>
+  </table>
+
+  <div class="tip-box">
+    <strong>💡 Recomendação:</strong> use QLoRA para a maioria dos casos. É 10x mais barato que LoRA e a qualidade é praticamente idêntica. Só use LoRA full se tiver GPU sobrando.
+  </div>
+</section>
+
+<!-- MÓDULO 3: DATASETS -->
+<section class="module" id="m3">
+  <h2><span class="num">3</span> Datasets de treinamento</h2>
+  <p class="subtitle">A qualidade do seu dataset define a qualidade do modelo fine-tuned.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">📚</span>Dataset é como o <strong>material de estudo de um estudante</strong>. Se você der a ele livros ruins, ele vai aprender errado. Se der exemplos claros e diversificados, ele vai aprender bem. "Garbage in, garbage out" se aplica 10x mais aqui.</div>
+  </div>
+
+  <h3>Formatos de dataset</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">💬</div>
+      <h4>Instrução + Resposta</h4>
+      <p>Formato mais comum. Pares de (instrução, resposta ideal).</p>
+      <pre style="font-size:11px; margin-top:8px;">{
+  "instruction": "Classifique o ticket",
+  "input": "Timeout no /v2/sync",
+  "output": "prioridade_alta"
+}</pre>
+    </div>
+    <div class="card">
+      <div class="icon">🗨️</div>
+      <h4>Conversacional (Chat)</h4>
+      <p>Múltiplas turnos de conversa. Ideal para chatbots.</p>
+      <pre style="font-size:11px; margin-top:8px;">{
+  "messages": [
+    {"role": "user", "content": "..."},
+    {"role": "assistant", "content": "..."}
+  ]
+}</pre>
+    </div>
+    <div class="card">
+      <div class="icon">📝</div>
+      <h4>Completamento</h4>
+      <p>Texto contínuo para completar. Bom para estilo/tom.</p>
+      <pre style="font-size:11px; margin-top:8px;">{
+  "prompt": "Prezado cliente,\n",
+  "completion": "informamos que seu ticket..."
+}</pre>
+    </div>
+  </div>
+
+  <h3>🎮 Exemplo: Dataset para suporte Nimbus Cloud</h3>
+  <div class="dataset-preview">
+    <div class="dataset-row">
+      <div class="field"><span class="field-label">instruction:</span> <span class="field-value">"Qual o timeout padrão do endpoint /v2/sync?"</span></div>
+      <div class="field"><span class="field-label">output:</span> <span class="field-value">"O timeout padrão do endpoint /v2/sync é 30 segundos. Para arquivos maiores que 500MB, recomendamos aumentar a variável NIMBUS_TIMEOUT para 120 segundos via config.yaml."</span></div>
+    </div>
+    <div class="dataset-row">
+      <div class="field"><span class="field-label">instruction:</span> <span class="field-value">"Como aumentar o timeout?"</span></div>
+      <div class="field"><span class="field-label">output:</span> <span class="field-value">"Para aumentar o timeout, edite o arquivo config.yaml e adicione a linha: NIMBUS_TIMEOUT: 120. Após a alteração, reinicie o serviço com 'systemctl restart nimbus-sync' para aplicar a configuração."</span></div>
+    </div>
+    <div class="dataset-row">
+      <div class="field"><span class="field-label">instruction:</span> <span class="field-value">"O cliente Acme Corp reporta lentidão na sincronização"</span></div>
+      <div class="field"><span class="field-label">output:</span> <span class="field-value">"Vou classificar este ticket como prioridade média. Verifique se o cliente está sincronizando arquivos maiores que 500MB — nesse caso, o timeout padrão de 30s pode ser insuficiente. Recomende aumentar NIMBUS_TIMEOUT para 120s."</span></div>
+    </div>
+    <div class="dataset-row">
+      <div class="field"><span class="field-label">instruction:</span> <span class="field-value">"Classifique a prioridade: 'Sistema fora do ar, nenhum usuário consegue acessar'"</span></div>
+      <div class="field"><span class="field-label">output:</span> <span class="field-value">"prioridade_alta — sistema indisponível afeta todos os usuários, requer ação imediata conforme SLA."</span></div>
+    </div>
+  </div>
+
+  <h3>Quantos exemplos você precisa?</h3>
+  <table>
+    <tr>
+      <th>Objetivo</th>
+      <th>Exemplos</th>
+      <th>Qualidade esperada</th>
+    </tr>
+    <tr>
+      <td>Ajustar tom/estilo</td>
+      <td>100-500</td>
+      <td>Modelo internaliza o tom</td>
+    </tr>
+    <tr>
+      <td>Tarefa específica (classificação)</td>
+      <td>500-2.000</td>
+      <td>Alta precisão na tarefa</td>
+    </tr>
+    <tr>
+      <td>Domínio técnico completo</td>
+      <td>5.000-50.000</td>
+      <td>Modelo vira especialista</td>
+    </tr>
+    <tr>
+      <td>Comportamento complexo (raciocínio)</td>
+      <td>10.000-100.000</td>
+      <td>Modelo aprende padrões de raciocínio</td>
+    </tr>
+  </table>
+
+  <h3>Boas práticas para datasets</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">✅</div>
+      <h4>Qualidade > quantidade</h4>
+      <p>1.000 exemplos perfeitos valem mais que 10.000 medianos.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎯</div>
+      <h4>Diversidade</h4>
+      <p>Cubra todos os tipos de perguntas que o modelo vai receber.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🧹</div>
+      <h4>Limpeza</h4>
+      <p>Remova duplicatas, exemplos contraditórios, dados sensíveis.</p>
+    </div>
+    <div class="card">
+      <div class="icon">⚖️</div>
+      <h4>Balanceamento</h4>
+      <p>Mesma quantidade de exemplos para cada classe/categoria.</p>
+    </div>
+  </div>
+
+  <div class="tip-box warn">
+    <strong>⚠️ Erro comum:</strong> usar dados de produção sem curadoria. Logs brutos, conversas com erros, respostas ruins — tudo isso vai para o modelo. Curadoria humana é essencial.
+  </div>
+</section>
+
+<!-- MÓDULO 4: TREINAMENTO NA PRÁTICA -->
+<section class="module" id="m4">
+  <h2><span class="num">4</span> Treinamento na prática</h2>
+  <p class="subtitle">Código completo para fazer fine-tuning com QLoRA em Llama 3.</p>
+
+  <h3>Setup do ambiente</h3>
+  <pre><span class="com"># Instalar dependências</span>
+pip install transformers peft datasets bitsandbytes accelerate
+pip install trl  <span class="com"># Transformer Reinforcement Learning</span>
+
+<span class="com"># Hardware recomendado:</span>
+<span class="com"># - QLoRA 7B: GPU com 12GB+ (RTX 3060, RTX 4070)</span>
+<span class="com"># - QLoRA 13B: GPU com 24GB+ (RTX 4090, A10)</span>
+<span class="com"># - QLoRA 70B: GPU com 48GB+ (A6000, A100 40GB)</span></pre>
+
+  <h3>Código completo: QLoRA em Llama 3 8B</h3>
+  <pre><span class="kw">from</span> transformers <span class="kw">import</span> AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+<span class="kw">from</span> peft <span class="kw">import</span> LoraConfig, get_peft_model, prepare_model_for_kbit_training
+<span class="kw">from</span> trl <span class="kw">import</span> SFTTrainer, SFTConfig
+<span class="kw">from</span> datasets <span class="kw">import</span> load_dataset
+<span class="kw">import</span> torch
+
+<span class="com"># 1. Configuração de quantização (4-bit)</span>
+bnb_config = BitsAndBytesConfig(
+    load_in_4bit=<span class="kw">True</span>,
+    bnb_4bit_quant_type=<span class="str">"nf4"</span>,  <span class="com"># Normal Float 4-bit</span>
+    bnb_4bit_compute_dtype=torch.float16,
+    bnb_4bit_use_double_quant=<span class="kw">True</span>  <span class="com"># Quantização aninhada</span>
+)
+
+<span class="com"># 2. Carregar modelo base quantizado</span>
+model_name = <span class="str">"meta-llama/Llama-3.1-8B"</span>
+model = AutoModelForCausalLM.<span class="fn">from_pretrained</span>(
+    model_name,
+    quantization_config=bnb_config,
+    device_map=<span class="str">"auto"</span>
+)
+tokenizer = AutoTokenizer.<span class="fn">from_pretrained</span>(model_name)
+tokenizer.pad_token = tokenizer.eos_token
+
+<span class="com"># 3. Preparar modelo para treinamento k-bit</span>
+model = <span class="fn">prepare_model_for_kbit_training</span>(model)
+
+<span class="com"># 4. Configuração LoRA</span>
+lora_config = LoraConfig(
+    r=<span class="num">16</span>,  <span class="com"># rank (quanto maior, mais capacidade, mais memória)</span>
+    lora_alpha=<span class="num">32</span>,  <span class="com"># fator de escala</span>
+    target_modules=[<span class="str">"q_proj"</span>, <span class="str">"v_proj"</span>, <span class="str">"k_proj"</span>, <span class="str">"o_proj"</span>],  <span class="com"># módulos para aplicar LoRA</span>
+    lora_dropout=<span class="num">0.05</span>,
+    bias=<span class="str">"none"</span>,
+    task_type=<span class="str">"CAUSAL_LM"</span>
+)
+
+<span class="com"># 5. Aplicar LoRA ao modelo</span>
+model = <span class="fn">get_peft_model</span>(model, lora_config)
+model.<span class="fn">print_trainable_parameters</span>()
+<span class="com"># trainable params: 8,388,608 || all params: 8,030,261,248 || trainable%: 0.1045</span>
+
+<span class="com"># 6. Carregar dataset</span>
+dataset = <span class="fn">load_dataset</span>(<span class="str">"json"</span>, data_files=<span class="str">"nimbus_support_dataset.json"</span>)
+
+<span class="com"># 7. Configuração de treinamento</span>
+training_args = SFTConfig(
+    output_dir=<span class="str">"./nimbus-support-llama3"</span>,
+    num_train_epochs=<span class="num">3</span>,
+    per_device_train_batch_size=<span class="num">2</span>,
+    gradient_accumulation_steps=<span class="num">4</span>,
+    learning_rate=<span class="num">2e-4</span>,  <span class="com"># LR típico para LoRA</span>
+    fp16=<span class="kw">True</span>,
+    logging_steps=<span class="num">10</span>,
+    save_strategy=<span class="str">"epoch"</span>,
+    optim=<span class="str">"paged_adamw_8bit"</span>,  <span class="com"># otimizador eficiente em memória</span>
+    max_seq_length=<span class="num">1024</span>,
+    warmup_ratio=<span class="num">0.03</span>,
+    lr_scheduler_type=<span class="str">"cosine"</span>
+)
+
+<span class="com"># 8. Criar trainer</span>
+trainer = SFTTrainer(
+    model=model,
+    train_dataset=dataset[<span class="str">"train"</span>],
+    args=training_args,
+    tokenizer=tokenizer
+)
+
+<span class="com"># 9. Treinar!</span>
+trainer.<span class="fn">train</span>()
+
+<span class="com"># 10. Salvar adapter</span>
+model.<span class="fn">save_pretrained</span>(<span class="str">"./nimbus-support-adapter"</span>)
+<span class="fn">print</span>(<span class="str">"✅ Treinamento concluído! Adapter salvo."</span>)</pre>
+
+  <h3>Usando o modelo fine-tuned</h3>
+  <pre><span class="kw">from</span> transformers <span class="kw">import</span> AutoModelForCausalLM, AutoTokenizer
+<span class="kw">from</span> peft <span class="kw">import</span> PeftModel
+
+<span class="com"># Carregar modelo base</span>
+base_model = AutoModelForCausalLM.<span class="fn">from_pretrained</span>(
+    <span class="str">"meta-llama/Llama-3.1-8B"</span>,
+    load_in_4bit=<span class="kw">True</span>,
+    device_map=<span class="str">"auto"</span>
+)
+tokenizer = AutoTokenizer.<span class="fn">from_pretrained</span>(<span class="str">"meta-llama/Llama-3.1-8B"</span>)
+
+<span class="com"># Carregar adapter fine-tuned</span>
+model = PeftModel.<span class="fn">from_pretrained</span>(base_model, <span class="str">"./nimbus-support-adapter"</span>)
+
+<span class="com"># Gerar resposta</span>
+prompt = <span class="str">"Qual o timeout do endpoint /v2/sync?"</span>
+inputs = tokenizer(prompt, return_tensors=<span class="str">"pt"</span>).<span class="fn">to</span>(<span class="str">"cuda"</span>)
+
+outputs = model.<span class="fn">generate</span>(
+    **inputs,
+    max_new_tokens=<span class="num">200</span>,
+    temperature=<span class="num">0.3</span>,  <span class="com"># baixa para precisão</span>
+    top_p=<span class="num">0.9</span>
+)
+
+response = tokenizer.<span class="fn">decode</span>(outputs[<span class="num">0</span>], skip_special_tokens=<span class="kw">True</span>)
+<span class="fn">print</span>(response)
+<span class="com"># "O timeout padrão do endpoint /v2/sync é 30 segundos..."</span></pre>
+
+  <h3>Hyperparâmetros importantes</h3>
+  <table>
+    <tr>
+      <th>Parâmetro</th>
+      <th>Valor típico</th>
+      <th>O que faz</th>
+    </tr>
+    <tr>
+      <td><strong>r (rank)</strong></td>
+      <td>8-64</td>
+      <td>Tamanho dos adapters. Maior = mais capacidade, mais memória</td>
+    </tr>
+    <tr>
+      <td><strong>lora_alpha</strong></td>
+      <td>16-64</td>
+      <td>Fator de escala. Geralmente 2x o rank</td>
+    </tr>
+    <tr>
+      <td><strong>learning_rate</strong></td>
+      <td>1e-4 a 3e-4</td>
+      <td>Tamanho do passo de otimização</td>
+    </tr>
+    <tr>
+      <td><strong>epochs</strong></td>
+      <td>2-5</td>
+      <td>Quantas vezes o modelo vê o dataset</td>
+    </tr>
+    <tr>
+      <td><strong>batch_size</strong></td>
+      <td>2-8</td>
+      <td>Exemplos por passo. Depende da memória da GPU</td>
+    </tr>
+    <tr>
+      <td><strong>max_seq_length</strong></td>
+      <td>512-2048</td>
+      <td>Tamanho máximo do input+output</td>
+    </tr>
+  </table>
+
+  <div class="tip-box">
+    <strong>💡 Dica:</strong> comece com r=16, lora_alpha=32, lr=2e-4, epochs=3. São valores que funcionam bem na maioria dos casos. Ajuste só se necessário.
+  </div>
+</section>
+
+<!-- MÓDULO 5: AVALIAÇÃO -->
+<section class="module" id="m5">
+  <h2><span class="num">5</span> Avaliação de modelos fine-tuned</h2>
+  <p class="subtitle">Como saber se o fine-tuning funcionou — métricas e testes.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">📝</span>Avaliar um modelo fine-tuned é como <strong>fazer uma prova com o estudante</strong>. Você dá questões que ele nunca viu (test set) e mede quantas ele acerta. Se a nota for boa, ele aprendeu. Se for ruim, precisa estudar mais (mais dados ou mais epochs).</div>
+  </div>
+
+  <h3>Métricas de avaliação</h3>
+  <table>
+    <tr>
+      <th>Métrica</th>
+      <th>O que mede</th>
+      <th>Como calcular</th>
+    </tr>
+    <tr>
+      <td><strong>Perplexity</strong></td>
+      <td>Quão "surpreso" o modelo fica com o texto</td>
+      <td>Menor = melhor. Ideal: < 20</td>
+    </tr>
+    <tr>
+      <td><strong>BLEU / ROUGE</strong></td>
+      <td>Similaridade com resposta de referência</td>
+      <td>0-1. Maior = melhor</td>
+    </tr>
+    <tr>
+      <td><strong>Exact Match</strong></td>
+      <td>% de respostas idênticas ao esperado</td>
+      <td>Para classificação</td>
+    </tr>
+    <tr>
+      <td><strong>Acurácia</strong></td>
+      <td>% de previsões corretas</td>
+      <td>Para tarefas de classificação</td>
+    </tr>
+    <tr>
+      <td><strong>Avaliação humana</strong></td>
+      <td>Qualidade percebida por humanos</td>
+      <td>Nota 1-5 em uma amostra</td>
+    </tr>
+    <tr>
+      <td><strong>LLM-as-Judge</strong></td>
+      <td>Outro LLM avalia as respostas</td>
+      <td>GPT-4 avalia respostas do seu modelo</td>
+    </tr>
+  </table>
+
+  <h3>🎮 Simulador: Comparando modelos</h3>
+  <p style="font-size:13px; color:var(--text-dim); margin-bottom:14px;">Veja como o modelo base se compara ao modelo fine-tuned em diferentes tarefas.</p>
+
+  <div class="simulator">
+    <h4>Performance em tarefas do domínio Nimbus Cloud</h4>
+    <div class="comparison-chart">
+      <div class="chart-row">
+        <div class="chart-label">📚 Modelo base (Llama 3 8B)</div>
+        <div class="chart-bar">
+          <div class="chart-fill" style="width:45%; background:var(--warn);">45%</div>
+        </div>
+        <div class="chart-value" style="color:var(--warn);">45%</div>
+      </div>
+      <div class="chart-row">
+        <div class="chart-label">🎯 Fine-tuned (QLoRA)</div>
+        <div class="chart-bar">
+          <div class="chart-fill" style="width:87%; background:var(--success);">87%</div>
+        </div>
+        <div class="chart-value" style="color:var(--success);">87%</div>
+      </div>
+      <div class="chart-row">
+        <div class="chart-label">🔗 RAG + Fine-tuned</div>
+        <div class="chart-bar">
+          <div class="chart-fill" style="width:94%; background:var(--accent-2);">94%</div>
+        </div>
+        <div class="chart-value" style="color:var(--accent-2);">94%</div>
+      </div>
+    </div>
+    <p style="font-size:12px; color:var(--text-dim); margin-top:10px;">
+      <strong>Interpretação:</strong> o modelo base acerta 45% das perguntas de suporte (não conhece o domínio). Fine-tuning sobe para 87%. RAG + Fine-tuning chega a 94% — o modelo entende o domínio E tem acesso a documentos atualizados.
+    </p>
+  </div>
+
+  <h3>Test set — separando dados</h3>
+  <pre><span class="com"># Dividir dataset em treino e teste</span>
+<span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> train_test_split
+
+<span class="com"># 80% treino, 20% teste</span>
+train_data, test_data = <span class="fn">train_test_split</span>(
+    dataset,
+    test_size=<span class="num">0.2</span>,
+    random_state=<span class="num">42</span>
+)
+
+<span class="com"># Treina SÓ com train_data</span>
+trainer = SFTTrainer(
+    model=model,
+    train_dataset=train_data,  <span class="com"># ← apenas treino</span>
+    ...
+)
+
+<span class="com"># Avalia com test_data (modelo NUNCA viu)</span>
+<span class="kw">def</span> <span class="fn">evaluate_model</span>(model, test_data):
+    correct = <span class="num">0</span>
+    <span class="kw">for</span> example <span class="kw">in</span> test_data:
+        prompt = example[<span class="str">"instruction"</span>]
+        expected = example[<span class="str">"output"</span>]
+        
+        <span class="com"># Gera resposta</span>
+        response = <span class="fn">generate</span>(model, prompt)
+        
+        <span class="com"># Compara (pode ser exact match ou LLM-as-judge)</span>
+        <span class="kw">if</span> <span class="fn">matches</span>(response, expected):
+            correct += <span class="num">1</span>
+    
+    accuracy = correct / <span class="fn">len</span>(test_data)
+    <span class="fn">print</span>(<span class="str">f"Acurácia no test set: {accuracy:.2%}"</span>)
+    <span class="kw">return</span> accuracy
+
+<span class="fn">evaluate_model</span>(model, test_data)
+<span class="com"># Acurácia no test set: 87.3%</span></pre>
+
+  <h3>Overfitting em fine-tuning</h3>
+  <div class="compare">
+    <div class="compare-box bad">
+      <h5>❌ Overfitting</h5>
+      <p style="font-size:13px;"><strong>Sintoma:</strong> acurácia no treino = 99%, no teste = 60%</p>
+      <p style="font-size:13px;"><strong>Causa:</strong> poucos dados, muitos epochs, modelo muito grande</p>
+      <p style="font-size:12px; color:var(--error); margin-top:8px;">Modelo decorou o dataset, não generaliza.</p>
+    </div>
+    <div class="compare-box good">
+      <h5>✅ Ideal</h5>
+      <p style="font-size:13px;"><strong>Sintoma:</strong> acurácia no treino = 90%, no teste = 87%</p>
+      <p style="font-size:13px;"><strong>Causa:</strong> dados suficientes, epochs adequados</p>
+      <p style="font-size:12px; color:var(--success); margin-top:8px;">Modelo aprendeu padrões, generaliza bem.</p>
+    </div>
+  </div>
+
+  <h3>Como evitar overfitting</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">📊</div>
+      <h4>Mais dados</h4>
+      <p>A solução mais eficaz. Quanto mais exemplos, mais difícil decorar.</p>
+    </div>
+    <div class="card">
+      <div class="icon">⏹️</div>
+      <h4>Early stopping</h4>
+      <p>Para o treinamento quando a perda de validação começa a subir.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎲</div>
+      <h4>Dropout</h4>
+      <p>Desativa neurônios aleatoriamente. lora_dropout=0.05 ajuda.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔢</div>
+      <h4>Rank menor</h4>
+      <p>r=8 em vez de r=64 reduz capacidade e previne overfitting.</p>
+    </div>
+  </div>
+
+  <div class="tip-box warn">
+    <strong>⚠️ Sempre avalie:</strong> nunca confie só na acurácia de treino. Reserve 10-20% dos dados para teste e avalie ao final de cada epoch. Se a acurácia de teste cair, pare o treinamento.
+  </div>
+</section>
+
+<!-- MÓDULO 6: COMBO RAG + FINE-TUNING -->
+<section class="module" id="m6">
+  <h2><span class="num">6</span> O combo RAG + Fine-tuning</h2>
+  <p class="subtitle">O melhor dos dois mundos — quando usar cada um.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">🔗</span>RAG + Fine-tuning é como ter um <strong>médico especialista que também tem acesso ao prontuário eletrônico</strong>. Ele conhece a especialidade (fine-tuning) E pode consultar o histórico do paciente em tempo real (RAG).</div>
+  </div>
+
+  <h3>🎮 Simulador: RAG vs Fine-tuning vs Ambos</h3>
+  <div class="simulator">
+    <h4>Escolha o cenário e veja qual abordagem funciona melhor</h4>
+    <div class="slider-row">
+      <label>Cenário:</label>
+      <select id="scenario" onchange="renderScenario()">
+        <option value="factual">Pergunta factual sobre documento específico</option>
+        <option value="style">Resposta com tom/estilo da empresa</option>
+        <option value="jargon">Pergunta com jargão técnico do domínio</option>
+        <option value="complex">Pergunta complexa que requer raciocínio + dados</option>
+      </select>
+    </div>
+    <div id="scenarioOutput">
+      <!-- Renderizado via JS -->
+    </div>
+  </div>
+
+  <h3>Arquitetura do combo</h3>
+  <pre><span class="com"># Pipeline RAG + Fine-tuning</span>
+
+<span class="com"># 1. Modelo base fine-tuned para o domínio</span>
+base_model = <span class="fn">load_model</span>(<span class="str">"meta-llama/Llama-3.1-8B"</span>)
+model = PeftModel.<span class="fn">from_pretrained</span>(base_model, <span class="str">"./nimbus-adapter"</span>)
+<span class="com"># ↑ Modelo já entende jargão, tom e processos da Nimbus Cloud</span>
+
+<span class="com"># 2. Usuário faz pergunta</span>
+question = <span class="str">"Qual o timeout do endpoint /v2/sync?"</span>
+
+<span class="com"># 3. RAG busca chunks relevantes</span>
+chunks = vector_db.<span class="fn">search</span>(question, top_k=<span class="num">5</span>)
+<span class="com"># ↑ Chunks atualizados dos documentos mais recentes</span>
+
+<span class="com"># 4. Monta prompt com contexto</span>
+prompt = <span class="str">f"""SYSTEM: Você é o Nimbus Assistant.
+Responda APENAS com base no contexto. Cite fontes.
+
+CONTEXTO:
+{format_context(chunks)}
+
+PERGUNTA: {question}"""</span>
+
+<span class="com"># 5. Modelo fine-tuned gera resposta</span>
+response = model.<span class="fn">generate</span>(prompt, temperature=<span class="num">0.2</span>)
+<span class="com"># ↑ Modelo entende o domínio (fine-tuning) E usa docs atualizados (RAG)</span>
+
+<span class="fn">print</span>(response)
+<span class="com"># "O timeout padrão do endpoint /v2/sync é 30 segundos [Fonte: Docs API v3.2]."</span></pre>
+
+  <h3>Quando usar cada componente</h3>
+  <table>
+    <tr>
+      <th>Necessidade</th>
+      <th>Solução</th>
+      <th>Exemplo</th>
+    </tr>
+    <tr>
+      <td>Conhecimento atualizado</td>
+      <td>🔍 RAG</td>
+      <td>Documentos de ontem, preços de hoje</td>
+    </tr>
+    <tr>
+      <td>Tom/estilo específico</td>
+      <td>🎯 Fine-tuning</td>
+      <td>Respostas formais da Nimbus Cloud</td>
+    </tr>
+    <tr>
+      <td>Jargão técnico</td>
+      <td>🎯 Fine-tuning</td>
+      <td>"NIMBUS_TIMEOUT", "endpoint /v2/sync"</td>
+    </tr>
+    <tr>
+      <td>Citação de fontes</td>
+      <td>🔍 RAG</td>
+      <td>"[Fonte: Ticket #4521]"</td>
+    </tr>
+    <tr>
+      <td>Raciocínio complexo</td>
+      <td>🎯 Fine-tuning</td>
+      <td>Classificar tickets com múltiplos critérios</td>
+    </tr>
+    <tr>
+      <td>Latência muito baixa</td>
+      <td>🎯 Fine-tuning</td>
+      <td>Resposta em <500ms</td>
+    </tr>
+    <tr>
+      <td>Precisão máxima</td>
+      <td>🔗 <strong>RAG + Fine-tuning</strong></td>
+      <td>Modelo especialista + docs atualizados</td>
+    </tr>
+  </table>
+
+  <div class="tip-box">
+    <strong>💡 Ordem recomendada:</strong> (1) comece com RAG puro, (2) se precisar de tom/jargão, adicione fine-tuning, (3) se precisar de precisão máxima, combine os dois. Não tente fazer tudo de uma vez.
+  </div>
+</section>
+
+<!-- MÓDULO 7: CUSTOS E INFRAESTRUTURA -->
+<section class="module" id="m7">
+  <h2><span class="num">7</span> Custos e infraestrutura</h2>
+  <p class="subtitle">Quanto custa fazer fine-tuning — e onde rodar.</p>
+
+  <h3>Custos estimados</h3>
+  <table>
+    <tr>
+      <th>Atividade</th>
+      <th>Modelo</th>
+      <th>Dataset</th>
+      <th>Custo (GPU cloud)</th>
+      <th>Tempo</th>
+    </tr>
+    <tr>
+      <td><strong>QLoRA</strong></td>
+      <td>Llama 3 8B</td>
+      <td>5.000 exemplos</td>
+      <td>~$5-10</td>
+      <td>1-2 horas</td>
+    </tr>
+    <tr>
+      <td><strong>QLoRA</strong></td>
+      <td>Llama 3 70B</td>
+      <td>5.000 exemplos</td>
+      <td>~$30-50</td>
+      <td>3-5 horas</td>
+    </tr>
+    <tr>
+      <td><strong>LoRA</strong></td>
+      <td>Llama 3 8B</td>
+      <td>5.000 exemplos</td>
+      <td>~$20-30</td>
+      <td>2-3 horas</td>
+    </tr>
+    <tr>
+      <td><strong>Full FT</strong></td>
+      <td>Llama 3 8B</td>
+      <td>5.000 exemplos</td>
+      <td>~$200-500</td>
+      <td>8-12 horas</td>
+    </tr>
+  </table>
+
+  <h3>Onde treinar</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">💻</div>
+      <h4>GPU local</h4>
+      <p>RTX 3060 (12GB) roda QLoRA 7B. Custo único, sem mensalidade. Ideal para testes.</p>
+    </div>
+    <div class="card">
+      <div class="icon">☁️</div>
+      <h4>Cloud GPUs</h4>
+      <p>RunPod, Lambda Labs, Vast.ai. $0.30-0.80/hora por A100. Paga só o que usar.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎯</div>
+      <h4>Plataformas especializadas</h4>
+      <p>Hugging Face AutoTrain, Together AI, Anyscale. Mais caro, mas mais simples.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🏢</div>
+      <h4>Enterprise</h4>
+      <p>AWS SageMaker, Azure ML, GCP Vertex. Integração com infraestrutura corporativa.</p>
+    </div>
+  </div>
+
+  <h3>Inferência — rodando o modelo fine-tuned</h3>
+  <pre><span class="com"># Opção 1: Ollama (mais simples, local)</span>
+<span class="com"># Converter adapter para formato GGUF</span>
+python convert_lora_to_gguf.py --adapter ./nimbus-adapter --output ./nimbus.gguf
+
+<span class="com"># Rodar com Ollama</span>
+ollama run ./nimbus.gguf
+
+<span class="com"># Opção 2: vLLM (alta performance, produção)</span>
+<span class="kw">from</span> vllm <span class="kw">import</span> LLM, SamplingParams
+
+llm = LLM(
+    model=<span class="str">"meta-llama/Llama-3.1-8B"</span>,
+    enable_lora=<span class="kw">True</span>,
+    max_lora_rank=<span class="num">16</span>
+)
+llm.lora_request = LoRARequest(<span class="str">"nimbus"</span>, <span class="num">1</span>, <span class="str">"./nimbus-adapter"</span>)
+
+outputs = llm.<span class="fn">generate</span>(prompts, SamplingParams(temperature=<span class="num">0.2</span>))
+
+<span class="com"># Opção 3: API comercial (mais caro, sem infraestrutura)</span>
+<span class="com"># Fine-tune via OpenAI, Anthropic ou Together AI</span>
+<span class="com"># Paga por token gerado, sem GPU</span></pre>
+
+  <h3>Checklist de produção</h3>
+  <table>
+    <tr>
+      <th>Item</th>
+      <th>Status</th>
+    </tr>
+    <tr>
+      <td>Dataset curado e balanceado</td>
+      <td>✅ Obrigatório</td>
+    </tr>
+    <tr>
+      <td>Test set separado (10-20%)</td>
+      <td>✅ Obrigatório</td>
+    </tr>
+    <tr>
+      <td>Avaliação com métricas claras</td>
+      <td>✅ Obrigatório</td>
+    </tr>
+    <tr>
+      <td>Monitoramento de drift (modelo degrada com o tempo?)</td>
+      <td>✅ Recomendado</td>
+    </tr>
+    <tr>
+      <td>Versionamento de adapters</td>
+      <td>✅ Recomendado</td>
+    </tr>
+    <tr>
+      <td>Fallback para modelo base</td>
+      <td>✅ Recomendado</td>
+    </tr>
+    <tr>
+      <td>Testes de segurança (prompt injection)</td>
+      <td>✅ Obrigatório</td>
+    </tr>
+  </table>
+
+  <div class="tip-box warn">
+    <strong>⚠️ Custo oculto:</strong> inferência é mais cara que treinamento. Um modelo fine-tuned rodando 24/7 pode custar $100-500/mês em GPU cloud. Calcule o TCO (Total Cost of Ownership) antes de decidir.
+  </div>
+</section>
+
+<!-- MÓDULO 8: CONEXÃO COM RAG -->
+<section class="module" id="m8">
+  <h2><span class="num">8</span> Conexão com RAG e próximos passos</h2>
+  <p class="subtitle">Como fine-tuning completa o pipeline RAG — e o que vem depois.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Conexão</div>
+    <div class="analogy"><span class="emoji">🔗</span>Fine-tuning é a última peça do quebra-cabeça. RAG traz o conhecimento atualizado, fine-tuning traz o entendimento do domínio. Juntos, formam um sistema de IA completo e robusto — pronto para produção.</div>
+  </div>
+
+  <h3>Evolução completa do curso</h3>
+  <table>
+    <tr>
+      <th>Módulo</th>
+      <th>Conceito</th>
+      <th>Aplicação no sistema final</th>
+    </tr>
+    <tr>
+      <td><strong>Módulo 0</strong></td>
+      <td>Introdução à IA</td>
+      <td>Entender o que é possível</td>
+    </tr>
+    <tr>
+      <td><strong>Módulo 1</strong></td>
+      <td>ML Clássico</td>
+      <td>Clustering de documentos, similaridade</td>
+    </tr>
+    <tr>
+      <td><strong>Módulo 2</strong></td>
+      <td>Redes Neurais</td>
+      <td>Base dos embeddings</td>
+    </tr>
+    <tr>
+      <td><strong>Módulo 3</strong></td>
+      <td>NLP</td>
+      <td>Tokenização, embeddings de texto</td>
+    </tr>
+    <tr>
+      <td><strong>Módulo 4</strong></td>
+      <td>Transformers</td>
+      <td>Arquitetura dos LLMs e embeddings</td>
+    </tr>
+    <tr>
+      <td><strong>Módulo 5</strong></td>
+      <td>LLMs</td>
+      <td>Motor de geração do RAG</td>
+    </tr>
+    <tr>
+      <td><strong>Módulo 6</strong></td>
+      <td>Prompt Engineering</td>
+      <td>Prompts robustos para RAG</td>
+    </tr>
+    <tr>
+      <td><strong>Módulo 7</strong></td>
+      <td>RAG</td>
+      <td>Pipeline de busca + geração</td>
+    </tr>
+    <tr>
+      <td><strong>Módulo 8</strong></td>
+      <td>Agents</td>
+      <td>RAG com raciocínio e autonomia</td>
+    </tr>
+    <tr>
+      <td><strong>Módulo 9</strong></td>
+      <td>Multimodal</td>
+      <td>RAG com imagens, áudio, vídeo</td>
+    </tr>
+    <tr>
+      <td><strong>Módulo 10</strong></td>
+      <td>Fine-tuning</td>
+      <td>Modelo especialista do domínio</td>
+    </tr>
+    <tr>
+      <td><strong>Módulo 11</strong></td>
+      <td>MLOps</td>
+      <td>Colocar tudo em produção</td>
+    </tr>
+  </table>
+
+  <h3>O sistema final da Nimbus Cloud</h3>
+  <pre><span class="com"># Arquitetura completa</span>
+
+<span class="com"># 1. Usuário faz pergunta (texto, áudio ou imagem)</span>
+input = <span class="fn">get_user_input</span>()
+
+<span class="com"># 2. Se for áudio, transcreve (Whisper)</span>
+<span class="kw">if</span> is_audio(input):
+    input = whisper.<span class="fn">transcribe</span>(input)
+
+<span class="com"># 3. Se for imagem, extrai descrição (LLM multimodal)</span>
+<span class="kw">if</span> is_image(input):
+    input = llava.<span class="fn">describe</span>(input)
+
+<span class="com"># 4. RAG busca chunks relevantes</span>
+chunks = vector_db.<span class="fn">search</span>(input, top_k=<span class="num">5</span>)
+
+<span class="com"># 5. Agent decide se precisa buscar mais</span>
+<span class="kw">if</span> agent.<span class="fn">needs_more_info</span>(chunks):
+    chunks += agent.<span class="fn">search_more</span>(input)
+
+<span class="com"># 6. Monta prompt com contexto</span>
+prompt = <span class="fn">build_prompt</span>(chunks, input)
+
+<span class="com"># 7. Modelo fine-tuned gera resposta</span>
+response = fine_tuned_model.<span class="fn">generate</span>(prompt)
+
+<span class="com"># 8. Opcional: converte resposta em áudio (TTS)</span>
+<span class="kw">if</span> user_wants_audio():
+    response = piper.<span class="fn">tts</span>(response)
+
+<span class="com"># 9. Retorna resposta ao usuário</span>
+<span class="fn">send_response</span>(response)
+
+<span class="com"># 10. Log tudo para observabilidade</span>
+langfuse.<span class="fn">trace</span>(input, chunks, prompt, response)</pre>
+
+  <h3>O que você construiu ao longo do curso</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">🧠</div>
+      <h4>Base teórica</h4>
+      <p>Entende como IA funciona, de ML clássico a LLMs.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔧</div>
+      <h4>Habilidades práticas</h4>
+      <p>Sabe implementar RAG, fine-tuning, agents.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🚀</div>
+      <h4>Visão de produto</h4>
+      <p>Sabe quando usar cada técnica e como combinar.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🛡️</div>
+      <h4>Produção</h4>
+      <p>Pronto para colocar sistemas de IA no mundo real.</p>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 Parabéns!</strong> Você completou 10 dos 12 módulos do curso. No próximo módulo (MLOps), vamos aprender a colocar tudo isso em produção de forma robusta, com monitoramento, versionamento e escalabilidade.
+  </div>
+</section>
+
+<!-- MÓDULO 9: QUIZ -->
+<section class="module" id="quiz">
+  <h2><span class="num">🎯</span> Quiz — teste seu conhecimento</h2>
+  <p class="subtitle">Clique em uma alternativa para ver se acertou.</p>
+
+  <div class="quiz-q" data-correct="1">
+    <div class="q-text">1. O que é fine-tuning?</div>
+    <div class="quiz-opt" data-idx="0">Treinar um modelo do zero com trilhões de tokens</div>
+    <div class="quiz-opt" data-idx="1">Ajustar um modelo pré-treinado com dados específicos do seu domínio</div>
+    <div class="quiz-opt" data-idx="2">Avaliar a qualidade de um modelo</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="2">
+    <div class="q-text">2. Qual a principal vantagem do LoRA sobre fine-tuning completo?</div>
+    <div class="quiz-opt" data-idx="0">Gera respostas mais criativas</div>
+    <div class="quiz-opt" data-idx="1">Funciona com qualquer modelo</div>
+    <div class="quiz-opt" data-idx="2">Ajusta apenas 0.1-1% dos parâmetros, sendo 10x mais barato e rápido</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="0">
+    <div class="q-text">3. O que é QLoRA?</div>
+    <div class="quiz-opt" data-idx="0">LoRA combinado com quantização do modelo base para 4 bits, reduzindo ainda mais a memória</div>
+    <div class="quiz-opt" data-idx="1">Um modelo de linguagem da OpenAI</div>
+    <div class="quiz-opt" data-idx="2">Uma técnica de data augmentation</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="1">
+    <div class="q-text">4. Quando você deve usar RAG em vez de fine-tuning?</div>
+    <div class="quiz-opt" data-idx="0">Quando precisa de tom específico da empresa</div>
+    <div class="quiz-opt" data-idx="1">Quando o conhecimento muda frequentemente e precisa citar fontes</div>
+    <div class="quiz-opt" data-idx="2">Quando precisa de latência muito baixa</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="2">
+    <div class="q-text">5. Qual o principal sinal de overfitting em fine-tuning?</div>
+    <div class="quiz-opt" data-idx="0">Acurácia alta tanto no treino quanto no teste</div>
+    <div class="quiz-opt" data-idx="1">Acurácia baixa tanto no treino quanto no teste</div>
+    <div class="quiz-opt" data-idx="2">Acurácia alta no treino (99%) mas baixa no teste (60%)</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="0">
+    <div class="q-text">6. Quantos exemplos você precisa para fine-tuning de tom/estilo?</div>
+    <div class="quiz-opt" data-idx="0">100-500 exemplos de qualidade</div>
+    <div class="quiz-opt" data-idx="1">1 milhão de exemplos</div>
+    <div class="quiz-opt" data-idx="2">Apenas 10 exemplos</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="1">
+    <div class="q-text">7. O que o parâmetro "r" (rank) no LoRA controla?</div>
+    <div class="quiz-opt" data-idx="0">A temperatura de geração</div>
+    <div class="quiz-opt" data-idx="1">O tamanho das matrizes adapter — maior rank = mais capacidade, mais memória</div>
+    <div class="quiz-opt" data-idx="2">O número de epochs de treinamento</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="2">
+    <div class="q-text">8. Qual a melhor combinação para precisão máxima com conhecimento atualizado?</div>
+    <div class="quiz-opt" data-idx="0">Apenas RAG</div>
+    <div class="quiz-opt" data-idx="1">Apenas Fine-tuning</div>
+    <div class="quiz-opt" data-idx="2">RAG + Fine-tuning</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="0">
+    <div class="q-text">9. Qual GPU você precisa para QLoRA em Llama 3 8B?</div>
+    <div class="quiz-opt" data-idx="0">GPU com 12GB+ (RTX 3060)</div>
+    <div class="quiz-opt" data-idx="1">GPU com 80GB+ (A100)</div>
+    <div class="quiz-opt" data-idx="2">Qualquer CPU moderna</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="1">
+    <div class="q-text">10. Por que você deve separar um test set antes de treinar?</div>
+    <div class="quiz-opt" data-idx="0">Para acelerar o treinamento</div>
+    <div class="quiz-opt" data-idx="1">Para avaliar se o modelo generaliza para dados que nunca viu</div>
+    <div class="quiz-opt" data-idx="2">Para aumentar o tamanho do dataset</div>
+    <div class="quiz-feedback"></div>
+  </div>
+</section>
+
+<!-- PRÓXIMO MÓDULO -->
+<section class="module" id="next">
+  <h2><span class="num">→</span> O que vem a seguir?</h2>
+  <p class="subtitle">Agora que você sabe treinar modelos, vamos aprender a colocá-los em produção de forma robusta.</p>
+
+  <div class="next-module">
+    <div class="nm-icon">🛠️</div>
+    <div class="nm-content">
+      <div class="nm-label">Próximo módulo</div>
+      <div class="nm-title">Módulo 11 · MLOps e Produção</div>
+      <div class="nm-desc">Observabilidade, versionamento de modelos, monitoramento de drift, CI/CD para IA, escalabilidade e custos. Como manter sistemas de IA funcionando no mundo real.</div>
+    </div>
+  </div>
+
+  <h3>Conceitos que vamos construir aqui</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">📊</div>
+      <h4>Observabilidade</h4>
+      <p>Langfuse, Arize — rastreando cada etapa do pipeline.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔀</div>
+      <h4>Versionamento</h4>
+      <p>MLflow, DVC — versionando modelos e datasets.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📉</div>
+      <h4>Drift Detection</h4>
+      <p>Monitorando se o modelo está degradando com o tempo.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🚀</div>
+      <h4>CI/CD para IA</h4>
+      <p>Automatizando deploy e re-treinamento.</p>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 Último módulo:</strong> MLOps é o que transforma um projeto de IA em um produto real. Você vai aprender a manter sistemas funcionando 24/7, com monitoramento, alertas e escalabilidade. É a ponte entre protótipo e produção!
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p><strong>Curso Completo de IA</strong> · Módulo 10: Fine-Tuning e Treinamento Próprio · 2026</p>
+  <p style="margin-top:8px;">Fase 4: Produção → Módulo 9: Multimodal → Módulo 10: Fine-Tuning → Módulo 11: MLOps</p>
+</footer>
+
+<script>
+// ===== LORA VISUALIZATION =====
+function renderLora() {
+  const baseModel = parseInt(document.getElementById('baseModel').value);
+  const rank = parseInt(document.getElementById('loraRank').value);
+  
+  document.getElementById('rankVal').textContent = rank;
+  
+  // Renderiza matriz W (20x20 = 400 células representando pesos congelados)
+  const matrixW = document.getElementById('matrixW');
+  let htmlW = '';
+  for (let i = 0; i < 400; i++) {
+    htmlW += `<div class="matrix-cell frozen"></div>`;
+  }
+  matrixW.innerHTML = htmlW;
+  
+  // Renderiza matrizes A e B (tamanho proporcional ao rank)
+  const matrixSize = Math.max(2, Math.min(8, Math.round(rank / 4)));
+  const matrixA = document.getElementById('matrixA');
+  const matrixB = document.getElementById('matrixB');
+  
+  matrixA.style.gridTemplateColumns = `repeat(${matrixSize}, 8px)`;
+  matrixB.style.gridTemplateColumns = `repeat(${matrixSize}, 8px)`;
+  
+  let htmlA = '';
+  let htmlB = '';
+  for (let i = 0; i < matrixSize * 20; i++) {
+    htmlA += `<div class="matrix-cell trainable"></div>`;
+  }
+  for (let i = 0; i < 20 * matrixSize; i++) {
+    htmlB += `<div class="matrix-cell trainable"></div>`;
+  }
+  matrixA.innerHTML = htmlA;
+  matrixB.innerHTML = htmlB;
+  
+  // Calcula parâmetros
+  const totalParams = baseModel * 1e9;
+  const trainableParams = 2 * 4096 * rank * 32; // A e B para 32 camadas
+  const pct = (trainableParams / totalParams) * 100;
+  const memory = Math.round((baseModel * 0.5) + (trainableParams / 1e9 * 20));
+  
+  document.getElementById('totalParams').textContent = totalParams.toLocaleString('pt-BR', {maximumFractionDigits: 0});
+  document.getElementById('trainableParams').textContent = trainableParams.toLocaleString('pt-BR', {maximumFractionDigits: 0});
+  document.getElementById('trainablePct').textContent = pct.toFixed(3) + '%';
+  document.getElementById('memoryNeeded').textContent = `~${memory} GB`;
+}
+
+renderLora();
+
+// ===== SCENARIO COMPARISON =====
+function renderScenario() {
+  const scenario = document.getElementById('scenario').value;
+  const container = document.getElementById('scenarioOutput');
+  
+  const scenarios = {
+    factual: {
+      title: '📄 Pergunta factual sobre documento específico',
+      example: '"Qual o valor da NF 12345?"',
+      scores: { rag: 95, ft: 40, combo: 96 },
+      explanation: 'RAG busca o documento exato e extrai o valor. Fine-tuning sozinho não sabe o valor (não estava no treino). O combo usa RAG para buscar e o modelo fine-tuned para extrair com precisão.'
+    },
+    style: {
+      title: '💼 Resposta com tom/estilo da empresa',
+      example: '"Responda ao cliente Acme Corp sobre o atraso"',
+      scores: { rag: 60, ft: 90, combo: 92 },
+      explanation: 'RAG não controla tom/estilo. Fine-tuning internaliza o tom formal da Nimbus Cloud. O combo mantém o tom E usa documentos para fundamentar.'
+    },
+    jargon: {
+      title: '🔧 Pergunta com jargão técnico do domínio',
+      example: '"O que significa NIMBUS_TIMEOUT?"',
+      scores: { rag: 70, ft: 85, combo: 90 },
+      explanation: 'RAG pode encontrar o termo, mas não entende o contexto técnico. Fine-tuning aprende o jargão. O combo entende o jargão E busca a documentação específica.'
+    },
+    complex: {
+      title: '🧠 Pergunta complexa que requer raciocínio + dados',
+      example: '"Compare os timeouts das APIs v2.8 e v3.2 e recomende a melhor"',
+      scores: { rag: 65, ft: 75, combo: 95 },
+      explanation: 'RAG busca os docs mas o modelo base pode não raciocinar bem. Fine-tuning melhora o raciocínio. O combo busca os docs E raciocina como especialista do domínio.'
+    }
+  };
+  
+  const s = scenarios[scenario];
+  
+  container.innerHTML = `
+    <div style="margin-top:14px; padding:16px; background:var(--bg); border-radius:8px;">
+      <h4 style="color:var(--accent-2); margin-bottom:8px;">${s.title}</h4>
+      <p style="font-size:13px; color:var(--text-dim); margin-bottom:14px;"><strong>Exemplo:</strong> ${s.example}</p>
+      
+      <div class="comparison-chart">
+        <div class="chart-row">
+          <div class="chart-label">🔍 Apenas RAG</div>
+          <div class="chart-bar">
+            <div class="chart-fill" style="width:${s.scores.rag}%; background:var(--accent);">${s.scores.rag}%</div>
+          </div>
+          <div class="chart-value" style="color:var(--accent);">${s.scores.rag}%</div>
+        </div>
+        <div class="chart-row">
+          <div class="chart-label">🎯 Apenas Fine-tuning</div>
+          <div class="chart-bar">
+            <div class="chart-fill" style="width:${s.scores.ft}%; background:var(--warn);">${s.scores.ft}%</div>
+          </div>
+          <div class="chart-value" style="color:var(--warn);">${s.scores.ft}%</div>
+        </div>
+        <div class="chart-row">
+          <div class="chart-label">🔗 RAG + Fine-tuning</div>
+          <div class="chart-bar">
+            <div class="chart-fill" style="width:${s.scores.combo}%; background:var(--success);">${s.scores.combo}%</div>
+          </div>
+          <div class="chart-value" style="color:var(--success);">${s.scores.combo}%</div>
+        </div>
+      </div>
+      
+      <div style="margin-top:14px; padding:12px; background:var(--bg-3); border-radius:6px; font-size:13px; color:var(--text);">
+        <strong>Explicação:</strong> ${s.explanation}
+      </div>
+    </div>
+  `;
+}
+
+renderScenario();
+
+// ===== QUIZ =====
+document.querySelectorAll('.quiz-q').forEach(q => {
+  const correct = parseInt(q.dataset.correct);
+  const feedback = q.querySelector('.quiz-feedback');
+  q.querySelectorAll('.quiz-opt').forEach(opt => {
+    opt.addEventListener('click', () => {
+      const idx = parseInt(opt.dataset.idx);
+      q.querySelectorAll('.quiz-opt').forEach(o => o.classList.remove('correct', 'wrong'));
+      if (idx === correct) {
+        opt.classList.add('correct');
+        feedback.textContent = '✅ Correto!';
+        feedback.style.color = 'var(--success)';
+      } else {
+        opt.classList.add('wrong');
+        q.querySelector(`[data-idx="${correct}"]`).classList.add('correct');
+        feedback.textContent = '❌ Não foi dessa vez. A resposta correta está destacada.';
+        feedback.style.color = 'var(--error)';
+      }
+      feedback.style.display = 'block';
+    });
+  });
+});
+</script>
+
+</body>
+</html>

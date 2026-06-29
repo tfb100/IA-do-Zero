@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LLMs — Grandes Modelos de Linguagem — Módulo 5 | Curso Completo de IA</title>
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --bg-2: #111827;
+    --bg-3: #1a2235;
+    --border: #2a3550;
+    --text: #e4e9f2;
+    --text-dim: #8b95a8;
+    --accent: #7c5cff;
+    --accent-2: #00d4ff;
+    --success: #10b981;
+    --warn: #f59e0b;
+    --error: #ef4444;
+    --code-bg: #0d1424;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: rgba(10, 14, 26, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100; padding: 14px 24px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  nav .logo { font-weight: 700; font-size: 18px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  nav .menu { display: flex; gap: 8px; flex-wrap: wrap; }
+  nav .menu a {
+    color: var(--text-dim); text-decoration: none; font-size: 13px;
+    padding: 6px 12px; border-radius: 6px; transition: all 0.2s;
+  }
+  nav .menu a:hover { color: var(--text); background: var(--bg-3); }
+  nav .menu .current { color: var(--accent-2); background: var(--bg-3); }
+
+  header.hero {
+    padding: 120px 24px 60px;
+    text-align: center;
+    background: radial-gradient(ellipse at top, rgba(124, 92, 255, 0.15), transparent 60%);
+    border-bottom: 1px solid var(--border);
+  }
+  header.hero .tag {
+    display: inline-block; padding: 4px 12px; background: var(--bg-3);
+    border: 1px solid var(--border); border-radius: 20px;
+    font-size: 12px; color: var(--accent-2); margin-bottom: 20px;
+  }
+  header.hero .breadcrumb {
+    font-size: 13px; color: var(--text-dim); margin-bottom: 16px;
+  }
+  header.hero .breadcrumb span { color: var(--accent); }
+  header.hero h1 {
+    font-size: clamp(32px, 5vw, 56px); font-weight: 800;
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 50%, var(--accent-2) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    margin-bottom: 16px; letter-spacing: -1px;
+  }
+  header.hero p { color: var(--text-dim); font-size: 18px; max-width: 700px; margin: 0 auto 24px; }
+  header.hero .chips { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  header.hero .chip {
+    padding: 6px 14px; background: var(--bg-2); border: 1px solid var(--border);
+    border-radius: 20px; font-size: 13px; color: var(--text-dim);
+  }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 40px 24px; }
+  section.module {
+    margin-bottom: 60px; padding: 32px;
+    background: var(--bg-2); border: 1px solid var(--border);
+    border-radius: 16px;
+  }
+  section.module h2 {
+    font-size: 28px; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  section.module h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    border-radius: 8px; font-size: 16px; font-weight: 700; color: #fff;
+  }
+  section.module .subtitle { color: var(--text-dim); margin-bottom: 24px; font-size: 15px; }
+  section.module h3 { font-size: 20px; margin: 28px 0 12px; color: var(--accent-2); }
+  section.module p { margin-bottom: 14px; color: var(--text); }
+  section.module ul { margin: 10px 0 14px 24px; }
+  section.module li { margin-bottom: 6px; color: var(--text); }
+  section.module strong { color: var(--accent-2); }
+
+  .concept-box {
+    background: linear-gradient(135deg, rgba(124, 92, 255, 0.12), rgba(0, 212, 255, 0.08));
+    border: 1px solid var(--accent);
+    border-radius: 14px;
+    padding: 22px 26px;
+    margin: 20px 0 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .concept-box::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  }
+  .concept-box .concept-label {
+    display: inline-block;
+    font-size: 11px; font-weight: 700; letter-spacing: 1px;
+    color: var(--accent-2); text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .concept-box .analogy {
+    font-size: 17px; font-weight: 600; color: var(--text);
+    margin-bottom: 10px; line-height: 1.4;
+  }
+  .concept-box .analogy .emoji { font-size: 22px; margin-right: 8px; }
+  .concept-box .explanation {
+    font-size: 14px; color: var(--text-dim); line-height: 1.6;
+  }
+
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 20px 0; }
+  .card {
+    background: var(--bg-3); border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px; transition: all 0.2s;
+  }
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .card .icon { font-size: 28px; margin-bottom: 8px; }
+  .card h4 { font-size: 16px; margin-bottom: 6px; color: var(--text); }
+  .card p { font-size: 14px; color: var(--text-dim); margin: 0; }
+
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
+  @media (max-width: 700px) { .compare { grid-template-columns: 1fr; } }
+  .compare-box {
+    padding: 16px; border-radius: 10px; border: 1px solid var(--border);
+  }
+  .compare-box.bad { background: rgba(239, 68, 68, 0.08); border-color: rgba(239, 68, 68, 0.3); }
+  .compare-box.good { background: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.3); }
+  .compare-box.neutral { background: rgba(124, 92, 255, 0.08); border-color: rgba(124, 92, 255, 0.3); }
+  .compare-box h5 { margin-bottom: 8px; font-size: 14px; }
+  .compare-box.bad h5 { color: var(--error); }
+  .compare-box.good h5 { color: var(--success); }
+  .compare-box.neutral h5 { color: var(--accent); }
+
+  pre {
+    background: var(--code-bg); border: 1px solid var(--border);
+    border-radius: 10px; padding: 18px; overflow-x: auto;
+    font-family: 'Monaco', 'Consolas', monospace; font-size: 13px;
+    margin: 14px 0; line-height: 1.6;
+  }
+  code { font-family: 'Monaco', 'Consolas', monospace; }
+  .kw { color: #c792ea; }
+  .str { color: #c3e88d; }
+  .num { color: #f78c6c; }
+  .com { color: #546e7a; font-style: italic; }
+  .fn { color: #82aaff; }
+  .var { color: #ffcb6b; }
+
+  table {
+    width: 100%; border-collapse: collapse; margin: 14px 0;
+    background: var(--bg-3); border-radius: 10px; overflow: hidden;
+  }
+  th, td { padding: 12px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px; }
+  th { background: var(--bg); color: var(--accent-2); font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+
+  .tip-box {
+    background: rgba(124, 92, 255, 0.08); border-left: 3px solid var(--accent);
+    padding: 14px 18px; border-radius: 8px; margin: 16px 0;
+    font-size: 14px;
+  }
+  .tip-box.warn { background: rgba(245, 158, 11, 0.08); border-left-color: var(--warn); }
+  .tip-box strong { color: var(--accent); }
+  .tip-box.warn strong { color: var(--warn); }
+
+  .simulator {
+    background: var(--bg-3); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px; margin: 20px 0;
+  }
+  .simulator h4 { margin-bottom: 14px; color: var(--accent-2); }
+  .slider-row { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; flex-wrap: wrap; }
+  .slider-row label { min-width: 140px; font-size: 14px; }
+  .slider-row input[type="range"] { flex: 1; accent-color: var(--accent); min-width: 150px; }
+  .slider-row .value {
+    min-width: 80px; text-align: right; font-family: monospace;
+    background: var(--bg); padding: 4px 10px; border-radius: 6px;
+    color: var(--accent-2); font-weight: 600;
+  }
+
+  /* TOKEN PREDICTION VIZ */
+  .token-pred-container {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 14px 0;
+  }
+  .token-sequence {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .token-item {
+    padding: 8px 14px;
+    background: var(--bg-3);
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s;
+  }
+  .token-item.current {
+    border-color: var(--accent-2);
+    background: rgba(0, 212, 255, 0.15);
+    box-shadow: 0 0 12px var(--accent-2);
+  }
+  .token-item.predicted {
+    border-color: var(--success);
+    background: rgba(16, 185, 129, 0.15);
+  }
+  .predictions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .prediction-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    background: var(--bg-3);
+    border-radius: 6px;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .prediction-item:hover {
+    background: rgba(124, 92, 255, 0.1);
+    transform: translateX(4px);
+  }
+  .prediction-item .pred-token {
+    font-weight: 700;
+    color: var(--text);
+    min-width: 100px;
+  }
+  .prediction-item .pred-bar {
+    flex: 1;
+    height: 20px;
+    background: var(--bg-2);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+  }
+  .prediction-item .pred-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    transition: width 0.5s ease;
+  }
+  .prediction-item .pred-prob {
+    min-width: 60px;
+    text-align: right;
+    font-family: monospace;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--accent-2);
+  }
+
+  /* CONTEXT WINDOW VIZ */
+  .context-window {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 14px 0;
+  }
+  .cw-bar {
+    display: flex;
+    height: 60px;
+    background: var(--bg-3);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 14px;
+    position: relative;
+  }
+  .cw-segment {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .cw-segment:hover {
+    opacity: 0.8;
+  }
+  .cw-segment.system { background: var(--accent); }
+  .cw-segment.context { background: var(--accent-2); }
+  .cw-segment.question { background: var(--success); }
+  .cw-segment.output { background: var(--warn); }
+  .cw-segment.overflow { background: var(--error); }
+  .cw-legend {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 12px;
+  }
+  .cw-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .cw-legend-color {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+  }
+
+  /* MODEL COMPARISON */
+  .model-card {
+    background: var(--bg-3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 12px;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .model-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .model-card .model-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .model-card .model-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .model-card .model-badge {
+    padding: 4px 10px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .model-card .model-specs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .model-card .spec-item {
+    display: flex;
+    flex-direction: column;
+  }
+  .model-card .spec-label {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-bottom: 2px;
+  }
+  .model-card .spec-value {
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .quiz-q {
+    background: var(--bg-3); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px; margin-bottom: 16px;
+  }
+  .quiz-q .q-text { font-weight: 600; margin-bottom: 12px; font-size: 15px; }
+  .quiz-opt {
+    display: block; padding: 10px 14px; margin-bottom: 6px;
+    background: var(--bg-2); border: 1px solid var(--border);
+    border-radius: 8px; cursor: pointer; transition: all 0.2s;
+    font-size: 14px;
+  }
+  .quiz-opt:hover { border-color: var(--accent); }
+  .quiz-opt.correct { background: rgba(16, 185, 129, 0.15); border-color: var(--success); color: var(--success); }
+  .quiz-opt.wrong { background: rgba(239, 68, 68, 0.15); border-color: var(--error); color: var(--error); }
+  .quiz-feedback { margin-top: 10px; font-size: 13px; color: var(--text-dim); display: none; }
+
+  .next-module {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(0, 212, 255, 0.08));
+    border: 1px solid var(--success);
+    border-radius: 14px;
+    padding: 22px 26px;
+    margin: 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .next-module .nm-icon { font-size: 48px; }
+  .next-module .nm-content { flex: 1; min-width: 240px; }
+  .next-module .nm-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 1px;
+    color: var(--success); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .next-module .nm-title {
+    font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 4px;
+  }
+  .next-module .nm-desc { font-size: 14px; color: var(--text-dim); }
+
+  footer {
+    text-align: center; padding: 40px 24px;
+    border-top: 1px solid var(--border); color: var(--text-dim);
+    font-size: 13px;
+  }
+  footer strong { color: var(--accent-2); }
+
+  html { scroll-behavior: smooth; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><span style="display:inline-flex; align-items:center; gap:8px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00d4ff" /><stop offset="100%" stop-color="#7c5cff" /></linearGradient></defs><path d="M12 2L2 7l10 5 10-5-10-5z" /><path d="M2 17l10 5 10-5" /><path d="M2 12l10 5 10-5" /></svg>IA do Zero</span></div>
+  <div class="menu">
+    <a href="#">Módulo 0 · Introdução</a>
+    <a href="#">Módulo 1 · ML</a>
+    <a href="#">Módulo 2 · Redes Neurais</a>
+    <a href="#">Módulo 3 · NLP</a>
+    <a href="#">Módulo 4 · Transformers</a>
+    <a href="#" class="current">Módulo 5 · LLMs</a>
+    <a href="#">→ RAG</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="breadcrumb">Curso Completo de IA · <span>Fase 2: Linguagem</span> · Módulo 5 de 12</div>
+  <div class="tag">Módulo 5 · Guia Interativo · 2026</div>
+  <h1>LLMs — Grandes Modelos de Linguagem</h1>
+  <p>GPT, Claude, Llama — como funcionam os modelos que geram texto. Pré-treinamento, fine-tuning, RLHF, context window e como escolher o modelo certo.</p>
+  <div class="chips">
+    <span class="chip">📚 Pré-treinamento</span>
+    <span class="chip">🎯 Fine-tuning</span>
+    <span class="chip">👥 RLHF</span>
+    <span class="chip">🌡️ Temperature</span>
+    <span class="chip">📏 Context Window</span>
+  </div>
+</header>
+
+<main>
+
+<!-- MÓDULO 1: O QUE SÃO LLMS -->
+<section class="module" id="m1">
+  <h2><span class="num">1</span> O que são LLMs?</h2>
+  <p class="subtitle">Modelos gigantes treinados em trilhões de tokens — e por que eles impressionam tanto.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">📚</span>Um LLM é como um <strong>escritor que leu toda a internet</strong> — livros, artigos, fóruns, código. Ele sabe muita coisa, mas não "entende" como humanos. Apenas prevê qual palavra vem a seguir com base em padrões estatísticos.</div>
+    <div class="explanation">
+      LLM (Large Language Model) é um modelo de linguagem baseado em Transformers, treinado em enormes quantidades de texto. O treinamento ensina o modelo a prever o próximo token (palavra ou subpalavra) dado o contexto anterior. Após o treinamento, o modelo pode gerar texto coerente, responder perguntas, traduzir, resumir e muito mais.
+    </div>
+  </div>
+
+  <h3>Por que "Large"?</h3>
+  <p>A escala é o que torna LLMs especiais. Modelos modernos têm:</p>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">🔢</div>
+      <h4>Bilhões de parâmetros</h4>
+      <p>GPT-3: 175B, Llama 3: 70B, Claude 3: ~200B (estimado). Mais parâmetros = mais capacidade de aprender padrões complexos.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📖</div>
+      <h4>Trilhões de tokens</h4>
+      <p>Treinados em terabytes de texto: Wikipedia, livros, web, código. GPT-3: ~300B tokens. Llama 2: 2T tokens.</p>
+    </div>
+    <div class="card">
+      <div class="icon">💻</div>
+      <h4>Compute massivo</h4>
+      <p>Treinamento custa milhões de dólares em GPUs (A100, H100). GPT-4 provavelmente custou >$100M para treinar.</p>
+    </div>
+  </div>
+
+  <h3>O que LLMs fazem bem (e mal)</h3>
+  <div class="compare">
+    <div class="compare-box good">
+      <h5>✅ Pontos fortes</h5>
+      <p style="font-size:13px;">• Geram texto coerente e fluente</p>
+      <p style="font-size:13px;">• Respondem perguntas sobre conhecimento geral</p>
+      <p style="font-size:13px;">• Traduzem, resumem, reescrevem</p>
+      <p style="font-size:13px;">• Escrevem código, e-mails, artigos</p>
+      <p style="font-size:13px;">• Seguem instruções complexas</p>
+    </div>
+    <div class="compare-box bad">
+      <h5>❌ Limitações</h5>
+      <p style="font-size:13px;">• Não sabem o que aconteceu depois do treinamento</p>
+      <p style="font-size:13px;">• Alucinam (inventam informações)</p>
+      <p style="font-size:13px;">• Não entendem de verdade (só padrões)</p>
+      <p style="font-size:13px;">• Viés dos dados de treinamento</p>
+      <p style="font-size:13px;">• Context window limitado</p>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 No RAG:</strong> LLMs são o motor de geração. Eles recebem o contexto recuperado (chunks) e geram a resposta final. Por isso é crucial entender como funcionam — para escrever prompts melhores e escolher o modelo certo.
+  </div>
+</section>
+
+<!-- MÓDULO 2: PRÉ-TREINAMENTO -->
+<section class="module" id="m2">
+  <h2><span class="num">2</span> Pré-treinamento — aprendendo a linguagem</h2>
+  <p class="subtitle">A fase onde o modelo "lê" a internet inteira e aprende padrões de linguagem.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">🎓</span>Pré-treinamento é como <strong>uma criança aprendendo a língua</strong>. Ela ouve milhões de frases e, sem ninguém explicar gramática, descobre sozinha os padrões: "depois de 'o', geralmente vem um substantivo", "verbos vêm depois do sujeito", etc.</div>
+    <div class="explanation">
+      O objetivo do pré-treinamento é simples: dado um texto, prever o próximo token. O modelo vê trilhões de exemplos e ajusta seus pesos para minimizar o erro de previsão. Após o treinamento, ele internalizou padrões de linguagem, conhecimento factual e até raciocínio básico.
+    </div>
+  </div>
+
+  <h3>Next Token Prediction</h3>
+  <pre><span class="com"># Objetivo do pré-treinamento</span>
+<span class="com"># Dado: "O gato dormiu no"</span>
+<span class="com"># Prever: "sofá" (probabilidade 0.72)</span>
+
+<span class="com"># O modelo vê:</span>
+tokens = [<span class="str">"O"</span>, <span class="str">"gato"</span>, <span class="str">"dormiu"</span>, <span class="str">"no"</span>]
+
+<span class="com"># E prevê distribuição de probabilidades:</span>
+probs = {
+    <span class="str">"sofá"</span>: <span class="num">0.72</span>,
+    <span class="str">"chão"</span>: <span class="num">0.15</span>,
+    <span class="str">"telhado"</span>: <span class="num">0.08</span>,
+    <span class="str">"colo"</span>: <span class="num">0.03</span>,
+    <span class="str">"outro"</span>: <span class="num">0.02</span>
+}
+
+<span class="com"># Loss function: cross-entropy</span>
+<span class="com"># Penaliza o modelo se o token correto tinha baixa probabilidade</span></pre>
+
+  <h3>🎮 Simulador: Next Token Prediction</h3>
+  <div class="simulator">
+    <h4>Veja como o modelo prevê o próximo token</h4>
+    <div class="token-pred-container">
+      <div class="token-sequence" id="tokenSequence">
+        <div class="token-item">O</div>
+        <div class="token-item">contrato</div>
+        <div class="token-item">vence</div>
+        <div class="token-item">em</div>
+        <div class="token-item current">?</div>
+      </div>
+      <div class="predictions" id="predictions">
+        <!-- Predições são renderizadas via JS -->
+      </div>
+    </div>
+    <p style="font-size:12px; color:var(--text-dim); margin-top:10px;">
+      <strong>Interpretação:</strong> o modelo calcula probabilidades para todos os tokens do vocabulário. Os mais prováveis são mostrados. Clique em uma predição para "escolhê-la" e ver a próxima predição.
+    </p>
+  </div>
+
+  <h3>Dados de treinamento</h3>
+  <table>
+    <tr>
+      <th>Modelo</th>
+      <th>Tokens de treino</th>
+      <th>Fontes</th>
+      <th>Ano</th>
+    </tr>
+    <tr>
+      <td><strong>GPT-3</strong></td>
+      <td>~300B</td>
+      <td>Web, livros, Wikipedia</td>
+      <td>2020</td>
+    </tr>
+    <tr>
+      <td><strong>Llama 2</strong></td>
+      <td>2T</td>
+      <td>Web, código, livros</td>
+      <td>2023</td>
+    </tr>
+    <tr>
+      <td><strong>Claude 3</strong></td>
+      <td>~5T (estimado)</td>
+      <td>Web, livros, código</td>
+      <td>2024</td>
+    </tr>
+    <tr>
+      <td><strong>GPT-4</strong></td>
+      <td>~13T (estimado)</td>
+      <td>Web, livros, código, multilíngue</td>
+      <td>2023</td>
+    </tr>
+  </table>
+
+  <h3>O que o modelo aprende?</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">📝</div>
+      <h4>Gramática e sintaxe</h4>
+      <p>Estrutura das frases, concordância, pontuação.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🌍</div>
+      <h4>Conhecimento factual</h4>
+      <p>Datas, nomes, eventos históricos, conceitos científicos.</p>
+    </div>
+    <div class="card">
+      <div class="icon">💻</div>
+      <h4>Programação</h4>
+      <p>Sintaxe de linguagens, padrões de código, APIs.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🧠</div>
+      <h4>Raciocínio básico</h4>
+      <p>Lógica, matemática simples, analogias.</p>
+    </div>
+  </div>
+
+  <div class="tip-box warn">
+    <strong>⚠️ Limitação crucial:</strong> o modelo só sabe o que estava nos dados de treinamento. Se o corte foi em 2023, ele não sabe nada de 2024. É por isso que precisamos de RAG — para injetar conhecimento atualizado!
+  </div>
+</section>
+
+<!-- MÓDULO 3: FINE-TUNING -->
+<section class="module" id="m3">
+  <h2><span class="num">3</span> Fine-tuning — adaptando ao seu domínio</h2>
+  <p class="subtitle">Pós-treinamento supervisionado para tarefas específicas.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">🎯</span>Fine-tuning é como <strong>contratar um escritor genial e treiná-lo na sua empresa</strong>. Ele já sabe escrever, mas agora aprende o tom, jargão e processos específicos da sua organização.</div>
+    <div class="explanation">
+      Após o pré-treinamento, o modelo é um "escritor genérico". Fine-tuning supervisionado (SFT) ajusta o modelo com exemplos específicos de como ele deve responder. Ex: pares de (pergunta, resposta ideal) para um chatbot de suporte.
+    </div>
+  </div>
+
+  <h3>Tipos de fine-tuning</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">🎯</div>
+      <h4>Supervised Fine-Tuning (SFT)</h4>
+      <p>Treina com pares (input, output) ideais. Ex: perguntas de clientes + respostas perfeitas de especialistas.</p>
+    </div>
+    <div class="card">
+      <div class="icon">⚡</div>
+      <h4>LoRA / QLoRA</h4>
+      <p>Fine-tuning eficiente: congela a maior parte do modelo e ajusta apenas pequenas matrizes. 10x mais barato.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🏥</div>
+      <h4>Domain-specific</h4>
+      <p>Adapta para domínios específicos: médico, jurídico, técnico. Usa dados do domínio para fine-tuning.</p>
+    </div>
+  </div>
+
+  <h3>Exemplo: fine-tuning para suporte da Nimbus Cloud</h3>
+  <pre><span class="com"># Dataset de fine-tuning</span>
+training_data = [
+    {
+        <span class="str">"input"</span>: <span class="str">"Qual o timeout do endpoint /v2/sync?"</span>,
+        <span class="str">"output"</span>: <span class="str">"O timeout padrão do endpoint /v2/sync é 30 segundos. Para arquivos maiores que 500MB, recomendamos aumentar a variável NIMBUS_TIMEOUT para 120 segundos."</span>
+    },
+    {
+        <span class="str">"input"</span>: <span class="str">"Como aumentar o timeout?"</span>,
+        <span class="str">"output"</span>: <span class="str">"Para aumentar o timeout, edite o arquivo de configuração config.yaml e adicione: NIMBUS_TIMEOUT: 120. Reinicie o serviço após a alteração."</span>
+    },
+    <span class="com"># ... milhares de exemplos</span>
+]
+
+<span class="com"># Fine-tuning com Hugging Face</span>
+<span class="kw">from</span> transformers <span class="kw">import</span> AutoModelForCausalLM, AutoTokenizer, Trainer
+
+model = AutoModelForCausalLM.<span class="fn">from_pretrained</span>(<span class="str">"meta-llama/Llama-3-8b"</span>)
+tokenizer = AutoTokenizer.<span class="fn">from_pretrained</span>(<span class="str">"meta-llama/Llama-3-8b"</span>)
+
+<span class="com"># Configura treinamento</span>
+trainer = <span class="fn">Trainer</span>(
+    model=model,
+    train_dataset=training_data,
+    args=<span class="fn">TrainingArguments</span>(
+        output_dir=<span class="str">"./nimbus-support-model"</span>,
+        num_train_epochs=<span class="num">3</span>,
+        per_device_train_batch_size=<span class="num">4</span>,
+        learning_rate=<span class="num">2e-5</span>
+    )
+)
+
+<span class="com"># Treina</span>
+trainer.<span class="fn">train</span>()
+
+<span class="com"># Salva modelo fine-tuned</span>
+model.<span class="fn">save_pretrained</span>(<span class="str">"./nimbus-support-model"</span>)</pre>
+
+  <h3>Quando usar fine-tuning vs RAG?</h3>
+  <div class="compare">
+    <div class="compare-box neutral">
+      <h5>🎯 Fine-tuning</h5>
+      <p style="font-size:13px;"><strong>Use quando:</strong></p>
+      <ul style="font-size:13px; margin-top:6px;">
+        <li>Precisa de tom/estilo específico</li>
+        <li>Tarefa muito específica (ex: classificar tickets)</li>
+        <li>Dados de treinamento são estáveis</li>
+        <li>Latência crítica (fine-tuned é mais rápido)</li>
+      </ul>
+    </div>
+    <div class="compare-box good">
+      <h5>🔍 RAG</h5>
+      <p style="font-size:13px;"><strong>Use quando:</strong></p>
+      <ul style="font-size:13px; margin-top:6px;">
+        <li>Conhecimento muda frequentemente</li>
+        <li>Precisa de citações/fontes</li>
+        <li>Base de conhecimento muito grande</li>
+        <li>Não quer treinar modelo (caro)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 Combinação poderosa:</strong> RAG + Fine-tuning. Use fine-tuning para adaptar o modelo ao domínio (tom, jargão) e RAG para injetar conhecimento atualizado. É o melhor dos dois mundos.
+  </div>
+</section>
+
+<!-- MÓDULO 4: RLHF -->
+<section class="module" id="m4">
+  <h2><span class="num">4</span> RLHF — alinhamento com humanos</h2>
+  <p class="subtitle">Como fazer o modelo seguir instruções e evitar respostas tóxicas.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">👥</span>RLHF é como <strong>treinar um cachorro com petiscos</strong>. O modelo gera respostas, humanos avaliam quais são boas, e o modelo aprende a gerar mais respostas do tipo "bom". É aprendizado por reforço com feedback humano.</div>
+    <div class="explanation">
+      Após o fine-tuning, o modelo ainda pode gerar respostas ruins, tóxicas ou que não seguem instruções. RLHF (Reinforcement Learning from Human Feedback) ajusta o modelo para alinhar com preferências humanas: ser útil, inofensivo e honesto.
+    </div>
+  </div>
+
+  <h3>As 3 etapas do RLHF</h3>
+  <ol style="margin-left:24px;">
+    <li><strong>Coleta de dados:</strong> humanos comparam pares de respostas (A vs B) e escolhem a melhor</li>
+    <li><strong>Treino do reward model:</strong> um modelo aprende a prever quais respostas humanos preferem</li>
+    <li><strong>Refinamento com PPO:</strong> o LLM é ajustado para maximizar a recompensa do reward model</li>
+  </ol>
+
+  <h3>Exemplo: comparando respostas</h3>
+  <pre><span class="com"># Humano compara duas respostas</span>
+Pergunta: <span class="str">"Como aumentar o timeout?"</span>
+
+Resposta A: <span class="str">"Edite config.yaml e adicione NIMBUS_TIMEOUT: 120."</span>
+Resposta B: <span class="str">"Você pode tentar reiniciar o servidor ou verificar se há problemas de rede."</span>
+
+<span class="com"># Humano escolhe: A é melhor (mais específica e útil)</span>
+<span class="com"># Reward model aprende: respostas específicas > respostas vagas</span>
+
+<span class="com"># Após RLHF, o modelo gera mais respostas do tipo A</span></pre>
+
+  <h3>Por que RLHF é importante?</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">✅</div>
+      <h4>Segue instruções</h4>
+      <p>Modelo aprende a fazer o que o usuário pede, não só completar texto.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🛡️</div>
+      <h4>Mais seguro</h4>
+      <p>Evita respostas tóxicas, prejudiciais ou antiéticas.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎯</div>
+      <h4>Mais útil</h4>
+      <p>Respostas mais relevantes, completas e bem formatadas.</p>
+    </div>
+  </div>
+
+  <div class="tip-box warn">
+    <strong>⚠️ Custo:</strong> RLHF é caro — precisa de milhares de avaliadores humanos. Por isso modelos open-source (Llama) geralmente não têm RLHF, apenas fine-tuning. Modelos comerciais (GPT-4, Claude) têm RLHF extensivo.
+  </div>
+</section>
+
+<!-- MÓDULO 5: TEMPERATURE E SAMPLING -->
+<section class="module" id="m5">
+  <h2><span class="num">5</span> Temperature e Sampling — controlando a geração</h2>
+  <p class="subtitle">Como ajustar a "criatividade" do modelo.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">🎲</span>Temperature é como <strong>ajustar o nível de ousadia de um escritor</strong>. Temperature baixa = escritor conservador, sempre escolhe a palavra mais óbvia. Temperature alta = escritor criativo, arrisca palavras menos comuns.</div>
+  </div>
+
+  <h3>🎮 Simulador: Temperature</h3>
+  <div class="simulator">
+    <h4>Ajuste a temperature e veja como a distribuição de probabilidade muda</h4>
+    <div class="slider-row">
+      <label>Temperature:</label>
+      <input type="range" id="temperature" min="0.1" max="2.0" value="0.7" step="0.1">
+      <span class="value" id="tempVal">0.7</span>
+    </div>
+    <div class="token-pred-container">
+      <div class="token-sequence">
+        <div class="token-item">O</div>
+        <div class="token-item">contrato</div>
+        <div class="token-item">vence</div>
+        <div class="token-item">em</div>
+        <div class="token-item current">?</div>
+      </div>
+      <div class="predictions" id="tempPredictions">
+        <!-- Renderizado via JS -->
+      </div>
+    </div>
+    <p style="font-size:12px; color:var(--text-dim); margin-top:10px;">
+      <strong>Interpretação:</strong> temperature baixa (0.1) = distribuição "afiada", quase determinística. Temperature alta (1.5) = distribuição "achatada", mais aleatória.
+    </p>
+  </div>
+
+  <h3>A fórmula</h3>
+  <pre><span class="com"># Temperature scaling</span>
+probs_adjusted = <span class="fn">softmax</span>(logits / temperature)
+
+<span class="com"># Onde:</span>
+<span class="com"># logits = scores brutos do modelo (antes de softmax)</span>
+<span class="com"># temperature = hiperparâmetro (0.1 a 2.0)</span>
+
+<span class="com"># Exemplo:</span>
+logits = [<span class="num">5.0</span>, <span class="num">3.0</span>, <span class="num">1.0</span>]  <span class="com"># scores brutos</span>
+
+<span class="com"># Temperature = 0.1 (baixa)</span>
+probs_low = [<span class="num">0.88</span>, <span class="num">0.11</span>, <span class="num">0.01</span>]  <span class="com"># quase determinístico</span>
+
+<span class="com"># Temperature = 1.0 (normal)</span>
+probs_normal = [<span class="num">0.76</span>, <span class="num">0.20</span>, <span class="num">0.04</span>]
+
+<span class="com"># Temperature = 2.0 (alta)</span>
+probs_high = [<span class="num">0.55</span>, <span class="num">0.30</span>, <span class="num">0.15</span>]  <span class="com"># mais aleatório</span></pre>
+
+  <h3>Outros parâmetros de sampling</h3>
+  <table>
+    <tr>
+      <th>Parâmetro</th>
+      <th>O que faz</th>
+      <th>Valores típicos</th>
+    </tr>
+    <tr>
+      <td><strong>Temperature</strong></td>
+      <td>Controla aleatoriedade da distribuição</td>
+      <td>0.1 (determinístico) a 1.5 (criativo)</td>
+    </tr>
+    <tr>
+      <td><strong>Top-p (nucleus)</strong></td>
+      <td>Considera só tokens que somam p% da probabilidade</td>
+      <td>0.9 (considera top 90%)</td>
+    </tr>
+    <tr>
+      <td><strong>Top-k</strong></td>
+      <td>Considera só os k tokens mais prováveis</td>
+      <td>50 (top 50 tokens)</td>
+    </tr>
+    <tr>
+      <td><strong>Repetition penalty</strong></td>
+      <td>Penaliza tokens já gerados (evita repetição)</td>
+      <td>1.1 a 1.3</td>
+    </tr>
+  </table>
+
+  <h3>Quando usar cada temperature?</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">🎯</div>
+      <h4>Temperature baixa (0.1-0.3)</h4>
+      <p><strong>Use para:</strong> código, extração de dados, respostas factuais, classificação.</p>
+      <p style="font-size:12px; color:var(--text-dim); margin-top:8px;">Quando precisão > criatividade.</p>
+    </div>
+    <div class="card">
+      <div class="icon">💬</div>
+      <h4>Temperature média (0.5-0.8)</h4>
+      <p><strong>Use para:</strong> chatbots, Q&A, resumos, tradução.</p>
+      <p style="font-size:12px; color:var(--text-dim); margin-top:8px;">Balanço entre coerência e variedade.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎨</div>
+      <h4>Temperature alta (1.0-1.5)</h4>
+      <p><strong>Use para:</strong> brainstorming, escrita criativa, geração de ideias.</p>
+      <p style="font-size:12px; color:var(--text-dim); margin-top:8px;">Quando criatividade > precisão.</p>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 No RAG:</strong> use temperature baixa (0.1-0.3) para respostas factuais baseadas em documentos. Você quer que o modelo seja preciso e cite fontes, não criativo.
+  </div>
+</section>
+
+<!-- MÓDULO 6: CONTEXT WINDOW -->
+<section class="module" id="m6">
+  <h2><span class="num">6</span> Context Window — o limite de memória</h2>
+  <p class="subtitle">Quantos tokens o modelo pode processar de uma vez — e por que isso importa.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">📏</span>Context window é como a <strong>mesa de trabalho de um escritor</strong>. Se a mesa é pequena, ele só consegue ter alguns livros abertos ao mesmo tempo. Se é grande, pode consultar mais fontes. O context window define quanto "contexto" o modelo pode ver de uma vez.</div>
+  </div>
+
+  <h3>🎮 Simulador: Context Window</h3>
+  <div class="simulator">
+    <h4>Veja como o contexto é distribuído no window</h4>
+    <div class="slider-row">
+      <label>Context window:</label>
+      <input type="range" id="contextWindow" min="2048" max="128000" value="8192" step="1024">
+      <span class="value" id="cwVal">8192 tok</span>
+    </div>
+    <div class="slider-row">
+      <label>Tamanho do prompt:</label>
+      <input type="range" id="promptSize" min="500" max="10000" value="3000" step="100">
+      <span class="value" id="promptVal">3000 tok</span>
+    </div>
+    <div class="slider-row">
+      <label>Tamanho dos chunks:</label>
+      <input type="range" id="chunkSize" min="200" max="2000" value="800" step="50">
+      <span class="value" id="chunkVal">800 tok</span>
+    </div>
+    <div class="context-window">
+      <div class="cw-bar" id="cwBar">
+        <!-- Segmentos são renderizados via JS -->
+      </div>
+      <div class="cw-legend">
+        <div class="cw-legend-item">
+          <div class="cw-legend-color" style="background:var(--accent);"></div>
+          <span>System prompt</span>
+        </div>
+        <div class="cw-legend-item">
+          <div class="cw-legend-color" style="background:var(--accent-2);"></div>
+          <span>Contexto (chunks)</span>
+        </div>
+        <div class="cw-legend-item">
+          <div class="cw-legend-color" style="background:var(--success);"></div>
+          <span>Pergunta</span>
+        </div>
+        <div class="cw-legend-item">
+          <div class="cw-legend-color" style="background:var(--warn);"></div>
+          <span>Output (reserva)</span>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:14px; padding:12px; background:var(--bg); border-radius:8px; font-size:13px;">
+      <strong>Chunks que cabem:</strong> <span id="chunksFit" style="color:var(--accent-2);">0</span><br>
+      <strong>Espaço restante:</strong> <span id="remainingSpace" style="color:var(--success);">0 tok</span>
+    </div>
+    <p style="font-size:12px; color:var(--text-dim); margin-top:10px;">
+      <strong>Interpretação:</strong> o context window é dividido entre system prompt, contexto (chunks recuperados), pergunta do usuário e reserva para output. Se os chunks não cabem, você precisa recuperar menos ou usar chunks menores.
+    </p>
+  </div>
+
+  <h3>Context windows de modelos populares</h3>
+  <table>
+    <tr>
+      <th>Modelo</th>
+      <th>Context Window</th>
+      <th>Equivalente em páginas</th>
+    </tr>
+    <tr>
+      <td><strong>GPT-3.5</strong></td>
+      <td>4096 tokens</td>
+      <td>~3 páginas</td>
+    </tr>
+    <tr>
+      <td><strong>GPT-4</strong></td>
+      <td>8192 tokens</td>
+      <td>~6 páginas</td>
+    </tr>
+    <tr>
+      <td><strong>GPT-4 Turbo</strong></td>
+      <td>128.000 tokens</td>
+      <td>~100 páginas</td>
+    </tr>
+    <tr>
+      <td><strong>Claude 3</strong></td>
+      <td>200.000 tokens</td>
+      <td>~150 páginas</td>
+    </tr>
+    <tr>
+      <td><strong>Llama 3</strong></td>
+      <td>8192 tokens</td>
+      <td>~6 páginas</td>
+    </tr>
+    <tr>
+      <td><strong>Mistral</strong></td>
+      <td>32.000 tokens</td>
+      <td>~25 páginas</td>
+    </tr>
+  </table>
+
+  <h3>Implicações para RAG</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">📏</div>
+      <h4>Tamanho dos chunks</h4>
+      <p>Chunks muito grandes não cabem; chunks muito pequenos perdem contexto. Sweet spot: 300-800 tokens.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔢</div>
+      <h4>Top-K</h4>
+      <p>Quantos chunks recuperar? Depende do context window. Com 8K tokens, cabem ~10 chunks de 500 tokens.</p>
+    </div>
+    <div class="card">
+      <div class="icon">💰</div>
+      <h4>Custo</h4>
+      <p>LLMs cobram por token. Mais contexto = mais caro. Otimize o tamanho dos chunks e top-K.</p>
+    </div>
+  </div>
+
+  <div class="tip-box warn">
+    <strong>⚠️ "Lost in the middle":</strong> estudos mostram que LLMs prestam mais atenção ao início e fim do contexto, ignorando o meio. Se você injeta 10 chunks, os do meio podem ser "esquecidos". Solução: reranking para colocar os mais relevantes no início.
+  </div>
+</section>
+
+<!-- MÓDULO 7: MODELOS POPULARES -->
+<section class="module" id="m7">
+  <h2><span class="num">7</span> Modelos populares em 2026</h2>
+  <p class="subtitle">GPT, Claude, Llama, Mistral — qual escolher para seu caso de uso?</p>
+
+  <h3>Comparador de modelos</h3>
+  <div id="modelComparison">
+    <!-- Cards são renderizados via JS -->
+  </div>
+
+  <h3>Como escolher?</h3>
+  <table>
+    <tr>
+      <th>Caso de uso</th>
+      <th>Modelo recomendado</th>
+      <th>Por quê?</th>
+    </tr>
+    <tr>
+      <td><strong>Chatbot corporativo</strong></td>
+      <td>Claude 3 Sonnet / GPT-4</td>
+      <td>Balanceamento qualidade/custo, bom em seguir instruções</td>
+    </tr>
+    <tr>
+      <td><strong>RAG local (privacidade)</strong></td>
+      <td>Llama 3 8B / Mistral 7B</td>
+      <td>Roda em GPU local, open-source, sem envio de dados</td>
+    </tr>
+    <tr>
+      <td><strong>Geração de código</strong></td>
+      <td>GPT-4 / Claude 3 Opus</td>
+      <td>Melhor em raciocínio complexo e código</td>
+    </tr>
+    <tr>
+      <td><strong>Alto volume, baixo custo</strong></td>
+      <td>GPT-3.5 / Llama 3 8B</td>
+      <td>Rápido e barato, bom para tarefas simples</td>
+    </tr>
+    <tr>
+      <td><strong>Documentos longos</strong></td>
+      <td>Claude 3 (200K) / GPT-4 Turbo (128K)</td>
+      <td>Context window enorme, processa livros inteiros</td>
+    </tr>
+  </table>
+
+  <h3>Modelos locais com Ollama</h3>
+  <pre><span class="com"># Instala Ollama (https://ollama.com)</span>
+<span class="com"># Baixa e roda modelos localmente</span>
+
+<span class="com"># Lista modelos disponíveis</span>
+ollama list
+
+<span class="com"># Baixa Llama 3 8B</span>
+ollama pull llama3.1:<span class="num">8b</span>
+
+<span class="com"># Roda interativamente</span>
+ollama run llama3.1:<span class="num">8b</span>
+
+<span class="com"># Usa via API</span>
+curl http://localhost:<span class="num">11434</span>/api/generate -d '{
+  <span class="str">"model"</span>: <span class="str">"llama3.1:8b"</span>,
+  <span class="str">"prompt"</span>: <span class="str">"Qual o timeout do endpoint /v2/sync?"</span>
+}'
+
+<span class="com"># Modelos recomendados para RAG local:</span>
+<span class="com"># - llama3.1:8b (8B parâmetros, 8K context)</span>
+<span class="com"># - mistral:7b (7B parâmetros, 32K context)</span>
+<span class="com"># - qwen2.5:7b (7B parâmetros, bom em português)</span></pre>
+
+  <div class="tip-box">
+    <strong>💡 No RAG:</strong> para uso local com Paperless-ngx, use Ollama com Llama 3 8B ou Mistral 7B. Para máxima qualidade sem preocupação com privacidade, use Claude 3 Sonnet ou GPT-4 via API.
+  </div>
+</section>
+
+<!-- MÓDULO 8: CONEXÃO COM RAG -->
+<section class="module" id="m8">
+  <h2><span class="num">8</span> Conexão com RAG</h2>
+  <p class="subtitle">Como LLMs se integram ao pipeline RAG.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Conexão</div>
+    <div class="analogy"><span class="emoji">🔗</span>No RAG, o LLM é o motor de geração. Ele recebe o contexto recuperado (chunks) + pergunta do usuário e gera a resposta final. Entender como LLMs funcionam ajuda a escrever prompts melhores, escolher o modelo certo e otimizar custos.</div>
+  </div>
+
+  <h3>O pipeline RAG com LLMs</h3>
+  <pre><span class="com"># Pipeline completo</span>
+
+<span class="com"># 1. Usuário faz pergunta</span>
+question = <span class="str">"Qual o timeout do endpoint /v2/sync?"</span>
+
+<span class="com"># 2. Busca chunks relevantes (vetorial + BM25)</span>
+chunks = vector_db.<span class="fn">search</span>(question, top_k=<span class="num">5</span>)
+
+<span class="com"># 3. Monta prompt</span>
+prompt = <span class="str">f"""SYSTEM: Responda apenas com base no contexto.
+
+CONTEXTO:
+{format_context(chunks)}
+
+PERGUNTA: {question}
+
+RESPOSTA:"""</span>
+
+<span class="com"># 4. Chama LLM</span>
+<span class="kw">import</span> ollama
+
+response = ollama.<span class="fn">generate</span>(
+    model=<span class="str">"llama3.1:8b"</span>,
+    prompt=prompt,
+    options={
+        <span class="str">"temperature"</span>: <span class="num">0.1</span>,  <span class="com"># baixa para precisão</span>
+        <span class="str">"top_p"</span>: <span class="num">0.9</span>,
+        <span class="str">"num_ctx"</span>: <span class="num">8192</span>  <span class="com"># context window</span>
+    }
+)
+
+<span class="com"># 5. Retorna resposta</span>
+answer = response[<span class="str">"response"</span>]
+<span class="fn">print</span>(answer)
+<span class="com"># "O timeout padrão do endpoint /v2/sync é 30 segundos..."</span></pre>
+
+  <h3>Escolhas críticas no RAG</h3>
+  <table>
+    <tr>
+      <th>Escolha</th>
+      <th>Recomendação</th>
+      <th>Por quê?</th>
+    </tr>
+    <tr>
+      <td><strong>Modelo</strong></td>
+      <td>Llama 3 8B (local) ou Claude 3 Sonnet (API)</td>
+      <td>Balanceamento qualidade/custo/privacidade</td>
+    </tr>
+    <tr>
+      <td><strong>Temperature</strong></td>
+      <td>0.1 a 0.3</td>
+      <td>Respostas factuais, não criativas</td>
+    </tr>
+    <tr>
+      <td><strong>Context window</strong></td>
+      <td>8192 tokens mínimo</td>
+      <td>Caber system prompt + chunks + pergunta</td>
+    </tr>
+    <tr>
+      <td><strong>Top-K</strong></td>
+      <td>5-10 chunks</td>
+      <td>Suficiente para contexto, sem estourar window</td>
+    </tr>
+    <tr>
+      <td><strong>Tamanho dos chunks</strong></td>
+      <td>300-500 tokens</td>
+      <td>Equilíbrio entre precisão e contexto</td>
+    </tr>
+  </table>
+
+  <h3>Otimização de custos</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">💰</div>
+      <h4>Semantic cache</h4>
+      <p>Cache de respostas semanticamente similares. Evita chamar LLM para perguntas repetidas.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📏</div>
+      <h4>Chunks menores</h4>
+      <td>Menos tokens = menos custo. Mas não tão pequenos a ponto de perder contexto.</td>
+    </div>
+    <div class="card">
+      <div class="icon">🎯</div>
+      <h4>Reranking</h4>
+      <p>Recupera top-20, rerankeia, passa top-5 ao LLM. Menos tokens, melhor qualidade.</p>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 No Módulo 7 (RAG):</strong> você vai implementar tudo isso na prática: escolher modelo, ajustar temperature, otimizar context window. Tudo que aprendemos aqui é a base!
+  </div>
+</section>
+
+<!-- MÓDULO 9: QUIZ -->
+<section class="module" id="quiz">
+  <h2><span class="num">🎯</span> Quiz — teste seu conhecimento</h2>
+  <p class="subtitle">Clique em uma alternativa para ver se acertou.</p>
+
+  <div class="quiz-q" data-correct="1">
+    <div class="q-text">1. O que é um LLM?</div>
+    <div class="quiz-opt" data-idx="0">Um banco de dados vetorial</div>
+    <div class="quiz-opt" data-idx="1">Um modelo de linguagem baseado em Transformers, treinado em trilhões de tokens</div>
+    <div class="quiz-opt" data-idx="2">Um algoritmo de clustering</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="2">
+    <div class="q-text">2. Qual o objetivo do pré-treinamento?</div>
+    <div class="quiz-opt" data-idx="0">Classificar documentos</div>
+    <div class="quiz-opt" data-idx="1">Gerar embeddings</div>
+    <div class="quiz-opt" data-idx="2">Aprender padrões de linguagem prevendo o próximo token</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="0">
+    <div class="q-text">3. O que é fine-tuning supervisionado (SFT)?</div>
+    <div class="quiz-opt" data-idx="0">Ajustar o modelo com pares (input, output) ideais para tarefas específicas</div>
+    <div class="quiz-opt" data-idx="1">Treinar o modelo do zero</div>
+    <div class="quiz-opt" data-idx="2">Avaliar a qualidade do modelo</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="1">
+    <div class="q-text">4. O que é RLHF?</div>
+    <div class="quiz-opt" data-idx="0">Um tipo de embedding</div>
+    <div class="quiz-opt" data-idx="1">Técnica de alinhamento do modelo com preferências humanas usando aprendizado por reforço</div>
+    <div class="quiz-opt" data-idx="2">Um algoritmo de busca vetorial</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="2">
+    <div class="q-text">5. O que temperature baixa (0.1) faz na geração?</div>
+    <div class="quiz-opt" data-idx="0">Torna o modelo mais criativo</div>
+    <div class="quiz-opt" data-idx="1">Aumenta o context window</div>
+    <div class="quiz-opt" data-idx="2">Torna o modelo mais determinístico, escolhendo quase sempre o token mais provável</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="0">
+    <div class="q-text">6. Qual a limitação principal do context window?</div>
+    <div class="quiz-opt" data-idx="0">Define quantos tokens o modelo pode processar de uma vez, limitando o tamanho do contexto</div>
+    <div class="quiz-opt" data-idx="1">Determina a velocidade de geração</div>
+    <div class="quiz-opt" data-idx="2">Controla a temperature</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="1">
+    <div class="q-text">7. Para RAG com respostas factuais, qual temperature usar?</div>
+    <div class="quiz-opt" data-idx="0">1.5 (alta criatividade)</div>
+    <div class="quiz-opt" data-idx="1">0.1-0.3 (baixa, para precisão)</div>
+    <div class="quiz-opt" data-idx="2">1.0 (balanceado)</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="2">
+    <div class="q-text">8. Qual modelo é open-source e pode rodar localmente?</div>
+    <div class="quiz-opt" data-idx="0">GPT-4</div>
+    <div class="quiz-opt" data-idx="1">Claude 3</div>
+    <div class="quiz-opt" data-idx="2">Llama 3</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="0">
+    <div class="q-text">9. No RAG, qual o papel do LLM?</div>
+    <div class="quiz-opt" data-idx="0">Receber contexto recuperado + pergunta e gerar a resposta final</div>
+    <div class="quiz-opt" data-idx="1">Indexar documentos</div>
+    <div class="quiz-opt" data-idx="2">Calcular embeddings</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="1">
+    <div class="q-text">10. O que é "lost in the middle" em LLMs?</div>
+    <div class="quiz-opt" data-idx="0">Quando o modelo esquece o system prompt</div>
+    <div class="quiz-opt" data-idx="1">Tendência do modelo de prestar mais atenção ao início e fim do contexto, ignorando o meio</div>
+    <div class="quiz-opt" data-idx="2">Quando o context window é muito pequeno</div>
+    <div class="quiz-feedback"></div>
+  </div>
+</section>
+
+<!-- PRÓXIMO MÓDULO -->
+<section class="module" id="next">
+  <h2><span class="num">→</span> O que vem a seguir?</h2>
+  <p class="subtitle">Agora que você entende LLMs, vamos aprender a "conversar" com eles de forma eficaz.</p>
+
+  <div class="next-module">
+    <div class="nm-icon">📝</div>
+    <div class="nm-content">
+      <div class="nm-label">Próximo módulo</div>
+      <div class="nm-title">Módulo 6 · Prompt Engineering</div>
+      <div class="nm-desc">A arte de escrever instruções eficazes para LLMs. Zero-shot, few-shot, chain-of-thought, system prompts e técnicas avançadas.</div>
+    </div>
+  </div>
+
+  <h3>Conceitos que vamos construir aqui</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">🎯</div>
+      <h4>Zero-shot / Few-shot</h4>
+      <p>Dar exemplos ao modelo para guiá-lo.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🧠</div>
+      <h4>Chain-of-Thought</h4>
+      <p>Pedir ao modelo para "pensar em voz alta".</p>
+    </div>
+    <div class="card">
+      <div class="icon">📋</div>
+      <h4>System Prompts</h4>
+      <p>Instruções globais que definem o comportamento.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔒</div>
+      <h4>Prompt Injection</h4>
+      <p>Segurança: evitar que usuários manipulem o modelo.</p>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 Conexão com RAG:</strong> o prompt é onde injetamos o contexto recuperado. Um prompt mal escrito faz o LLM ignorar o contexto e alucinar. Prompt engineering é essencial para RAG de qualidade!
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p><strong>Curso Completo de IA</strong> · Módulo 5: LLMs — Grandes Modelos de Linguagem · 2026</p>
+  <p style="margin-top:8px;">Fase 2: Linguagem → Módulo 4: Transformers → Módulo 5: LLMs → Módulo 6: Prompt Engineering → ... → Módulo 7: RAG</p>
+</footer>
+
+<script>
+// ===== NEXT TOKEN PREDICTION =====
+const tokenPredictions = [
+  { token: 'março', prob: 0.45 },
+  { token: 'abril', prob: 0.25 },
+  { token: 'dezembro', prob: 0.15 },
+  { token: 'junho', prob: 0.10 },
+  { token: '2026', prob: 0.05 }
+];
+
+function renderPredictions() {
+  const container = document.getElementById('predictions');
+  let html = '';
+  tokenPredictions.forEach(pred => {
+    const width = pred.prob * 100;
+    html += `<div class="prediction-item" onclick="selectPrediction('${pred.token}')">
+      <div class="pred-token">${pred.token}</div>
+      <div class="pred-bar">
+        <div class="pred-fill" style="width:${width}%;"></div>
+      </div>
+      <div class="pred-prob">${(pred.prob * 100).toFixed(1)}%</div>
+    </div>`;
+  });
+  container.innerHTML = html;
+}
+
+function selectPrediction(token) {
+  const sequence = document.getElementById('tokenSequence');
+  const current = sequence.querySelector('.current');
+  current.classList.remove('current');
+  current.classList.add('predicted');
+  current.textContent = token;
+  
+  const newToken = document.createElement('div');
+  newToken.className = 'token-item current';
+  newToken.textContent = '?';
+  sequence.appendChild(newToken);
+}
+
+renderPredictions();
+
+// ===== TEMPERATURE SIMULATOR =====
+const baseLogits = [5.0, 3.0, 1.0, 0.5, 0.2];
+const tokenLabels = ['março', 'abril', 'dezembro', 'junho', '2026'];
+
+function softmax(logits, temperature) {
+  const scaled = logits.map(l => Math.exp(l / temperature));
+  const sum = scaled.reduce((a, b) => a + b, 0);
+  return scaled.map(s => s / sum);
+}
+
+function renderTemperature() {
+  const temp = parseFloat(document.getElementById('temperature').value);
+  document.getElementById('tempVal').textContent = temp.toFixed(1);
+  
+  const probs = softmax(baseLogits, temp);
+  const container = document.getElementById('tempPredictions');
+  
+  let html = '';
+  tokenLabels.forEach((token, i) => {
+    const width = probs[i] * 100;
+    html += `<div class="prediction-item">
+      <div class="pred-token">${token}</div>
+      <div class="pred-bar">
+        <div class="pred-fill" style="width:${width}%;"></div>
+      </div>
+      <div class="pred-prob">${(probs[i] * 100).toFixed(1)}%</div>
+    </div>`;
+  });
+  container.innerHTML = html;
+}
+
+document.getElementById('temperature').addEventListener('input', renderTemperature);
+renderTemperature();
+
+// ===== CONTEXT WINDOW SIMULATOR =====
+function renderContextWindow() {
+  const cw = parseInt(document.getElementById('contextWindow').value);
+  const prompt = parseInt(document.getElementById('promptSize').value);
+  const chunk = parseInt(document.getElementById('chunkSize').value);
+  
+  document.getElementById('cwVal').textContent = cw + ' tok';
+  document.getElementById('promptVal').textContent = prompt + ' tok';
+  document.getElementById('chunkVal').textContent = chunk + ' tok';
+  
+  const systemPrompt = 200;
+  const question = 50;
+  const outputReserve = 500;
+  const availableForContext = cw - systemPrompt - question - outputReserve;
+  
+  const chunksFit = Math.floor(availableForContext / chunk);
+  const contextUsed = chunksFit * chunk;
+  const remaining = availableForContext - contextUsed;
+  
+  const bar = document.getElementById('cwBar');
+  const systemWidth = (systemPrompt / cw) * 100;
+  const contextWidth = (contextUsed / cw) * 100;
+  const questionWidth = (question / cw) * 100;
+  const outputWidth = (outputReserve / cw) * 100;
+  const remainingWidth = (remaining / cw) * 100;
+  
+  bar.innerHTML = `
+    <div class="cw-segment system" style="width:${systemWidth}%;" title="System prompt: ${systemPrompt} tok">System</div>
+    <div class="cw-segment context" style="width:${contextWidth}%;" title="Contexto: ${contextUsed} tok (${chunksFit} chunks)">Contexto</div>
+    <div class="cw-segment question" style="width:${questionWidth}%;" title="Pergunta: ${question} tok">Pergunta</div>
+    <div class="cw-segment output" style="width:${outputWidth}%;" title="Output reserve: ${outputReserve} tok">Output</div>
+    ${remainingWidth > 2 ? `<div class="cw-segment" style="width:${remainingWidth}%; background:var(--bg-3);" title="Remaining: ${remaining} tok">Restante</div>` : ''}
+  `;
+  
+  document.getElementById('chunksFit').textContent = chunksFit;
+  document.getElementById('remainingSpace').textContent = remaining + ' tok';
+}
+
+document.getElementById('contextWindow').addEventListener('input', renderContextWindow);
+document.getElementById('promptSize').addEventListener('input', renderContextWindow);
+document.getElementById('chunkSize').addEventListener('input', renderContextWindow);
+renderContextWindow();
+
+// ===== MODEL COMPARISON =====
+const models = [
+  {
+    name: 'GPT-4 Turbo',
+    badge: 'API',
+    params: '~1.8T (est.)',
+    context: '128K tokens',
+    speed: 'Média',
+    cost: '$$$',
+    best: 'Tarefas complexas, código, raciocínio'
+  },
+  {
+    name: 'Claude 3 Opus',
+    badge: 'API',
+    params: '~200B (est.)',
+    context: '200K tokens',
+    speed: 'Lenta',
+    cost: '$$$$',
+    best: 'Documentos longos, análise profunda'
+  },
+  {
+    name: 'Claude 3 Sonnet',
+    badge: 'API',
+    params: '~100B (est.)',
+    context: '200K tokens',
+    speed: 'Rápida',
+    cost: '$$',
+    best: 'Chatbots, RAG, balanceamento qualidade/custo'
+  },
+  {
+    name: 'Llama 3 70B',
+    badge: 'Open-source',
+    params: '70B',
+    context: '8K tokens',
+    speed: 'Média',
+    cost: '$ (local)',
+    best: 'Uso local, privacidade, fine-tuning'
+  },
+  {
+    name: 'Llama 3 8B',
+    badge: 'Open-source',
+    params: '8B',
+    context: '8K tokens',
+    speed: 'Rápida',
+    cost: '$ (local)',
+    best: 'Uso local em hardware modesto, RAG básico'
+  },
+  {
+    name: 'Mistral 7B',
+    badge: 'Open-source',
+    params: '7B',
+    context: '32K tokens',
+    speed: 'Rápida',
+    cost: '$ (local)',
+    best: 'Contexto longo, uso local eficiente'
+  }
+];
+
+function renderModels() {
+  const container = document.getElementById('modelComparison');
+  let html = '';
+  
+  models.forEach(model => {
+    html += `<div class="model-card">
+      <div class="model-header">
+        <div class="model-name">${model.name}</div>
+        <div class="model-badge">${model.badge}</div>
+      </div>
+      <div class="model-specs">
+        <div class="spec-item">
+          <div class="spec-label">Parâmetros</div>
+          <div class="spec-value">${model.params}</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Context</div>
+          <div class="spec-value">${model.context}</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Velocidade</div>
+          <div class="spec-value">${model.speed}</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Custo</div>
+          <div class="spec-value">${model.cost}</div>
+        </div>
+      </div>
+      <p style="font-size:12px; color:var(--text-dim); margin-top:10px;"><strong>Melhor para:</strong> ${model.best}</p>
+    </div>`;
+  });
+  
+  container.innerHTML = html;
+}
+
+renderModels();
+
+// ===== QUIZ =====
+document.querySelectorAll('.quiz-q').forEach(q => {
+  const correct = parseInt(q.dataset.correct);
+  const feedback = q.querySelector('.quiz-feedback');
+  q.querySelectorAll('.quiz-opt').forEach(opt => {
+    opt.addEventListener('click', () => {
+      const idx = parseInt(opt.dataset.idx);
+      q.querySelectorAll('.quiz-opt').forEach(o => o.classList.remove('correct', 'wrong'));
+      if (idx === correct) {
+        opt.classList.add('correct');
+        feedback.textContent = '✅ Correto!';
+        feedback.style.color = 'var(--success)';
+      } else {
+        opt.classList.add('wrong');
+        q.querySelector(`[data-idx="${correct}"]`).classList.add('correct');
+        feedback.textContent = '❌ Não foi dessa vez. A resposta correta está destacada.';
+        feedback.style.color = 'var(--error)';
+      }
+      feedback.style.display = 'block';
+    });
+  });
+});
+</script>
+
+</body>
+</html>

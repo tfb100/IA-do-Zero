@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introdução à IA — Módulo 0 | Curso Completo</title>
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --bg-2: #111827;
+    --bg-3: #1a2235;
+    --border: #2a3550;
+    --text: #e4e9f2;
+    --text-dim: #8b95a8;
+    --accent: #7c5cff;
+    --accent-2: #00d4ff;
+    --success: #10b981;
+    --warn: #f59e0b;
+    --error: #ef4444;
+    --code-bg: #0d1424;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: rgba(10, 14, 26, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100; padding: 14px 24px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  nav .logo { font-weight: 700; font-size: 18px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  nav .menu { display: flex; gap: 8px; flex-wrap: wrap; }
+  nav .menu a {
+    color: var(--text-dim); text-decoration: none; font-size: 13px;
+    padding: 6px 12px; border-radius: 6px; transition: all 0.2s;
+  }
+  nav .menu a:hover { color: var(--text); background: var(--bg-3); }
+  nav .menu .current { color: var(--accent-2); background: var(--bg-3); }
+
+  header.hero {
+    padding: 120px 24px 60px;
+    text-align: center;
+    background: radial-gradient(ellipse at top, rgba(124, 92, 255, 0.15), transparent 60%);
+    border-bottom: 1px solid var(--border);
+  }
+  header.hero .tag {
+    display: inline-block; padding: 4px 12px; background: var(--bg-3);
+    border: 1px solid var(--border); border-radius: 20px;
+    font-size: 12px; color: var(--accent-2); margin-bottom: 20px;
+  }
+  header.hero .breadcrumb {
+    font-size: 13px; color: var(--text-dim); margin-bottom: 16px;
+  }
+  header.hero .breadcrumb span { color: var(--accent); }
+  header.hero h1 {
+    font-size: clamp(32px, 5vw, 56px); font-weight: 800;
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 50%, var(--accent-2) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    margin-bottom: 16px; letter-spacing: -1px;
+  }
+  header.hero p { color: var(--text-dim); font-size: 18px; max-width: 700px; margin: 0 auto 24px; }
+  header.hero .chips { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  header.hero .chip {
+    padding: 6px 14px; background: var(--bg-2); border: 1px solid var(--border);
+    border-radius: 20px; font-size: 13px; color: var(--text-dim);
+  }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 40px 24px; }
+  section.module {
+    margin-bottom: 60px; padding: 32px;
+    background: var(--bg-2); border: 1px solid var(--border);
+    border-radius: 16px;
+  }
+  section.module h2 {
+    font-size: 28px; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  section.module h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    border-radius: 8px; font-size: 16px; font-weight: 700; color: #fff;
+  }
+  section.module .subtitle { color: var(--text-dim); margin-bottom: 24px; font-size: 15px; }
+  section.module h3 { font-size: 20px; margin: 28px 0 12px; color: var(--accent-2); }
+  section.module p { margin-bottom: 14px; color: var(--text); }
+  section.module ul { margin: 10px 0 14px 24px; }
+  section.module li { margin-bottom: 6px; color: var(--text); }
+  section.module strong { color: var(--accent-2); }
+
+  /* CONCEPT BOX */
+  .concept-box {
+    background: linear-gradient(135deg, rgba(124, 92, 255, 0.12), rgba(0, 212, 255, 0.08));
+    border: 1px solid var(--accent);
+    border-radius: 14px;
+    padding: 22px 26px;
+    margin: 20px 0 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .concept-box::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  }
+  .concept-box .concept-label {
+    display: inline-block;
+    font-size: 11px; font-weight: 700; letter-spacing: 1px;
+    color: var(--accent-2); text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .concept-box .analogy {
+    font-size: 17px; font-weight: 600; color: var(--text);
+    margin-bottom: 10px; line-height: 1.4;
+  }
+  .concept-box .analogy .emoji { font-size: 22px; margin-right: 8px; }
+  .concept-box .explanation {
+    font-size: 14px; color: var(--text-dim); line-height: 1.6;
+  }
+
+  /* CARDS */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 20px 0; }
+  .card {
+    background: var(--bg-3); border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px; transition: all 0.2s;
+  }
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .card .icon { font-size: 28px; margin-bottom: 8px; }
+  .card h4 { font-size: 16px; margin-bottom: 6px; color: var(--text); }
+  .card p { font-size: 14px; color: var(--text-dim); margin: 0; }
+
+  /* COMPARISON */
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
+  @media (max-width: 700px) { .compare { grid-template-columns: 1fr; } }
+  .compare-box {
+    padding: 16px; border-radius: 10px; border: 1px solid var(--border);
+  }
+  .compare-box.bad { background: rgba(239, 68, 68, 0.08); border-color: rgba(239, 68, 68, 0.3); }
+  .compare-box.good { background: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.3); }
+  .compare-box.neutral { background: rgba(124, 92, 255, 0.08); border-color: rgba(124, 92, 255, 0.3); }
+  .compare-box h5 { margin-bottom: 8px; font-size: 14px; }
+  .compare-box.bad h5 { color: var(--error); }
+  .compare-box.good h5 { color: var(--success); }
+  .compare-box.neutral h5 { color: var(--accent); }
+
+  /* TIMELINE */
+  .timeline {
+    position: relative;
+    padding: 20px 0;
+    margin: 20px 0;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 30px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  }
+  .tl-item {
+    position: relative;
+    padding-left: 70px;
+    margin-bottom: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tl-item:hover { transform: translateX(4px); }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: 22px;
+    top: 8px;
+    width: 18px;
+    height: 18px;
+    background: var(--bg-2);
+    border: 3px solid var(--accent);
+    border-radius: 50%;
+    transition: all 0.2s;
+  }
+  .tl-item:hover::before {
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+  }
+  .tl-item.highlight::before {
+    background: var(--accent-2);
+    border-color: var(--accent-2);
+    box-shadow: 0 0 16px var(--accent-2);
+  }
+  .tl-year {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent-2);
+    margin-bottom: 2px;
+    letter-spacing: 1px;
+  }
+  .tl-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .tl-desc {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+  .tl-era {
+    font-size: 11px;
+    display: inline-block;
+    padding: 2px 8px;
+    background: var(--bg-3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text-dim);
+    margin-top: 6px;
+  }
+
+  /* PARADIGM SIMULATOR */
+  .paradigm-sim {
+    background: var(--bg-3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+  }
+  .paradigm-tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .paradigm-tab {
+    padding: 10px 16px;
+    background: transparent;
+    border: none;
+    color: var(--text-dim);
+    cursor: pointer;
+    font-size: 14px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    font-weight: 600;
+  }
+  .paradigm-tab:hover { color: var(--text); }
+  .paradigm-tab.active { color: var(--accent-2); border-bottom-color: var(--accent-2); }
+  .paradigm-content {
+    display: none;
+    animation: fadeIn 0.3s;
+  }
+  .paradigm-content.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .paradigm-demo {
+    background: var(--bg-2);
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 12px;
+  }
+  .rule-line {
+    padding: 8px 12px;
+    background: var(--bg-3);
+    border-left: 3px solid var(--accent);
+    border-radius: 6px;
+    margin-bottom: 6px;
+    font-family: 'Monaco', monospace;
+    font-size: 13px;
+  }
+  .rule-line.match { border-left-color: var(--success); background: rgba(16, 185, 129, 0.08); }
+
+  /* VENN DIAGRAM */
+  .venn-container {
+    position: relative;
+    width: 100%;
+    height: 420px;
+    margin: 20px 0;
+  }
+  .venn-circle {
+    position: absolute;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .venn-circle:hover { transform: scale(1.03); z-index: 10; }
+  .venn-circle .v-title {
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 6px;
+  }
+  .venn-circle .v-sub {
+    font-size: 12px;
+    opacity: 0.9;
+  }
+  .v-ml {
+    width: 280px; height: 280px;
+    background: rgba(124, 92, 255, 0.2);
+    border: 2px solid var(--accent);
+    left: 10%; top: 15%;
+    color: var(--text);
+  }
+  .v-dl {
+    width: 280px; height: 280px;
+    background: rgba(0, 212, 255, 0.2);
+    border: 2px solid var(--accent-2);
+    left: 38%; top: 15%;
+    color: var(--text);
+  }
+  .v-gen {
+    width: 280px; height: 280px;
+    background: rgba(16, 185, 129, 0.2);
+    border: 2px solid var(--success);
+    left: 24%; top: 38%;
+    color: var(--text);
+  }
+  @media (max-width: 700px) {
+    .venn-container { height: auto; display: flex; flex-direction: column; gap: 12px; }
+    .venn-circle { position: static !important; width: 100% !important; height: auto !important; padding: 16px !important; }
+  }
+
+  /* QUIZ */
+  .quiz-q {
+    background: var(--bg-3); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px; margin-bottom: 16px;
+  }
+  .quiz-q .q-text { font-weight: 600; margin-bottom: 12px; font-size: 15px; }
+  .quiz-opt {
+    display: block; padding: 10px 14px; margin-bottom: 6px;
+    background: var(--bg-2); border: 1px solid var(--border);
+    border-radius: 8px; cursor: pointer; transition: all 0.2s;
+    font-size: 14px;
+  }
+  .quiz-opt:hover { border-color: var(--accent); }
+  .quiz-opt.correct { background: rgba(16, 185, 129, 0.15); border-color: var(--success); color: var(--success); }
+  .quiz-opt.wrong { background: rgba(239, 68, 68, 0.15); border-color: var(--error); color: var(--error); }
+  .quiz-feedback { margin-top: 10px; font-size: 13px; color: var(--text-dim); display: none; }
+
+  /* TABLE */
+  table {
+    width: 100%; border-collapse: collapse; margin: 14px 0;
+    background: var(--bg-3); border-radius: 10px; overflow: hidden;
+  }
+  th, td { padding: 12px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px; }
+  th { background: var(--bg); color: var(--accent-2); font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+
+  /* NEXT MODULE BOX */
+  .next-module {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(0, 212, 255, 0.08));
+    border: 1px solid var(--success);
+    border-radius: 14px;
+    padding: 22px 26px;
+    margin: 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .next-module .nm-icon {
+    font-size: 48px;
+  }
+  .next-module .nm-content {
+    flex: 1;
+    min-width: 240px;
+  }
+  .next-module .nm-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--success);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .next-module .nm-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .next-module .nm-desc {
+    font-size: 14px;
+    color: var(--text-dim);
+  }
+
+  .tip-box {
+    background: rgba(124, 92, 255, 0.08); border-left: 3px solid var(--accent);
+    padding: 14px 18px; border-radius: 8px; margin: 16px 0;
+    font-size: 14px;
+  }
+  .tip-box.warn { background: rgba(245, 158, 11, 0.08); border-left-color: var(--warn); }
+  .tip-box strong { color: var(--accent); }
+  .tip-box.warn strong { color: var(--warn); }
+
+  /* INTERACTIVE TEST */
+  .interactive-test {
+    background: var(--bg-3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+  }
+  .test-scenario {
+    background: var(--bg-2);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    border-left: 3px solid var(--accent-2);
+  }
+  .test-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+  }
+  .test-option {
+    padding: 14px;
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .test-option:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .test-option.selected { border-color: var(--accent-2); background: rgba(0, 212, 255, 0.1); }
+  .test-feedback {
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    display: none;
+  }
+  .test-feedback.show { display: block; }
+  .test-feedback.correct { background: rgba(16, 185, 129, 0.1); border: 1px solid var(--success); color: var(--success); }
+  .test-feedback.wrong { background: rgba(239, 68, 68, 0.1); border: 1px solid var(--error); color: var(--error); }
+
+  footer {
+    text-align: center; padding: 40px 24px;
+    border-top: 1px solid var(--border); color: var(--text-dim);
+    font-size: 13px;
+  }
+  footer strong { color: var(--accent-2); }
+
+  html { scroll-behavior: smooth; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><span style="display:inline-flex; align-items:center; gap:8px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00d4ff" /><stop offset="100%" stop-color="#7c5cff" /></linearGradient></defs><path d="M12 2L2 7l10 5 10-5-10-5z" /><path d="M2 17l10 5 10-5" /><path d="M2 12l10 5 10-5" /></svg>IA do Zero</span></div>
+  <div class="menu">
+    <a href="#" class="current">Módulo 0 · Introdução</a>
+    <a href="#">Módulo 1 · ML</a>
+    <a href="#">Módulo 2 · Redes Neurais</a>
+    <a href="#">→ RAG</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="breadcrumb">Curso Completo de IA · <span>Fase 1: Fundamentos</span> · Módulo 0 de 12</div>
+  <div class="tag">Módulo 0 · Guia Interativo · 2026</div>
+  <h1>Introdução à Inteligência Artificial</h1>
+  <p>Antes de construir sistemas de IA, precisamos entender o que é — e o que não é. Uma jornada de Turing aos LLMs, com analogias do mundo real.</p>
+  <div class="chips">
+    <span class="chip">🧠 História</span>
+    <span class="chip">🎯 Paradigmas</span>
+    <span class="chip">📊 ML vs DL vs GenAI</span>
+    <span class="chip">🚀 AGI</span>
+  </div>
+</header>
+
+<main>
+
+<!-- MÓDULO 1: O QUE É IA -->
+<section class="module" id="m1">
+  <h2><span class="num">1</span> O que é Inteligência Artificial?</h2>
+  <p class="subtitle">A pergunta que todo mundo faz — e que tem várias respostas.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia inicial</div>
+    <div class="analogy"><span class="emoji">🎓</span>IA é como <strong>ensinar um computador a tomar decisões</strong> — seja seguindo regras que nós escrevemos, seja aprendendo com exemplos que nós fornecemos.</div>
+    <div class="explanation">
+      Não existe uma definição única de IA. Alguns dizem que é "fazer máquinas pensarem como humanos". Outros dizem que é "fazer máquinas resolverem problemas". A verdade é que IA é um <strong>guarda-chuva</strong> que cobre várias técnicas — e vamos explorar cada uma delas neste curso.
+    </div>
+  </div>
+
+  <h3>Uma definição prática</h3>
+  <p>Para fins deste curso, vamos usar uma definição pragmática:</p>
+  <div class="tip-box">
+    <strong>🎯 IA =</strong> qualquer sistema que executa tarefas que normalmente exigiriam inteligência humana — como reconhecer padrões, entender linguagem, tomar decisões ou aprender com dados.
+  </div>
+
+  <h3>O que IA <em>não</em> é</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">🤖</div>
+      <h4>Não é consciência</h4>
+      <p>IA não "sabe" que existe. Não tem sentimentos, desejos ou experiência subjetiva.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🧙</div>
+      <h4>Não é mágica</h4>
+      <p>Toda IA é matemática e estatística. Não há "espírito" no código — apenas algoritmos.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔮</div>
+      <h4>Não é infalível</h4>
+      <p>IA erra, alucina, tem viés. É uma ferramenta poderosa, mas imperfeita.</p>
+    </div>
+    <div class="card">
+      <div class="icon">👁️</div>
+      <h4>Não é "olhos que veem"</h4>
+      <p>Um sistema de visão computacional não "vê" como você — ele processa matrizes de pixels.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MÓDULO 2: HISTÓRIA -->
+<section class="module" id="m2">
+  <h2><span class="num">2</span> Uma breve história da IA</h2>
+  <p class="subtitle">De Turing aos LLMs — 75 anos de altos e baixos.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">🎢</span>A história da IA é como uma <strong>montanha-russa</strong>: períodos de entusiasmo explosivo seguidos de "invernos" onde o financiamento seca. Estamos em um dos picos mais altos desde 1956.</div>
+  </div>
+
+  <h3>🎮 Timeline interativa</h3>
+  <p style="font-size:13px; color:var(--text-dim); margin-bottom:14px;">Clique em cada marco para ver mais detalhes. Os marcos em destaque são os mais importantes para o curso.</p>
+
+  <div class="timeline">
+    <div class="tl-item highlight" onclick="showTlDetail(this)">
+      <div class="tl-year">1950</div>
+      <div class="tl-title">🧪 Teste de Turing</div>
+      <div class="tl-desc">Alan Turing publica "Computing Machinery and Intelligence" e propõe: "uma máquina pode pensar?". Cria o famoso teste de imitação.</div>
+      <div class="tl-era">🌱 Nascimento da ideia</div>
+    </div>
+
+    <div class="tl-item highlight" onclick="showTlDetail(this)">
+      <div class="tl-year">1956</div>
+      <div class="tl-title">🎓 Conferência de Dartmouth</div>
+      <div class="tl-desc">John McCarthy cunha o termo "Inteligência Artificial". Nasce oficialmente o campo como disciplina científica.</div>
+      <div class="tl-era">🌱 Fundação</div>
+    </div>
+
+    <div class="tl-item" onclick="showTlDetail(this)">
+      <div class="tl-year">1966</div>
+      <div class="tl-title">💬 ELIZA</div>
+      <div class="tl-desc">Joseph Weizenbaum cria ELIZA, o primeiro chatbot. Simula um psicoterapeuta usando padrões simples de linguagem.</div>
+      <div class="tl-era">🌱 Primeiros chatbots</div>
+    </div>
+
+    <div class="tl-item" onclick="showTlDetail(this)">
+      <div class="tl-year">1970-80</div>
+      <div class="tl-title">❄️ Primeiro "inverno da IA"</div>
+      <div class="tl-desc">Expectativas altas, resultados limitados. Financiamento seca. Sistemas especialistas dominam, mas são frágeis.</div>
+      <div class="tl-era">❄️ Inverno</div>
+    </div>
+
+    <div class="tl-item" onclick="showTlDetail(this)">
+      <div class="tl-year">1997</div>
+      <div class="tl-title">♟️ Deep Blue vence Kasparov</div>
+      <div class="tl-desc">Computador da IBM derrota o campeão mundial de xadrez. Marco simbólico: IA supera humanos em jogos estratégicos.</div>
+      <div class="tl-era">📈 Ascensão</div>
+    </div>
+
+    <div class="tl-item" onclick="showTlDetail(this)">
+      <div class="tl-year">2011</div>
+      <div class="tl-title">🏆 Watson vence no Jeopardy!</div>
+      <div class="tl-desc">IBM Watson derrota campeões humanos em programa de TV, entendendo linguagem natural e piadas.</div>
+      <div class="tl-era">📈 Ascensão</div>
+    </div>
+
+    <div class="tl-item highlight" onclick="showTlDetail(this)">
+      <div class="tl-year">2012</div>
+      <div class="tl-title">🔥 AlexNet — a revolução do Deep Learning</div>
+      <div class="tl-desc">Rede neural profunda destrói competição de reconhecimento de imagens (ImageNet). Começa a era moderna do DL.</div>
+      <div class="tl-era">🔥 Revolução DL</div>
+    </div>
+
+    <div class="tl-item" onclick="showTlDetail(this)">
+      <div class="tl-year">2016</div>
+      <div class="tl-title">🎯 AlphaGo vence Lee Sedol</div>
+      <div class="tl-desc">DeepMind cria IA que derrota campeão mundial de Go — jogo considerado muito complexo para máquinas. Usa deep learning + reinforcement learning.</div>
+      <div class="tl-era">🔥 Revolução DL</div>
+    </div>
+
+    <div class="tl-item highlight" onclick="showTlDetail(this)">
+      <div class="tl-year">2017</div>
+      <div class="tl-title">⚡ "Attention is All You Need"</div>
+      <div class="tl-desc">Google publica o paper dos Transformers. Arquitetura que mudaria tudo: base de GPT, BERT, Claude, Llama. É o alicerce dos LLMs modernos.</div>
+      <div class="tl-era">⚡ Era dos Transformers</div>
+    </div>
+
+    <div class="tl-item" onclick="showTlDetail(this)">
+      <div class="tl-year">2020</div>
+      <div class="tl-title">🚀 GPT-3</div>
+      <div class="tl-desc">OpenAI lança modelo com 175 bilhões de parâmetros. Capacidades impressionantes de geração de texto. Começa a era dos LLMs comerciais.</div>
+      <div class="tl-era">⚡ Era dos LLMs</div>
+    </div>
+
+    <div class="tl-item highlight" onclick="showTlDetail(this)">
+      <div class="tl-year">2022</div>
+      <div class="tl-title">💥 ChatGPT — IA para todos</div>
+      <div class="tl-desc">OpenAI lança ChatGPT. 100 milhões de usuários em 2 meses. IA deixa de ser coisa de laboratório e vira ferramenta do dia a dia.</div>
+      <div class="tl-era">🌍 IA mainstream</div>
+    </div>
+
+    <div class="tl-item" onclick="showTlDetail(this)">
+      <div class="tl-year">2023</div>
+      <div class="tl-title">🏗️ GPT-4, Claude, Llama 2</div>
+      <div class="tl-desc">Modelos multimodais (imagem + texto). Open-source ganha força com Llama. RAG vira padrão para empresas.</div>
+      <div class="tl-era">🌍 IA mainstream</div>
+    </div>
+
+    <div class="tl-item" onclick="showTlDetail(this)">
+      <div class="tl-year">2024</div>
+      <div class="tl-title">🎨 GPT-4o, Claude 3, Llama 3</div>
+      <div class="tl-desc">Modelos mais rápidos, baratos e capazes. Agentes de IA começam a aparecer. Modelos locais rodam em laptops.</div>
+      <div class="tl-era">🌍 IA mainstream</div>
+    </div>
+
+    <div class="tl-item highlight" onclick="showTlDetail(this)">
+      <div class="tl-year">2025-26</div>
+      <div class="tl-title">🤖 Agents, RAG em produção, IA local</div>
+      <div class="tl-desc">Sistemas de IA agem no mundo real. RAG vira padrão corporativo. Modelos como Llama 3.1, Qwen 2.5, Mistral rodam localmente. É onde estamos agora.</div>
+      <div class="tl-era">🎯 Hoje</div>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 Padrão histórico:</strong> note como a IA avança em ondas. Cada "invernor" é seguido por um avanço técnico que reacende o entusiasmo. A pergunta é: <em>estamos no pico de mais uma bolha, ou dessa vez é diferente?</em>
+  </div>
+</section>
+
+<!-- MÓDULO 3: IA FRACA vs FORTE -->
+<section class="module" id="m3">
+  <h2><span class="num">3</span> IA Fraca vs IA Forte (AGI)</h2>
+  <p class="subtitle">Onde estamos hoje — e para onde (talvez) vamos.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">🎭</span>IA Fraca é como um <strong>ator que decora um papel</strong> — brilha em uma tarefa específica. IA Forte (AGI) seria um <strong>ator que entende a vida</strong> — capaz de interpretar qualquer papel em qualquer contexto.</div>
+  </div>
+
+  <div class="compare">
+    <div class="compare-box neutral">
+      <h5>🎯 IA Fraca (Narrow AI / ANI)</h5>
+      <p style="font-size:13px;"><strong>O que é:</strong> IA especializada em UMA tarefa.</p>
+      <p style="font-size:13px;"><strong>Exemplos:</strong> Siri, recomendações da Netflix, ChatGPT, AlphaGo, carros autônomos.</p>
+      <p style="font-size:13px;"><strong>Limitação:</strong> excelente no que faz, inútil fora disso.</p>
+      <p style="font-size:12px; color:var(--accent); margin-top:10px;">✅ <strong>Onde estamos hoje.</strong> Tudo que você usa é IA fraca.</p>
+    </div>
+    <div class="compare-box good">
+      <h5>🌌 IA Forte (AGI)</h5>
+      <p style="font-size:13px;"><strong>O que é:</strong> IA com capacidade cognitiva geral, comparável à humana.</p>
+      <p style="font-size:13px;"><strong>Exemplos:</strong> ainda não existe (talvez C-3PO, Data de Star Trek).</p>
+      <p style="font-size:13px;"><strong>Características:</strong> aprender qualquer tarefa, raciocinar, transferir conhecimento.</p>
+      <p style="font-size:12px; color:var(--success); margin-top:10px;">🔮 <strong>Objetivo de longo prazo.</strong> Ninguém sabe quando (ou se) será alcançado.</p>
+    </div>
+  </div>
+
+  <h3>Teste rápido: é IA fraca ou forte?</h3>
+  <div class="interactive-test">
+    <div class="test-scenario">
+      <strong>Cenário:</strong> Um sistema que joga xadrez melhor que qualquer humano, mas não sabe amarrar cadarço, escrever um e-mail ou reconhecer um gato.
+    </div>
+    <div class="test-options">
+      <div class="test-option" onclick="checkTest(this, true)">IA Fraca (ANI)</div>
+      <div class="test-option" onclick="checkTest(this, false)">IA Forte (AGI)</div>
+    </div>
+    <div class="test-feedback" id="testFeedback1"></div>
+  </div>
+
+  <div class="tip-box warn">
+    <strong>⚠️ Cuidado com o hype:</strong> quando alguém disser "a IA vai dominar o mundo", lembre-se: toda IA atual é <em>fraca</em>. LLMs impressionam, mas não entendem nada — apenas fazem previsão estatística de tokens. AGI é ficção científica por enquanto.
+  </div>
+</section>
+
+<!-- MÓDULO 4: OS 3 PARADIGMAS -->
+<section class="module" id="m4">
+  <h2><span class="num">4</span> Os 3 paradigmas da IA</h2>
+  <p class="subtitle">Três formas radicalmente diferentes de fazer máquinas "pensarem".</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia geral</div>
+    <div class="analogy"><span class="emoji">🍽️</span>Imagine que você quer ensinar alguém a cozinhar. Há 3 abordagens: <strong>(1)</strong> dar uma receita passo a passo, <strong>(2)</strong> mostrar 1000 pratos e deixar a pessoa descobrir padrões, <strong>(3)</strong> conectar neurônios até a pessoa "sentir" o que funciona.</div>
+    <div class="explanation">
+      Esses 3 caminhos representam os 3 paradigmas da IA. Cada um domina uma época histórica — e todos coexistem hoje, cada um com seus pontos fortes.
+    </div>
+  </div>
+
+  <h3>🎮 Simulador de paradigmas</h3>
+  <p style="font-size:13px; color:var(--text-dim); margin-bottom:14px;">Cada paradigma resolve o mesmo problema (detectar spam) de um jeito diferente. Clique nas abas para ver.</p>
+
+  <div class="paradigm-sim">
+    <div class="paradigm-tabs">
+      <button class="paradigm-tab active" onclick="showParadigm('simb', this)">📜 Simbólico</button>
+      <button class="paradigm-tab" onclick="showParadigm('estat', this)">📊 Estatístico</button>
+      <button class="paradigm-tab" onclick="showParadigm('conec', this)">🧠 Conexionista</button>
+    </div>
+
+    <div class="paradigm-content active" id="simb">
+      <h4 style="color:var(--accent); margin-bottom:8px;">📜 Paradigma Simbólico (1950-1990)</h4>
+      <p style="font-size:14px; color:var(--text-dim);">Também chamado de <strong>"IA Good Old-Fashioned" (GOFAI)</strong>. A ideia: escrever regras explícitas que o computador segue. É como programar um especialista humano.</p>
+
+      <div class="paradigm-demo">
+        <p style="font-size:13px; color:var(--text-dim); margin-bottom:10px;"><strong>Sistema especialista para detectar spam:</strong></p>
+        <div class="rule-line match">SE assunto contém "GRÁTIS" E "GANHE" → SPAM</div>
+        <div class="rule-line">SE remetente não está em contatos → SUSPEITO</div>
+        <div class="rule-line match">SE contém link suspeito E "clique aqui" → SPAM</div>
+        <div class="rule-line">SE idioma diferente do usuário → SUSPEITO</div>
+        <div class="rule-line">SENÃO → LIMPO</div>
+      </div>
+
+      <div class="compare">
+        <div class="compare-box good">
+          <h5>✅ Vantagens</h5>
+          <p style="font-size:13px;">• Transparente (você entende cada regra)</p>
+          <p style="font-size:13px;">• Previsível</p>
+          <p style="font-size:13px;">• Não precisa de dados</p>
+        </div>
+        <div class="compare-box bad">
+          <h5>❌ Desvantagens</h5>
+          <p style="font-size:13px;">• Frágil (regra nova = bug novo)</p>
+          <p style="font-size:13px;">• Não generaliza</p>
+          <p style="font-size:13px;">• Escrita manual é insustentável</p>
+        </div>
+      </div>
+      <p style="font-size:13px; color:var(--text-dim); margin-top:10px;"><strong>Exemplos reais:</strong> MYCIN (diagnóstico médico, 1970), DENDRAL (química, 1965), chatbots antigos baseados em padrões.</p>
+    </div>
+
+    <div class="paradigm-content" id="estat">
+      <h4 style="color:var(--accent-2); margin-bottom:8px;">📊 Paradigma Estatístico (1990-2010)</h4>
+      <p style="font-size:14px; color:var(--text-dim);">Em vez de regras, <strong>aprender com dados</strong>. O computador analisa milhares de exemplos e descobre padrões estatísticos. Nasce o Machine Learning clássico.</p>
+
+      <div class="paradigm-demo">
+        <p style="font-size:13px; color:var(--text-dim); margin-bottom:10px;"><strong>Filtro de spam estatístico (Naive Bayes):</strong></p>
+        <div class="rule-line">Treinamento: 10.000 e-mails etiquetados (spam/limpo)</div>
+        <div class="rule-line match">Modelo aprende: "GRÁTIS" aparece 87% em spam, 2% em limpos</div>
+        <div class="rule-line match">Modelo aprende: "reunião" aparece 3% em spam, 78% em limpos</div>
+        <div class="rule-line">Novo e-mail → calcula probabilidade combinada → classifica</div>
+      </div>
+
+      <div class="compare">
+        <div class="compare-box good">
+          <h5>✅ Vantagens</h5>
+          <p style="font-size:13px;">• Generaliza (aprende padrões)</p>
+          <p style="font-size:13px;">• Robusto a ruído</p>
+          <p style="font-size:13px;">• Escala com dados</p>
+        </div>
+        <div class="compare-box bad">
+          <h5>❌ Desvantagens</h5>
+          <p style="font-size:13px;">• Precisa de MUITOS dados etiquetados</p>
+          <p style="font-size:13px;">• Engenharia de features manual</p>
+          <p style="font-size:13px;">• Limitado a tarefas bem definidas</p>
+        </div>
+      </div>
+      <p style="font-size:13px; color:var(--text-dim); margin-top:10px;"><strong>Exemplos reais:</strong> Spam filters, PageRank do Google, sistemas de recomendação, SVMs, Random Forests.</p>
+    </div>
+
+    <div class="paradigm-content" id="conec">
+      <h4 style="color:var(--success); margin-bottom:8px;">🧠 Paradigma Conexionista (2012-hoje)</h4>
+      <p style="font-size:14px; color:var(--text-dim);">Inspirado no cérebro: <strong>redes de neurônios artificiais</strong> que aprendem sozinhas os padrões. Não precisa de regras nem de features manuais — a rede descobre tudo. Nasce o Deep Learning e, eventualmente, os LLMs.</p>
+
+      <div class="paradigm-demo">
+        <p style="font-size:13px; color:var(--text-dim); margin-bottom:10px;"><strong>Classificador de spam com rede neural:</strong></p>
+        <div class="rule-line">Input: texto bruto do e-mail (tokens)</div>
+        <div class="rule-line match">Camada 1: detecta padrões locais (palavras-chave)</div>
+        <div class="rule-line match">Camada 2: detecta combinações ("ganhe" + "agora" + "clique")</div>
+        <div class="rule-line match">Camada 3: detecta contexto (tom, estrutura, intenção)</div>
+        <div class="rule-line">Output: probabilidade de ser spam (0.0 a 1.0)</div>
+      </div>
+
+      <div class="compare">
+        <div class="compare-box good">
+          <h5>✅ Vantagens</h5>
+          <p style="font-size:13px;">• Aprende features sozinho</p>
+          <p style="font-size:13px;">• Funciona com dados brutos (texto, imagem, áudio)</p>
+          <p style="font-size:13px;">• Escala massivamente com dados e compute</p>
+        </div>
+        <div class="compare-box bad">
+          <h5>❌ Desvantagens</h5>
+          <p style="font-size:13px;">• "Caixa preta" (difícil interpretar)</p>
+          <p style="font-size:13px;">• Precisa de MUITOS dados E compute</p>
+          <p style="font-size:13px;">• Caro para treinar</p>
+        </div>
+      </div>
+      <p style="font-size:13px; color:var(--text-dim); margin-top:10px;"><strong>Exemplos reais:</strong> GPT, Claude, Llama, DALL-E, Whisper, AlphaFold, sistemas de visão computacional.</p>
+    </div>
+  </div>
+
+  <h3>Comparação dos 3 paradigmas</h3>
+  <table>
+    <tr>
+      <th>Aspecto</th>
+      <th>📜 Simbólico</th>
+      <th>📊 Estatístico</th>
+      <th>🧠 Conexionista</th>
+    </tr>
+    <tr>
+      <td><strong>Época de ouro</strong></td>
+      <td>1950-1990</td>
+      <td>1990-2010</td>
+      <td>2012-hoje</td>
+    </tr>
+    <tr>
+      <td><strong>Ideia central</strong></td>
+      <td>Regras explícitas</td>
+      <td>Aprender com dados</td>
+      <td>Redes de neurônios</td>
+    </tr>
+    <tr>
+      <td><strong>Dados necessários</strong></td>
+      <td>Nenhum</td>
+      <td>Muitos (etiquetados)</td>
+      <td>Enormes (brutos)</td>
+    </tr>
+    <tr>
+      <td><strong>Transparência</strong></td>
+      <td>Alta</td>
+      <td>Média</td>
+      <td>Baixa</td>
+    </tr>
+    <tr>
+      <td><strong>Exemplo icônico</strong></td>
+      <td>MYCIN (médico)</td>
+      <td>Spam filter</td>
+      <td>ChatGPT</td>
+    </tr>
+  </table>
+
+  <div class="tip-box">
+    <strong>💡 Hoje:</strong> os 3 paradigmas <em>coexistem</em>. Sistemas modernos combinam regras (para casos críticos), ML clássico (para tarefas tabulares) e deep learning (para linguagem e visão). Não é "um substitui o outro" — cada um tem seu lugar.
+  </div>
+</section>
+
+<!-- MÓDULO 5: ML vs DL vs GenAI -->
+<section class="module" id="m5">
+  <h2><span class="num">5</span> ML vs Deep Learning vs IA Generativa</h2>
+  <p class="subtitle">Três termos que todo mundo confunde — vamos esclarecer.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">🪆</span>Pense como bonecas russas (matrioshkas): <strong>IA Generativa</strong> está dentro de <strong>Deep Learning</strong>, que está dentro de <strong>Machine Learning</strong>, que está dentro de <strong>Inteligência Artificial</strong>.</div>
+    <div class="explanation">
+      Cada conceito é um subconjunto do anterior. Nem toda IA é ML, nem todo ML é DL, nem todo DL é generativo. Mas toda IA generativa moderna usa DL.
+    </div>
+  </div>
+
+  <h3>Diagrama de conjuntos</h3>
+  <div class="venn-container">
+    <div class="venn-circle v-ml">
+      <div class="v-title">Machine Learning</div>
+      <div class="v-sub">Aprender com dados</div>
+    </div>
+    <div class="venn-circle v-dl">
+      <div class="v-title">Deep Learning</div>
+      <div class="v-sub">Redes neurais profundas</div>
+    </div>
+    <div class="venn-circle v-gen">
+      <div class="v-title">IA Generativa</div>
+      <div class="v-sub">Criar conteúdo novo</div>
+    </div>
+  </div>
+
+  <h3>Definições claras</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">📊</div>
+      <h4>Machine Learning (ML)</h4>
+      <p>Sistemas que <strong>aprendem padrões a partir de dados</strong>, sem serem explicitamente programados para cada tarefa.</p>
+      <p style="font-size:12px; color:var(--text-dim); margin-top:8px;">Ex: prever preço de casa, classificar e-mail como spam, recomendar produto.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🧠</div>
+      <h4>Deep Learning (DL)</h4>
+      <p>Subconjunto do ML que usa <strong>redes neurais com muitas camadas</strong>. Aprende representações hierárquicas dos dados.</p>
+      <p style="font-size:12px; color:var(--text-dim); margin-top:8px;">Ex: reconhecer imagem, traduzir texto, detectar câncer em raio-X.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎨</div>
+      <h4>IA Generativa (GenAI)</h4>
+      <p>Subconjunto do DL que <strong>cria conteúdo novo</strong> (texto, imagem, áudio, código) em vez de apenas classificar ou prever.</p>
+      <p style="font-size:12px; color:var(--text-dim); margin-top:8px;">Ex: ChatGPT, DALL-E, Midjourney, Claude, Llama.</p>
+    </div>
+  </div>
+
+  <h3>Exemplo unificado: reconhecimento de imagem</h3>
+  <div class="compare">
+    <div class="compare-box neutral">
+      <h5>📊 ML clássico</h5>
+      <p style="font-size:13px;"><strong>Entrada:</strong> features extraídas manualmente (cor média, bordas, texturas)</p>
+      <p style="font-size:13px;"><strong>Saída:</strong> "gato" ou "cachorro"</p>
+      <p style="font-size:12px; color:var(--text-dim); margin-top:8px;">Precisa que um humano defina quais features olhar.</p>
+    </div>
+    <div class="compare-box good">
+      <h5>🧠 Deep Learning</h5>
+      <p style="font-size:13px;"><strong>Entrada:</strong> pixels brutos da imagem</p>
+      <p style="font-size:13px;"><strong>Saída:</strong> "gato" ou "cachorro"</p>
+      <p style="font-size:12px; color:var(--text-dim); margin-top:8px;">A rede descobre sozinha quais features importam.</p>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 No nosso curso:</strong> vamos usar os 3 níveis. ML clássico no Módulo 1 (regressão, clustering), DL no Módulo 2 (redes neurais) e GenAI do Módulo 5 em diante (LLMs, RAG, agents).
+  </div>
+</section>
+
+<!-- MÓDULO 6: APLICAÇÕES HOJE -->
+<section class="module" id="m6">
+  <h2><span class="num">6</span> IA no mundo real hoje</h2>
+  <p class="subtitle">Onde a IA já está — muitas vezes sem você perceber.</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">🎬</div>
+      <h4>Recomendação</h4>
+      <p>Netflix, Spotify, YouTube, Amazon — todos usam IA para sugerir o que você vai gostar.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🗣️</div>
+      <h4>Assistentes de voz</h4>
+      <p>Siri, Alexa, Google Assistant — reconhecem fala e respondem com IA.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🚗</div>
+      <h4>Carros autônomos</h4>
+      <p>Tesla, Waymo — visão computacional + decisão em tempo real.</p>
+    </div>
+    <div class="card">
+      <div class="icon">💬</div>
+      <h4>Chatbots</h4>
+      <p>Atendimento ao cliente, suporte técnico — cada vez mais com LLMs.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🏥</div>
+      <h4>Saúde</h4>
+      <p>Diagnóstico por imagem, descoberta de drogas, predição de riscos.</p>
+    </div>
+    <div class="card">
+      <div class="icon">💰</div>
+      <h4>Finanças</h4>
+      <p>Detecção de fraude, trading algorítmico, análise de crédito.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎨</div>
+      <h4>Criação de conteúdo</h4>
+      <p>Texto (ChatGPT), imagem (Midjourney), vídeo (Sora), música (Suno).</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔍</div>
+      <h4>Busca</h4>
+      <p>Google, Bing — IA entende sua intenção, não só keywords.</p>
+    </div>
+  </div>
+
+  <h3>🎮 Teste: qual IA está por trás?</h3>
+  <p style="font-size:13px; color:var(--text-dim); margin-bottom:14px;">Para cada cenário, identifique qual paradigma é mais provável.</p>
+
+  <div class="interactive-test">
+    <div class="test-scenario">
+      <strong>Cenário 1:</strong> Um sistema que sugere filmes na Netflix baseado no que você já assistiu.
+    </div>
+    <div class="test-options">
+      <div class="test-option" onclick="checkTest2(this, false)">📜 Simbólico</div>
+      <div class="test-option" onclick="checkTest2(this, true)">📊 Estatístico (ML)</div>
+      <div class="test-option" onclick="checkTest2(this, false)">🧠 Conexionista (DL)</div>
+    </div>
+    <div class="test-feedback" id="testFeedback2"></div>
+  </div>
+
+  <div class="interactive-test">
+    <div class="test-scenario">
+      <strong>Cenário 2:</strong> Um chatbot que responde perguntas sobre sua empresa usando documentos internos.
+    </div>
+    <div class="test-options">
+      <div class="test-option" onclick="checkTest3(this, false)">📜 Simbólico</div>
+      <div class="test-option" onclick="checkTest3(this, false)">📊 Estatístico (ML)</div>
+      <div class="test-option" onclick="checkTest3(this, true)">🧠 Conexionista (LLM + RAG)</div>
+    </div>
+    <div class="test-feedback" id="testFeedback3"></div>
+  </div>
+</section>
+
+<!-- MÓDULO 7: QUIZ -->
+<section class="module" id="quiz">
+  <h2><span class="num">🎯</span> Quiz — teste seu conhecimento</h2>
+  <p class="subtitle">Clique em uma alternativa para ver se acertou.</p>
+
+  <div class="quiz-q" data-correct="1">
+    <div class="q-text">1. Qual a diferença fundamental entre IA Fraca e IA Forte (AGI)?</div>
+    <div class="quiz-opt" data-idx="0">IA Fraca é antiga, IA Forte é moderna</div>
+    <div class="quiz-opt" data-idx="1">IA Fraca é especializada em uma tarefa; IA Forte teria capacidade cognitiva geral</div>
+    <div class="quiz-opt" data-idx="2">IA Fraca usa regras; IA Forte usa redes neurais</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="2">
+    <div class="q-text">2. O que caracteriza o paradigma simbólico da IA?</div>
+    <div class="quiz-opt" data-idx="0">Aprender com grandes volumes de dados</div>
+    <div class="quiz-opt" data-idx="1">Redes neurais profundas</div>
+    <div class="quiz-opt" data-idx="2">Regras explícitas escritas por humanos</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="0">
+    <div class="q-text">3. Qual evento em 2017 é considerado o alicerce dos LLMs modernos?</div>
+    <div class="quiz-opt" data-idx="0">Publicação do paper "Attention is All You Need" (Transformers)</div>
+    <div class="quiz-opt" data-idx="1">Lançamento do GPT-3</div>
+    <div class="quiz-opt" data-idx="2">AlphaGo vence Lee Sedol</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="1">
+    <div class="q-text">4. ChatGPT é um exemplo de:</div>
+    <div class="quiz-opt" data-idx="0">IA Forte (AGI)</div>
+    <div class="quiz-opt" data-idx="1">IA Fraca baseada em Deep Learning / IA Generativa</div>
+    <div class="quiz-opt" data-idx="2">Sistema especialista simbólico</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="2">
+    <div class="q-text">5. Qual a relação entre Machine Learning, Deep Learning e IA Generativa?</div>
+    <div class="quiz-opt" data-idx="0">São três nomes para a mesma coisa</div>
+    <div class="quiz-opt" data-idx="1">São tecnologias concorrentes que se excluem</div>
+    <div class="quiz-opt" data-idx="2">São subconjuntos: GenAI ⊂ DL ⊂ ML ⊂ IA</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="0">
+    <div class="q-text">6. Qual é a principal vantagem do paradigma estatístico (ML) sobre o simbólico?</div>
+    <div class="quiz-opt" data-idx="0">Generaliza para casos não vistos, aprendendo padrões dos dados</div>
+    <div class="quiz-opt" data-idx="1">Não precisa de dados para funcionar</div>
+    <div class="quiz-opt" data-idx="2">É totalmente transparente e explicável</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="1">
+    <div class="q-text">7. O marco de 2012 (AlexNet) foi importante porque:</div>
+    <div class="quiz-opt" data-idx="0">Lançou o primeiro chatbot comercial</div>
+    <div class="quiz-opt" data-idx="1">Demonstrou que redes neurais profundas superavam métodos clássicos em visão computacional</div>
+    <div class="quiz-opt" data-idx="2">Criou o primeiro sistema especialista médico</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="2">
+    <div class="q-text">8. Qual afirmação sobre IA atual é CORRETA?</div>
+    <div class="quiz-opt" data-idx="0">Já alcançamos a AGI — máquinas pensam como humanos</div>
+    <div class="quiz-opt" data-idx="1">IA é apenas moda passageira, sem aplicações reais</div>
+    <div class="quiz-opt" data-idx="2">Toda IA atual é "fraca" — excelente em tarefas específicas, mas sem compreensão geral</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="0">
+    <div class="q-text">9. Um filtro de spam que analisa estatisticamente a frequência de palavras em e-mails etiquetados é exemplo de:</div>
+    <div class="quiz-opt" data-idx="0">Paradigma estatístico (ML clássico)</div>
+    <div class="quiz-opt" data-idx="1">Paradigma simbólico</div>
+    <div class="quiz-opt" data-idx="2">IA Generativa</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="1">
+    <div class="q-text">10. O que significa dizer que LLMs fazem "previsão estatística de tokens"?</div>
+    <div class="quiz-opt" data-idx="0">Eles entendem profundamente o significado do texto</div>
+    <div class="quiz-opt" data-idx="1">Eles calculam probabilidades de qual palavra vem a seguir, baseado em padrões do treinamento</div>
+    <div class="quiz-opt" data-idx="2">Eles seguem regras gramaticais explícitas</div>
+    <div class="quiz-feedback"></div>
+  </div>
+</section>
+
+<!-- PRÓXIMO MÓDULO -->
+<section class="module" id="next">
+  <h2><span class="num">→</span> O que vem a seguir?</h2>
+  <p class="subtitle">Agora que você entende o que é IA, vamos aprender como ela aprende.</p>
+
+  <div class="next-module">
+    <div class="nm-icon">📈</div>
+    <div class="nm-content">
+      <div class="nm-label">Próximo módulo</div>
+      <div class="nm-title">Módulo 1 · Machine Learning Clássico</div>
+      <div class="nm-desc">Vamos mergulhar no paradigma estatístico: regressão, classificação, clustering. Como máquinas aprendem com dados — antes das redes neurais.</div>
+    </div>
+  </div>
+
+  <h3>Conceitos que vamos construir aqui</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">📏</div>
+      <h4>Regressão</h4>
+      <p>Prever valores contínuos (ex: preço de uma casa).</p>
+    </div>
+    <div class="card">
+      <div class="icon">🏷️</div>
+      <h4>Classificação</h4>
+      <p>Categorizar em classes (ex: spam/não-spam).</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎯</div>
+      <h4>Clustering</h4>
+      <p>Agrupar dados similares sem rótulos prévios.</p>
+    </div>
+    <div class="card">
+      <div class="icon">⚖️</div>
+      <h4>Overfitting</h4>
+      <p>O dilema: memorizar vs generalizar.</p>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 Conexão com RAG:</strong> os embeddings que usaremos em RAG são vetores — e vetores são a base de todo ML. Quando você entender clustering (K-means), vai entender como os Vector DBs organizam os chunks semanticamente.
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p><strong>Curso Completo de IA</strong> · Módulo 0: Introdução à IA · 2026</p>
+  <p style="margin-top:8px;">Fase 1: Fundamentos → Módulo 1: ML Clássico → Módulo 2: Redes Neurais → ... → Módulo 7: RAG</p>
+</footer>
+
+<script>
+// ===== TIMELINE =====
+function showTlDetail(el) {
+  document.querySelectorAll('.tl-item').forEach(i => i.classList.remove('highlight'));
+  el.classList.add('highlight');
+}
+
+// ===== PARADIGM SIMULATOR =====
+function showParadigm(id, btn) {
+  document.querySelectorAll('.paradigm-content').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.paradigm-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ===== INTERACTIVE TESTS =====
+function checkTest(el, correct) {
+  const parent = el.closest('.interactive-test');
+  parent.querySelectorAll('.test-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  const feedback = parent.querySelector('.test-feedback');
+  feedback.classList.add('show');
+  if (correct) {
+    feedback.classList.remove('wrong');
+    feedback.classList.add('correct');
+    feedback.textContent = '✅ Correto! O sistema é especialista em xadrez — não tem capacidade geral. É o exemplo perfeito de IA Fraca (ANI).';
+  } else {
+    feedback.classList.remove('correct');
+    feedback.classList.add('wrong');
+    feedback.textContent = '❌ Não exatamente. AGI ainda não existe — e um sistema que só joga xadrez, sem outras capacidades, é o oposto de geral.';
+  }
+}
+
+function checkTest2(el, correct) {
+  const parent = el.closest('.interactive-test');
+  parent.querySelectorAll('.test-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  const feedback = parent.querySelector('.test-feedback');
+  feedback.classList.add('show');
+  if (correct) {
+    feedback.classList.remove('wrong');
+    feedback.classList.add('correct');
+    feedback.textContent = '✅ Correto! Sistemas de recomendação clássicos usam ML estatístico (filtragem colaborativa, matrix factorization). Hoje muitos usam DL também, mas a base é estatística.';
+  } else {
+    feedback.classList.remove('correct');
+    feedback.classList.add('wrong');
+    feedback.textContent = '❌ Não é o melhor encaixe. Recomendação é classicamente um problema de aprendizado com dados — paradigma estatístico.';
+  }
+}
+
+function checkTest3(el, correct) {
+  const parent = el.closest('.interactive-test');
+  parent.querySelectorAll('.test-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  const feedback = parent.querySelector('.test-feedback');
+  feedback.classList.add('show');
+  if (correct) {
+    feedback.classList.remove('wrong');
+    feedback.classList.add('correct');
+    feedback.textContent = '✅ Correto! Chatbots modernos com documentos internos usam LLMs (conexionista) + RAG. É exatamente o que veremos no Módulo 7!';
+  } else {
+    feedback.classList.remove('correct');
+    feedback.classList.add('wrong');
+    feedback.textContent = '❌ Não é o melhor encaixe. Chatbots modernos com linguagem natural usam LLMs — paradigma conexionista.';
+  }
+}
+
+// ===== QUIZ =====
+document.querySelectorAll('.quiz-q').forEach(q => {
+  const correct = parseInt(q.dataset.correct);
+  const feedback = q.querySelector('.quiz-feedback');
+  q.querySelectorAll('.quiz-opt').forEach(opt => {
+    opt.addEventListener('click', () => {
+      const idx = parseInt(opt.dataset.idx);
+      q.querySelectorAll('.quiz-opt').forEach(o => o.classList.remove('correct', 'wrong'));
+      if (idx === correct) {
+        opt.classList.add('correct');
+        feedback.textContent = '✅ Correto!';
+        feedback.style.color = 'var(--success)';
+      } else {
+        opt.classList.add('wrong');
+        q.querySelector(`[data-idx="${correct}"]`).classList.add('correct');
+        feedback.textContent = '❌ Não foi dessa vez. A resposta correta está destacada.';
+        feedback.style.color = 'var(--error)';
+      }
+      feedback.style.display = 'block';
+    });
+  });
+});
+</script>
+
+</body>
+</html>

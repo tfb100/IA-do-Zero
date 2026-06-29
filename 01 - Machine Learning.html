@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Machine Learning Clássico — Módulo 1 | Curso Completo de IA</title>
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --bg-2: #111827;
+    --bg-3: #1a2235;
+    --border: #2a3550;
+    --text: #e4e9f2;
+    --text-dim: #8b95a8;
+    --accent: #7c5cff;
+    --accent-2: #00d4ff;
+    --success: #10b981;
+    --warn: #f59e0b;
+    --error: #ef4444;
+    --code-bg: #0d1424;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: rgba(10, 14, 26, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100; padding: 14px 24px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  nav .logo { font-weight: 700; font-size: 18px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  nav .menu { display: flex; gap: 8px; flex-wrap: wrap; }
+  nav .menu a {
+    color: var(--text-dim); text-decoration: none; font-size: 13px;
+    padding: 6px 12px; border-radius: 6px; transition: all 0.2s;
+  }
+  nav .menu a:hover { color: var(--text); background: var(--bg-3); }
+  nav .menu .current { color: var(--accent-2); background: var(--bg-3); }
+
+  header.hero {
+    padding: 120px 24px 60px;
+    text-align: center;
+    background: radial-gradient(ellipse at top, rgba(124, 92, 255, 0.15), transparent 60%);
+    border-bottom: 1px solid var(--border);
+  }
+  header.hero .tag {
+    display: inline-block; padding: 4px 12px; background: var(--bg-3);
+    border: 1px solid var(--border); border-radius: 20px;
+    font-size: 12px; color: var(--accent-2); margin-bottom: 20px;
+  }
+  header.hero .breadcrumb {
+    font-size: 13px; color: var(--text-dim); margin-bottom: 16px;
+  }
+  header.hero .breadcrumb span { color: var(--accent); }
+  header.hero h1 {
+    font-size: clamp(32px, 5vw, 56px); font-weight: 800;
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 50%, var(--accent-2) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    margin-bottom: 16px; letter-spacing: -1px;
+  }
+  header.hero p { color: var(--text-dim); font-size: 18px; max-width: 700px; margin: 0 auto 24px; }
+  header.hero .chips { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  header.hero .chip {
+    padding: 6px 14px; background: var(--bg-2); border: 1px solid var(--border);
+    border-radius: 20px; font-size: 13px; color: var(--text-dim);
+  }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 40px 24px; }
+  section.module {
+    margin-bottom: 60px; padding: 32px;
+    background: var(--bg-2); border: 1px solid var(--border);
+    border-radius: 16px;
+  }
+  section.module h2 {
+    font-size: 28px; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  section.module h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    border-radius: 8px; font-size: 16px; font-weight: 700; color: #fff;
+  }
+  section.module .subtitle { color: var(--text-dim); margin-bottom: 24px; font-size: 15px; }
+  section.module h3 { font-size: 20px; margin: 28px 0 12px; color: var(--accent-2); }
+  section.module p { margin-bottom: 14px; color: var(--text); }
+  section.module ul { margin: 10px 0 14px 24px; }
+  section.module li { margin-bottom: 6px; color: var(--text); }
+  section.module strong { color: var(--accent-2); }
+
+  .concept-box {
+    background: linear-gradient(135deg, rgba(124, 92, 255, 0.12), rgba(0, 212, 255, 0.08));
+    border: 1px solid var(--accent);
+    border-radius: 14px;
+    padding: 22px 26px;
+    margin: 20px 0 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .concept-box::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  }
+  .concept-box .concept-label {
+    display: inline-block;
+    font-size: 11px; font-weight: 700; letter-spacing: 1px;
+    color: var(--accent-2); text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .concept-box .analogy {
+    font-size: 17px; font-weight: 600; color: var(--text);
+    margin-bottom: 10px; line-height: 1.4;
+  }
+  .concept-box .analogy .emoji { font-size: 22px; margin-right: 8px; }
+  .concept-box .explanation {
+    font-size: 14px; color: var(--text-dim); line-height: 1.6;
+  }
+
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 20px 0; }
+  .card {
+    background: var(--bg-3); border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px; transition: all 0.2s;
+  }
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .card .icon { font-size: 28px; margin-bottom: 8px; }
+  .card h4 { font-size: 16px; margin-bottom: 6px; color: var(--text); }
+  .card p { font-size: 14px; color: var(--text-dim); margin: 0; }
+
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
+  @media (max-width: 700px) { .compare { grid-template-columns: 1fr; } }
+  .compare-box {
+    padding: 16px; border-radius: 10px; border: 1px solid var(--border);
+  }
+  .compare-box.bad { background: rgba(239, 68, 68, 0.08); border-color: rgba(239, 68, 68, 0.3); }
+  .compare-box.good { background: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.3); }
+  .compare-box.neutral { background: rgba(124, 92, 255, 0.08); border-color: rgba(124, 92, 255, 0.3); }
+  .compare-box.warn { background: rgba(245, 158, 11, 0.08); border-color: rgba(245, 158, 11, 0.3); }
+  .compare-box h5 { margin-bottom: 8px; font-size: 14px; }
+  .compare-box.bad h5 { color: var(--error); }
+  .compare-box.good h5 { color: var(--success); }
+  .compare-box.neutral h5 { color: var(--accent); }
+  .compare-box.warn h5 { color: var(--warn); }
+
+  pre {
+    background: var(--code-bg); border: 1px solid var(--border);
+    border-radius: 10px; padding: 18px; overflow-x: auto;
+    font-family: 'Monaco', 'Consolas', monospace; font-size: 13px;
+    margin: 14px 0; line-height: 1.6;
+  }
+  code { font-family: 'Monaco', 'Consolas', monospace; }
+  .kw { color: #c792ea; }
+  .str { color: #c3e88d; }
+  .num { color: #f78c6c; }
+  .com { color: #546e7a; font-style: italic; }
+  .fn { color: #82aaff; }
+  .var { color: #ffcb6b; }
+
+  table {
+    width: 100%; border-collapse: collapse; margin: 14px 0;
+    background: var(--bg-3); border-radius: 10px; overflow: hidden;
+  }
+  th, td { padding: 12px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px; }
+  th { background: var(--bg); color: var(--accent-2); font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+
+  .tip-box {
+    background: rgba(124, 92, 255, 0.08); border-left: 3px solid var(--accent);
+    padding: 14px 18px; border-radius: 8px; margin: 16px 0;
+    font-size: 14px;
+  }
+  .tip-box.warn { background: rgba(245, 158, 11, 0.08); border-left-color: var(--warn); }
+  .tip-box strong { color: var(--accent); }
+  .tip-box.warn strong { color: var(--warn); }
+
+  /* SIMULATOR */
+  .simulator {
+    background: var(--bg-3); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px; margin: 20px 0;
+  }
+  .simulator h4 { margin-bottom: 14px; color: var(--accent-2); }
+  .slider-row { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; flex-wrap: wrap; }
+  .slider-row label { min-width: 140px; font-size: 14px; }
+  .slider-row input[type="range"] { flex: 1; accent-color: var(--accent); min-width: 150px; }
+  .slider-row .value {
+    min-width: 80px; text-align: right; font-family: monospace;
+    background: var(--bg); padding: 4px 10px; border-radius: 6px;
+    color: var(--accent-2); font-weight: 600;
+  }
+
+  /* CHART */
+  .chart-container {
+    position: relative;
+    width: 100%;
+    height: 360px;
+    background: var(--bg);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    margin: 14px 0;
+    overflow: hidden;
+  }
+  .chart-axis {
+    position: absolute;
+    background: var(--border);
+  }
+  .chart-axis.x { left: 40px; right: 20px; bottom: 40px; height: 1px; }
+  .chart-axis.y { left: 40px; top: 20px; bottom: 40px; width: 1px; }
+  .chart-label {
+    position: absolute;
+    font-size: 11px;
+    color: var(--text-dim);
+    font-family: monospace;
+  }
+  .chart-label.x-label { bottom: 10px; left: 50%; transform: translateX(-50%); }
+  .chart-label.y-label { left: 5px; top: 50%; transform: translateY(-50%) rotate(-90deg); transform-origin: center; }
+  .chart-point {
+    position: absolute;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 8px var(--accent);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .chart-point:hover { transform: translate(-50%, -50%) scale(1.4); z-index: 10; }
+  .chart-line {
+    position: absolute;
+    height: 2px;
+    background: var(--accent-2);
+    transform-origin: left center;
+    box-shadow: 0 0 10px var(--accent-2);
+    pointer-events: none;
+  }
+  .chart-prediction {
+    position: absolute;
+    width: 14px; height: 14px;
+    border: 2px solid var(--success);
+    border-radius: 50%;
+    background: transparent;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 12px var(--success);
+  }
+
+  /* CLUSTERING VIZ */
+  .cluster-viz {
+    position: relative;
+    width: 100%;
+    height: 380px;
+    background: var(--bg);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    margin: 14px 0;
+    overflow: hidden;
+  }
+  .cluster-point {
+    position: absolute;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 0.4s ease;
+    cursor: pointer;
+  }
+  .cluster-point:hover { transform: translate(-50%, -50%) scale(1.5); z-index: 10; }
+  .cluster-center {
+    position: absolute;
+    width: 24px; height: 24px;
+    border: 3px solid;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 0.4s ease;
+    z-index: 5;
+  }
+  .cluster-center::after {
+    content: '✕';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 14px;
+    font-weight: bold;
+  }
+
+  /* QUIZ */
+  .quiz-q {
+    background: var(--bg-3); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px; margin-bottom: 16px;
+  }
+  .quiz-q .q-text { font-weight: 600; margin-bottom: 12px; font-size: 15px; }
+  .quiz-opt {
+    display: block; padding: 10px 14px; margin-bottom: 6px;
+    background: var(--bg-2); border: 1px solid var(--border);
+    border-radius: 8px; cursor: pointer; transition: all 0.2s;
+    font-size: 14px;
+  }
+  .quiz-opt:hover { border-color: var(--accent); }
+  .quiz-opt.correct { background: rgba(16, 185, 129, 0.15); border-color: var(--success); color: var(--success); }
+  .quiz-opt.wrong { background: rgba(239, 68, 68, 0.15); border-color: var(--error); color: var(--error); }
+  .quiz-feedback { margin-top: 10px; font-size: 13px; color: var(--text-dim); display: none; }
+
+  /* NEXT MODULE */
+  .next-module {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(0, 212, 255, 0.08));
+    border: 1px solid var(--success);
+    border-radius: 14px;
+    padding: 22px 26px;
+    margin: 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .next-module .nm-icon { font-size: 48px; }
+  .next-module .nm-content { flex: 1; min-width: 240px; }
+  .next-module .nm-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 1px;
+    color: var(--success); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .next-module .nm-title {
+    font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 4px;
+  }
+  .next-module .nm-desc { font-size: 14px; color: var(--text-dim); }
+
+  /* TABS */
+  .tabs {
+    display: flex; gap: 4px; margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .tab {
+    padding: 10px 16px; background: transparent; border: none;
+    color: var(--text-dim); cursor: pointer; font-size: 14px;
+    border-bottom: 2px solid transparent; transition: all 0.2s;
+    font-weight: 600;
+  }
+  .tab:hover { color: var(--text); }
+  .tab.active { color: var(--accent-2); border-bottom-color: var(--accent-2); }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; animation: fadeIn 0.3s; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  footer {
+    text-align: center; padding: 40px 24px;
+    border-top: 1px solid var(--border); color: var(--text-dim);
+    font-size: 13px;
+  }
+  footer strong { color: var(--accent-2); }
+
+  html { scroll-behavior: smooth; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><span style="display:inline-flex; align-items:center; gap:8px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00d4ff" /><stop offset="100%" stop-color="#7c5cff" /></linearGradient></defs><path d="M12 2L2 7l10 5 10-5-10-5z" /><path d="M2 17l10 5 10-5" /><path d="M2 12l10 5 10-5" /></svg>IA do Zero</span></div>
+  <div class="menu">
+    <a href="#">Módulo 0 · Introdução</a>
+    <a href="#" class="current">Módulo 1 · ML Clássico</a>
+    <a href="#">Módulo 2 · Redes Neurais</a>
+    <a href="#">→ RAG</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="breadcrumb">Curso Completo de IA · <span>Fase 1: Fundamentos</span> · Módulo 1 de 12</div>
+  <div class="tag">Módulo 1 · Guia Interativo · 2026</div>
+  <h1>Machine Learning Clássico</h1>
+  <p>Como máquinas aprendem com dados — antes das redes neurais. Regressão, classificação, clustering e os fundamentos que sustentam todo o resto.</p>
+  <div class="chips">
+    <span class="chip">📈 Regressão</span>
+    <span class="chip">🏷️ Classificação</span>
+    <span class="chip">🎯 Clustering</span>
+    <span class="chip">⚖️ Overfitting</span>
+    <span class="chip">🐍 Python</span>
+  </div>
+</header>
+
+<main>
+
+<!-- MÓDULO 1: O QUE É ML -->
+<section class="module" id="m1">
+  <h2><span class="num">1</span> O que é Machine Learning?</h2>
+  <p class="subtitle">A arte de fazer computadores aprenderem sem serem explicitamente programados.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">🎓</span>Machine Learning é como <strong>um estudante que faz 1000 exercícios de matemática</strong>. Ele não decora as fórmulas — ele <em>aprende os padrões</em> e consegue resolver exercícios novos que nunca viu.</div>
+    <div class="explanation">
+      Ao contrário da programação tradicional (onde você escreve regras explícitas), no ML você fornece <strong>dados</strong> e o algoritmo descobre sozinho as regras. É a diferença entre ensinar alguém a pescar dando um peixe (programação tradicional) vs. dando uma vara e deixando a pessoa praticar (ML).
+    </div>
+  </div>
+
+  <h3>Programação tradicional vs Machine Learning</h3>
+  <div class="compare">
+    <div class="compare-box neutral">
+      <h5>💻 Programação Tradicional</h5>
+      <p style="font-size:13px;"><strong>Entrada:</strong> Regras + Dados</p>
+      <p style="font-size:13px;"><strong>Saída:</strong> Respostas</p>
+      <p style="font-size:12px; color:var(--text-dim); margin-top:8px;">Ex: <code>SE temperatura > 30 ENTÃO ligue_ar()</code></p>
+      <p style="font-size:12px; color:var(--accent); margin-top:8px;">✅ Previsível, transparente</p>
+      <p style="font-size:12px; color:var(--error);">❌ Não escala, não generaliza</p>
+    </div>
+    <div class="compare-box good">
+      <h5>🧠 Machine Learning</h5>
+      <p style="font-size:13px;"><strong>Entrada:</strong> Dados + Respostas</p>
+      <p style="font-size:13px;"><strong>Saída:</strong> Regras (modelo)</p>
+      <p style="font-size:12px; color:var(--text-dim); margin-top:8px;">Ex: treina com 10.000 dias de clima → modelo prevê temperatura</p>
+      <p style="font-size:12px; color:var(--success);">✅ Generaliza, escala com dados</p>
+      <p style="font-size:12px; color:var(--error);">❌ Caixa preta, precisa de muitos dados</p>
+    </div>
+  </div>
+
+  <h3>Exemplo prático: prever tempo de resolução de tickets</h3>
+  <p>Na Nimbus Cloud (nossa empresa fictícia), temos milhares de tickets de suporte resolvidos. Cada ticket tem:</p>
+  <ul>
+    <li><strong>Features (características):</strong> prioridade, categoria, cliente, hora do dia, complexidade estimada</li>
+    <li><strong>Target (alvo):</strong> tempo real de resolução (em minutos)</li>
+  </ul>
+  <p>Um modelo de ML analisa esses dados históricos e aprende a <strong>prever</strong> quanto tempo um novo ticket vai levar — antes mesmo de ele ser aberto.</p>
+
+  <div class="tip-box">
+    <strong>💡 Por que isso importa?</strong> Com essa previsão, a Nimbus Cloud pode:
+    <ul style="margin-top:8px;">
+      <li>Dimensionar a equipe de suporte</li>
+      <li>Alertar clientes sobre prazos realistas</li>
+      <li>Identificar tickets que vão atrasar antes que aconteça</li>
+    </ul>
+  </div>
+</section>
+
+<!-- MÓDULO 2: OS 3 TIPOS -->
+<section class="module" id="m2">
+  <h2><span class="num">2</span> Os 3 tipos de aprendizado</h2>
+  <p class="subtitle">Supervisionado, não-supervisionado e por reforço — cada um para um tipo de problema.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">🎓</span>Imagine 3 formas de aprender a cozinhar: <strong>(1)</strong> com um chef te corrigindo (supervisionado), <strong>(2)</strong> tentando combinações até achar algo bom (não-supervisionado), <strong>(3)</strong> ganhando pontos por pratos elogiados (reforço).</div>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">👨‍🏫</div>
+      <h4>Aprendizado Supervisionado</h4>
+      <p><strong>Dados etiquetados:</strong> você sabe a resposta correta para cada exemplo de treinamento.</p>
+      <p style="font-size:12px; color:var(--text-dim); margin-top:8px;"><strong>Exemplos:</strong> classificar e-mails (spam/não-spam), prever preço de casas, diagnosticar doenças.</p>
+      <p style="font-size:12px; color:var(--accent-2); margin-top:8px;">🎯 <strong>Analogia:</strong> professor corrige cada exercício.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔍</div>
+      <h4>Aprendizado Não-Supervisionado</h4>
+      <p><strong>Dados sem rótulos:</strong> o algoritmo descobre padrões e agrupamentos sozinho.</p>
+      <p style="font-size:12px; color:var(--text-dim); margin-top:8px;"><strong>Exemplos:</strong> agrupar clientes por comportamento, detectar anomalias, reduzir dimensionalidade.</p>
+      <p style="font-size:12px; color:var(--accent-2); margin-top:8px;">🎯 <strong>Analogia:</strong> explorar uma cidade sem mapa.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎮</div>
+      <h4>Aprendizado por Reforço</h4>
+      <p><strong>Agente aprende por tentativa e erro</strong>, recebendo recompensas ou punições.</p>
+      <p style="font-size:12px; color:var(--text-dim); margin-top:8px;"><strong>Exemplos:</strong> AlphaGo, carros autônomos, robótica, jogos.</p>
+      <p style="font-size:12px; color:var(--accent-2); margin-top:8px;">🎯 <strong>Analogia:</strong> treinar um cachorro com petiscos.</p>
+    </div>
+  </div>
+
+  <h3>Qual usar na Nimbus Cloud?</h3>
+  <table>
+    <tr>
+      <th>Problema</th>
+      <th>Tipo de ML</th>
+      <th>Por quê?</th>
+    </tr>
+    <tr>
+      <td>Prever tempo de resolução de tickets</td>
+      <td>👨‍🏫 Supervisionado (regressão)</td>
+      <td>Temos histórico com tempos reais</td>
+    </tr>
+    <tr>
+      <td>Classificar tickets por prioridade</td>
+      <td>👨‍🏫 Supervisionado (classificação)</td>
+      <td>Temos tickets etiquetados (alta/média/baixa)</td>
+    </tr>
+    <tr>
+      <td>Agrupar usuários por comportamento</td>
+      <td>🔍 Não-supervisionado (clustering)</td>
+      <td>Não sabemos заранее quantos grupos existem</td>
+    </tr>
+    <tr>
+      <td>Detectar anomalias em logs</td>
+      <td>🔍 Não-supervisionado (detecção de outliers)</td>
+      <td>Anomalias são raras e difíceis de etiquetar</td>
+    </tr>
+    <tr>
+      <td>Otimizar roteamento de chamadas</td>
+      <td>🎮 Reforço</td>
+      <td>Ambiente dinâmico, decisões em sequência</td>
+    </tr>
+  </table>
+
+  <div class="tip-box">
+    <strong>💡 Neste módulo:</strong> vamos focar em <strong>supervisionado</strong> (regressão e classificação) e <strong>não-supervisionado</strong> (clustering). Reforço veremos no Módulo 8 (Agents).
+  </div>
+</section>
+
+<!-- MÓDULO 3: REGRESSÃO LINEAR -->
+<section class="module" id="m3">
+  <h2><span class="num">3</span> Regressão Linear — prever valores</h2>
+  <p class="subtitle">O algoritmo mais simples e fundamental do ML. A base de tudo.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">📏</span>Regressão linear é como <strong>traçar a reta que melhor passa por um conjunto de pontos</strong>. Se você sabe que quanto maior a casa, maior o preço, a regressão encontra a relação exata entre tamanho e preço.</div>
+    <div class="explanation">
+      A fórmula é simples: <code>y = a * x + b</code>, onde <code>y</code> é o valor que queremos prever, <code>x</code> é a feature, <code>a</code> é o peso (quanto cada unidade de x influencia y) e <code>b</code> é o intercepto (valor base). O algoritmo encontra os melhores valores de <code>a</code> e <code>b</code> minimizando o erro.
+    </div>
+  </div>
+
+  <h3>Exemplo: prever tempo de resolução de tickets</h3>
+  <p>Na Nimbus Cloud, coletamos dados de 50 tickets resolvidos. Para cada ticket, temos:</p>
+  <ul>
+    <li><strong>Feature (x):</strong> complexidade estimada (1-10)</li>
+    <li><strong>Target (y):</strong> tempo real de resolução (em minutos)</li>
+  </ul>
+
+  <h3>🎮 Simulador de Regressão Linear</h3>
+  <div class="simulator">
+    <h4>Ajuste a inclinação e o intercepto para ver a reta de regressão</h4>
+    <div class="slider-row">
+      <label>Inclinação (a):</label>
+      <input type="range" id="slope" min="5" max="25" value="15" step="0.5">
+      <span class="value" id="slopeVal">15.0</span>
+    </div>
+    <div class="slider-row">
+      <label>Intercepto (b):</label>
+      <input type="range" id="intercept" min="10" max="60" value="30" step="1">
+      <span class="value" id="interceptVal">30</span>
+    </div>
+    <div class="chart-container" id="regressionChart">
+      <!-- Pontos e reta são desenhados via JS -->
+    </div>
+    <p style="font-size:12px; color:var(--text-dim); margin-top:10px;">
+      <strong>🔵 Pontos azuis:</strong> dados reais (complexidade vs tempo de resolução)<br>
+      <strong>🟢 Linha ciano:</strong> reta de regressão (y = a*x + b)<br>
+      <strong>🟢 Círculos verdes:</strong> previsões do modelo<br>
+      <strong>Objetivo:</strong> ajustar a reta para minimizar a distância entre ela e os pontos (erro quadrático médio).
+    </p>
+    <div style="margin-top:14px; padding:12px; background:var(--bg); border-radius:8px; font-family:monospace; font-size:13px;">
+      <strong>Equação:</strong> y = <span id="eqA">15.0</span> * x + <span id="eqB">30</span><br>
+      <strong>Exemplo:</strong> ticket com complexidade 7 → tempo previsto = <span id="prediction">135</span> minutos
+    </div>
+  </div>
+
+  <h3>Como o algoritmo encontra a melhor reta?</h3>
+  <p>O algoritmo de <strong>Gradient Descent</strong> (descida do gradiente) ajusta iterativamente os valores de <code>a</code> e <code>b</code> para minimizar o <strong>erro quadrático médio (MSE)</strong>:</p>
+  <pre><span class="com"># MSE = média dos quadrados das diferenças entre previsto e real</span>
+MSE = (<span class="num">1</span>/n) * Σ(y_real - y_previsto)²
+
+<span class="com"># Gradient Descent ajusta a e b na direção que reduz o MSE</span>
+a = a - learning_rate * d(MSE)/da
+b = b - learning_rate * d(MSE)/db</pre>
+
+  <h3>Código Python: regressão com scikit-learn</h3>
+  <pre><span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">from</span> sklearn.linear_model <span class="kw">import</span> LinearRegression
+<span class="kw">from</span> sklearn.metrics <span class="kw">import</span> mean_squared_error
+
+<span class="com"># Dados de treinamento (50 tickets da Nimbus Cloud)</span>
+X = np.<span class="fn">array</span>([<span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>, <span class="num">6</span>, <span class="num">7</span>, <span class="num">8</span>, <span class="num">9</span>]).<span class="fn">reshape</span>(-<span class="num">1</span>, <span class="num">1</span>)  <span class="com"># complexidade</span>
+y = np.<span class="fn">array</span>([<span class="num">62</span>, <span class="num">78</span>, <span class="num">88</span>, <span class="num">105</span>, <span class="num">118</span>, <span class="num">135</span>, <span class="num">152</span>, <span class="num">168</span>])  <span class="com"># tempo (min)</span>
+
+<span class="com"># Treina o modelo</span>
+model = <span class="fn">LinearRegression</span>()
+model.<span class="fn">fit</span>(X, y)
+
+<span class="com"># Coeficientes aprendidos</span>
+<span class="fn">print</span>(<span class="str">f"Inclinação (a): {model.coef_[0]:.2f}"</span>)  <span class="com"># ~15.3</span>
+<span class="fn">print</span>(<span class="str">f"Intercepto (b): {model.intercept_:.2f}"</span>)  <span class="com"># ~31.2</span>
+
+<span class="com"># Previsão para novo ticket</span>
+novo_ticket = np.<span class="fn">array</span>([[<span class="num">7</span>]])  <span class="com"># complexidade 7</span>
+previsao = model.<span class="fn">predict</span>(novo_ticket)
+<span class="fn">print</span>(<span class="str">f"Tempo previsto: {previsao[0]:.1f} minutos"</span>)  <span class="com"># ~138 min</span>
+
+<span class="com"># Avalia o modelo</span>
+y_pred = model.<span class="fn">predict</span>(X)
+mse = <span class="fn">mean_squared_error</span>(y, y_pred)
+<span class="fn">print</span>(<span class="str">f"MSE: {mse:.2f}"</span>)  <span class="com"># erro quadrático médio</span></pre>
+
+  <div class="tip-box">
+    <strong>💡 Regressão múltipla:</strong> e se tivermos várias features? (complexidade, prioridade, hora do dia, etc.) A regressão linear se estende para: <code>y = a1*x1 + a2*x2 + a3*x3 + ... + b</code>. Cada feature tem seu próprio peso.
+  </div>
+</section>
+
+<!-- MÓDULO 4: CLASSIFICAÇÃO -->
+<section class="module" id="m4">
+  <h2><span class="num">4</span> Classificação — categorizar dados</h2>
+  <p class="subtitle">Quando a resposta não é um número, mas uma categoria.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">🏷️</span>Classificação é como <strong>um médico diagnosticando uma doença</strong>. Com base nos sintomas (features), ele decide: é gripe, resfriado ou COVID? Não é um valor contínuo — é uma categoria.</div>
+  </div>
+
+  <h3>Exemplo: classificar tickets por prioridade</h3>
+  <p>Na Nimbus Cloud, cada ticket precisa ser classificado como:</p>
+  <ul>
+    <li><strong>🔴 Alta:</strong> sistema fora do ar, impacto crítico</li>
+    <li><strong>🟡 Média:</strong> funcionalidade degradada, workaround existe</li>
+    <li><strong>🟢 Baixa:</strong> dúvida, sugestão, cosmético</li>
+  </ul>
+  <p>Features disponíveis: palavras-chave do título, categoria, cliente, hora do dia, histórico do cliente.</p>
+
+  <h3>Algoritmos de classificação populares</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">🌳</div>
+      <h4>Decision Tree</h4>
+      <p>Árvore de decisões: uma série de perguntas sim/não que levam à classificação.</p>
+      <p style="font-size:12px; color:var(--text-dim); margin-top:8px;">Ex: "É cliente enterprise? → Sim → Tem SLA crítico? → Sim → ALTA"</p>
+    </div>
+    <div class="card">
+      <div class="icon">🌲</div>
+      <h4>Random Forest</h4>
+      <p>Múltiplas árvores de decisões votando. Mais robusto que uma árvore sozinha.</p>
+      <p style="font-size:12px; color:var(--text-dim); margin-top:8px;">Ex: 100 árvores votam → 70 dizem ALTA, 20 MÉDIA, 10 BAIXA → ALTA</p>
+    </div>
+    <div class="card">
+      <div class="icon">📐</div>
+      <h4>SVM (Support Vector Machine)</h4>
+      <p>Encontra a "linha" que melhor separa as classes no espaço de features.</p>
+      <p style="font-size:12px; color:var(--text-dim); margin-top:8px;">Bom para dados linearmente separáveis.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📊</div>
+      <h4>Naive Bayes</h4>
+      <p>Baseado em probabilidade (teorema de Bayes). Rápido e funciona bem com texto.</p>
+      <p style="font-size:12px; color:var(--text-dim); margin-top:8px;">Clássico para classificação de e-mails (spam/não-spam).</p>
+    </div>
+  </div>
+
+  <h3>Código Python: classificação com Random Forest</h3>
+  <pre><span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">from</span> sklearn.ensemble <span class="kw">import</span> RandomForestClassifier
+<span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> train_test_split
+<span class="kw">from</span> sklearn.metrics <span class="kw">import</span> classification_report
+
+<span class="com"># Dataset de tickets da Nimbus Cloud</span>
+data = {
+    <span class="str">'complexidade'</span>: [<span class="num">8</span>, <span class="num">9</span>, <span class="num">7</span>, <span class="num">3</span>, <span class="num">2</span>, <span class="num">6</span>, <span class="num">5</span>, <span class="num">4</span>, <span class="num">9</span>, <span class="num">1</span>],
+    <span class="str">'cliente_enterprise'</span>: [<span class="num">1</span>, <span class="num">1</span>, <span class="num">0</span>, <span class="num">1</span>, <span class="num">0</span>, <span class="num">1</span>, <span class="num">0</span>, <span class="num">0</span>, <span class="num">1</span>, <span class="num">0</span>],
+    <span class="str">'fora_do_ar'</span>: [<span class="num">1</span>, <span class="num">1</span>, <span class="num">0</span>, <span class="num">1</span>, <span class="num">0</span>, <span class="num">0</span>, <span class="num">0</span>, <span class="num">0</span>, <span class="num">1</span>, <span class="num">0</span>],
+    <span class="str">'prioridade'</span>: [<span class="str">'alta'</span>, <span class="str">'alta'</span>, <span class="str">'media'</span>, <span class="str">'alta'</span>, <span class="str">'baixa'</span>, <span class="str">'media'</span>, <span class="str">'baixa'</span>, <span class="str">'baixa'</span>, <span class="str">'alta'</span>, <span class="str">'baixa'</span>]
+}
+df = pd.<span class="fn">DataFrame</span>(data)
+
+<span class="com"># Separa features (X) e target (y)</span>
+X = df[[<span class="str">'complexidade'</span>, <span class="str">'cliente_enterprise'</span>, <span class="str">'fora_do_ar'</span>]]
+y = df[<span class="str">'prioridade'</span>]
+
+<span class="com"># Divide em treino e teste (80% treino, 20% teste)</span>
+X_train, X_test, y_train, y_test = <span class="fn">train_test_split</span>(X, y, test_size=<span class="num">0.2</span>, random_state=<span class="num">42</span>)
+
+<span class="com"># Treina o modelo</span>
+clf = <span class="fn">RandomForestClassifier</span>(n_estimators=<span class="num">100</span>, random_state=<span class="num">42</span>)
+clf.<span class="fn">fit</span>(X_train, y_train)
+
+<span class="com"># Previsões</span>
+y_pred = clf.<span class="fn">predict</span>(X_test)
+
+<span class="com"># Avaliação</span>
+<span class="fn">print</span>(<span class="fn">classification_report</span>(y_test, y_pred))
+
+<span class="com"># Previsão para novo ticket</span>
+novo_ticket = pd.<span class="fn">DataFrame</span>({
+    <span class="str">'complexidade'</span>: [<span class="num">8</span>],
+    <span class="str">'cliente_enterprise'</span>: [<span class="num">1</span>],
+    <span class="str">'fora_do_ar'</span>: [<span class="num">1</span>]
+})
+previsao = clf.<span class="fn">predict</span>(novo_ticket)
+<span class="fn">print</span>(<span class="str">f"Prioridade prevista: {previsao[0]}"</span>)  <span class="com"># 'alta'</span></pre>
+
+  <h3>Métricas de avaliação</h3>
+  <table>
+    <tr>
+      <th>Métrica</th>
+      <th>O que mede</th>
+      <th>Quando usar</th>
+    </tr>
+    <tr>
+      <td><strong>Acurácia</strong></td>
+      <td>% de previsões corretas</td>
+      <td>Classes balanceadas</td>
+    </tr>
+    <tr>
+      <td><strong>Precisão</strong></td>
+      <td>Dos que o modelo disse "alta", quantos realmente são?</td>
+      <td>Quando falsos positivos são caros</td>
+    </tr>
+    <tr>
+      <td><strong>Recall</strong></td>
+      <td>Dos que realmente são "alta", quantos o modelo achou?</td>
+      <td>Quando falsos negativos são perigosos</td>
+    </tr>
+    <tr>
+      <td><strong>F1-Score</strong></td>
+      <td>Média harmônica entre precisão e recall</td>
+      <td>Classes desbalanceadas</td>
+    </tr>
+  </table>
+
+  <div class="tip-box">
+    <strong>💡 Exemplo prático:</strong> se o modelo classifica 100 tickets como "alta" e 90 realmente são, a precisão é 90%. Se existem 120 tickets "alta" no total e o modelo achou 90, o recall é 75%.
+  </div>
+</section>
+
+<!-- MÓDULO 5: CLUSTERING -->
+<section class="module" id="m5">
+  <h2><span class="num">5</span> Clustering — agrupar sem rótulos</h2>
+  <p class="subtitle">Quando você não sabe as categorias — o algoritmo descobre.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">🎯</span>Clustering é como <strong>organizar uma festa sem saber os grupos</strong>. Você observa as pessoas conversando e percebe: "ah, esses 5 estão falando de futebol, aqueles 3 de tecnologia, aquele grupo de 4 de culinária". Você agrupa por similaridade, sem rótulos prévios.</div>
+  </div>
+
+  <h3>Exemplo: agrupar usuários da Nimbus Cloud por comportamento</h3>
+  <p>Temos 200 usuários e queremos descobrir padrões de uso. Features:</p>
+  <ul>
+    <li>Horas de uso por dia</li>
+    <li>Número de tickets abertos por mês</li>
+    <li>Features mais utilizadas</li>
+  </ul>
+  <p>O clustering vai agrupar usuários similares — talvez descubramos "power users", "usuários casuais", "usuários em risco de churn".</p>
+
+  <h3>K-Means — o algoritmo mais popular</h3>
+  <p>O K-Means funciona assim:</p>
+  <ol>
+    <li>Você escolhe o número de clusters (K)</li>
+    <li>O algoritmo inicializa K centros aleatórios</li>
+    <li>Cada ponto é atribuído ao centro mais próximo</li>
+    <li>Os centros são reposicionados para a média dos pontos do cluster</li>
+    <li>Repete até convergir (centros não mudam mais)</li>
+  </ol>
+
+  <h3>🎮 Simulador de K-Means</h3>
+  <div class="simulator">
+    <h4>Veja o K-Means agrupando pontos em tempo real</h4>
+    <div class="slider-row">
+      <label>Número de clusters (K):</label>
+      <input type="range" id="numClusters" min="2" max="5" value="3" step="1">
+      <span class="value" id="numClustersVal">3</span>
+    </div>
+    <div class="slider-row">
+      <label>Iteração:</label>
+      <input type="range" id="iteration" min="0" max="10" value="0" step="1">
+      <span class="value" id="iterationVal">0</span>
+    </div>
+    <div class="cluster-viz" id="clusterViz">
+      <!-- Pontos e centros são desenhados via JS -->
+    </div>
+    <p style="font-size:12px; color:var(--text-dim); margin-top:10px;">
+      <strong>🔵 Pontos coloridos:</strong> dados agrupados por cluster<br>
+      <strong>✕ Centros:</strong> centroides de cada cluster (média dos pontos)<br>
+      <strong>Objetivo:</strong> minimizar a distância entre pontos e seus centros.
+    </p>
+    <button onclick="resetClustering()" style="margin-top:10px; padding:8px 16px; background:var(--accent); color:#fff; border:none; border-radius:6px; cursor:pointer; font-weight:600;">Reiniciar</button>
+  </div>
+
+  <h3>Código Python: K-Means com scikit-learn</h3>
+  <pre><span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">from</span> sklearn.cluster <span class="kw">import</span> KMeans
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+
+<span class="com"># Dados de usuários da Nimbus Cloud (200 usuários, 2 features)</span>
+<span class="com"># Feature 1: horas de uso por dia</span>
+<span class="com"># Feature 2: tickets abertos por mês</span>
+np.random.<span class="fn">seed</span>(<span class="num">42</span>)
+X = np.<span class="fn">vstack</span>([
+    np.random.<span class="fn">randn</span>(<span class="num">80</span>, <span class="num">2</span>) * [<span class="num">2</span>, <span class="num">3</span>] + [<span class="num">8</span>, <span class="num">15</span>],   <span class="com"># power users</span>
+    np.random.<span class="fn">randn</span>(<span class="num">70</span>, <span class="num">2</span>) * [<span class="num">1</span>, <span class="num">2</span>] + [<span class="num">3</span>, <span class="num">5</span>],    <span class="com"># usuários casuais</span>
+    np.random.<span class="fn">randn</span>(<span class="num">50</span>, <span class="num">2</span>) * [<span class="num">1.5</span>, <span class="num">4</span>] + [<span class="num">1</span>, <span class="num">20</span>]  <span class="com"># usuários em risco (muitos tickets)</span>
+])
+
+<span class="com"># Aplica K-Means com K=3</span>
+kmeans = <span class="fn">KMeans</span>(n_clusters=<span class="num">3</span>, random_state=<span class="num">42</span>, n_init=<span class="num">10</span>)
+kmeans.<span class="fn">fit</span>(X)
+
+<span class="com"># Resultados</span>
+labels = kmeans.labels_
+centers = kmeans.cluster_centers_
+
+<span class="fn">print</span>(<span class="str">"Centroides dos clusters:"</span>)
+<span class="fn">print</span>(centers)
+<span class="com"># [[3.1, 5.2],   ← usuários casuais</span>
+<span class="com">#  [8.3, 14.8],  ← power users</span>
+<span class="com">#  [1.2, 19.5]]  ← usuários em risco</span>
+
+<span class="com"># Visualização</span>
+plt.<span class="fn">scatter</span>(X[:, <span class="num">0</span>], X[:, <span class="num">1</span>], c=labels, cmap=<span class="str">'viridis'</span>, alpha=<span class="num">0.6</span>)
+plt.<span class="fn">scatter</span>(centers[:, <span class="num">0</span>], centers[:, <span class="num">1</span>], c=<span class="str">'red'</span>, marker=<span class="str">'X'</span>, s=<span class="num">200</span>)
+plt.<span class="fn">xlabel</span>(<span class="str">'Horas de uso/dia'</span>)
+plt.<span class="fn">ylabel</span>(<span class="str">'Tickets abertos/mês'</span>)
+plt.<span class="fn">title</span>(<span class="str">'Clusters de usuários Nimbus Cloud'</span>)
+plt.<span class="fn">show</span>()</pre>
+
+  <h3>Como escolher o K ideal?</h3>
+  <p>O <strong>Método do Cotovelo (Elbow Method)</strong> plota a inércia (soma das distâncias ao quadrado) para diferentes valores de K. O "cotovelo" da curva indica o K ideal:</p>
+  <pre><span class="com"># Elbow Method</span>
+inertias = []
+K_range = <span class="fn">range</span>(<span class="num">1</span>, <span class="num">11</span>)
+<span class="kw">for</span> k <span class="kw">in</span> K_range:
+    kmeans = <span class="fn">KMeans</span>(n_clusters=k, random_state=<span class="num">42</span>, n_init=<span class="num">10</span>)
+    kmeans.<span class="fn">fit</span>(X)
+    inertias.<span class="fn">append</span>(kmeans.inertia_)
+
+plt.<span class="fn">plot</span>(K_range, inertias, marker=<span class="str">'o'</span>)
+plt.<span class="fn">xlabel</span>(<span class="str">'Número de clusters (K)'</span>)
+plt.<span class="fn">ylabel</span>(<span class="str">'Inércia'</span>)
+plt.<span class="fn">title</span>(<span class="str">'Elbow Method'</span>)
+plt.<span class="fn">show</span>()</pre>
+
+  <div class="tip-box">
+    <strong>💡 Conexão com RAG:</strong> os embeddings que usamos em RAG são vetores — e clustering é exatamente o que Vector DBs fazem internamente para organizar chunks semanticamente similares! Quando você entende K-Means, entende como o ChromaDB agrupa chunks por assunto.
+  </div>
+</section>
+
+<!-- MÓDULO 6: OVERFITTING -->
+<section class="module" id="m6">
+  <h2><span class="num">6</span> Overfitting vs Underfitting</h2>
+  <p class="subtitle">O dilema central do ML: memorizar vs generalizar.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">📚</span>Imagine um estudante que decora todas as questões da prova (overfitting) vs. outro que só lê o resumo (underfitting). O ideal é <strong>entender os conceitos</strong> e conseguir resolver questões novas.</div>
+  </div>
+
+  <h3>Os 3 cenários</h3>
+  <div class="compare">
+    <div class="compare-box bad">
+      <h5>❌ Underfitting</h5>
+      <p style="font-size:13px;"><strong>Modelo muito simples.</strong> Não aprende nem os dados de treinamento.</p>
+      <p style="font-size:13px;"><strong>Causa:</strong> modelo incapaz de capturar padrões.</p>
+      <p style="font-size:13px;"><strong>Sintoma:</strong> erro alto em treino E teste.</p>
+      <p style="font-size:12px; color:var(--text-dim); margin-top:8px;">Ex: usar regressão linear para dados não-lineares.</p>
+    </div>
+    <div class="compare-box good">
+      <h5>✅ Modelo ideal</h5>
+      <p style="font-size:13px;"><strong>Generaliza bem.</strong> Aprende padrões dos dados de treino e funciona em dados novos.</p>
+      <p style="font-size:13px;"><strong>Causa:</strong> complexidade adequada.</p>
+      <p style="font-size:13px;"><strong>Sintoma:</strong> erro baixo em treino E teste.</p>
+      <p style="font-size:12px; color:var(--text-dim); margin-top:8px;">Ex: Random Forest com profundidade adequada.</p>
+    </div>
+  </div>
+  <div class="compare">
+    <div class="compare-box warn">
+      <h5>⚠️ Overfitting</h5>
+      <p style="font-size:13px;"><strong>Modelo muito complexo.</strong> Decora os dados de treino, incluindo ruído.</p>
+      <p style="font-size:13px;"><strong>Causa:</strong> modelo flexível demais, poucos dados.</p>
+      <p style="font-size:13px;"><strong>Sintoma:</strong> erro baixo em treino, erro alto em teste.</p>
+      <p style="font-size:12px; color:var(--text-dim); margin-top:8px;">Ex: árvore de decisão muito profunda.</p>
+    </div>
+    <div class="compare-box neutral">
+      <h5>📊 Como detectar?</h5>
+      <p style="font-size:13px;"><strong>Divida os dados</strong> em treino (80%) e teste (20%).</p>
+      <p style="font-size:13px;"><strong>Compare métricas:</strong></p>
+      <ul style="font-size:13px; margin-top:6px;">
+        <li>Treino bom, teste ruim → overfitting</li>
+        <li>Treino ruim, teste ruim → underfitting</li>
+        <li>Treino bom, teste bom → ideal</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>🎮 Simulador: complexidade do modelo</h3>
+  <div class="simulator">
+    <h4>Ajuste a complexidade do modelo e veja o efeito</h4>
+    <div class="slider-row">
+      <label>Complexidade (grau do polinômio):</label>
+      <input type="range" id="complexity" min="1" max="15" value="3" step="1">
+      <span class="value" id="complexityVal">3</span>
+    </div>
+    <div class="chart-container" id="overfitChart">
+      <!-- Curvas são desenhadas via JS -->
+    </div>
+    <p style="font-size:12px; color:var(--text-dim); margin-top:10px;">
+      <strong>🔵 Pontos:</strong> dados de treinamento<br>
+      <strong>🟢 Linha:</strong> curva ajustada pelo modelo<br>
+      <strong>Observação:</strong> complexidade baixa = underfitting (linha reta). Complexidade alta = overfitting (curva passa por todos os pontos, mas não generaliza).
+    </p>
+    <div style="margin-top:14px; padding:12px; background:var(--bg); border-radius:8px; font-size:13px;">
+      <strong>Status:</strong> <span id="fitStatus" style="color:var(--success);">✅ Modelo ideal</span>
+    </div>
+  </div>
+
+  <h3>Como evitar overfitting?</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">📊</div>
+      <h4>Mais dados</h4>
+      <p>Quanto mais dados de treinamento, mais difícil o modelo decora tudo.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔧</div>
+      <h4>Regularização</h4>
+      <p>Adiciona penalidade para modelos muito complexos (L1/Lasso, L2/Ridge).</p>
+    </div>
+    <div class="card">
+      <div class="icon">🌳</div>
+      <h4>Pruning</h4>
+      <p>"Poda" árvores de decisão muito profundas.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎲</div>
+      <h4>Dropout (redes neurais)</h4>
+      <p>Desativa neurônios aleatoriamente durante treinamento.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔄</div>
+      <h4>Cross-validation</h4>
+      <p>Treina em múltiplos subconjuntos e valida em diferentes partes.</p>
+    </div>
+    <div class="card">
+      <div class="icon">⏹️</div>
+      <h4>Early stopping</h4>
+      <p>Para o treinamento quando o erro de validação começa a subir.</p>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 Regra de ouro:</strong> nunca avalie seu modelo nos dados de treinamento. Sempre reserve uma parte dos dados (test set) que o modelo nunca viu durante o treino. É como fazer uma prova com questões diferentes das que você estudou.
+  </div>
+</section>
+
+<!-- MÓDULO 7: MÉTRICAS -->
+<section class="module" id="m7">
+  <h2><span class="num">7</span> Métricas de avaliação</h2>
+  <p class="subtitle">Como saber se seu modelo é bom — números não mentem.</p>
+
+  <h3>Para regressão (prever valores)</h3>
+  <table>
+    <tr>
+      <th>Métrica</th>
+      <th>Fórmula</th>
+      <th>Interpretação</th>
+    </tr>
+    <tr>
+      <td><strong>MSE</strong> (Mean Squared Error)</td>
+      <td>Média dos quadrados dos erros</td>
+      <td>Quanto menor, melhor. Sensível a outliers.</td>
+    </tr>
+    <tr>
+      <td><strong>RMSE</strong> (Root MSE)</td>
+      <td>Raiz quadrada do MSE</td>
+      <td>Mesma unidade do target. Mais interpretável.</td>
+    </tr>
+    <tr>
+      <td><strong>MAE</strong> (Mean Absolute Error)</td>
+      <td>Média dos valores absolutos dos erros</td>
+      <td>Robusto a outliers.</td>
+    </tr>
+    <tr>
+      <td><strong>R²</strong> (R-squared)</td>
+      <td>Proporção da variância explicada</td>
+      <td>0 a 1. Quanto mais próximo de 1, melhor.</td>
+    </tr>
+  </table>
+
+  <h3>Para classificação (categorizar)</h3>
+  <table>
+    <tr>
+      <th>Métrica</th>
+      <th>Fórmula</th>
+      <th>Interpretação</th>
+    </tr>
+    <tr>
+      <td><strong>Acurácia</strong></td>
+      <td>(VP + VN) / Total</td>
+      <td>% de previsões corretas. Ruim para classes desbalanceadas.</td>
+    </tr>
+    <tr>
+      <td><strong>Precisão</strong></td>
+      <td>VP / (VP + FP)</td>
+      <td>Dos que o modelo disse "positivo", quantos realmente são?</td>
+    </tr>
+    <tr>
+      <td><strong>Recall</strong></td>
+      <td>VP / (VP + FN)</td>
+      <td>Dos que realmente são "positivo", quantos o modelo achou?</td>
+    </tr>
+    <tr>
+      <td><strong>F1-Score</strong></td>
+      <td>2 * (Precisão * Recall) / (Precisão + Recall)</td>
+      <td>Média harmônica. Bom para classes desbalanceadas.</td>
+    </tr>
+  </table>
+
+  <h3>Matriz de confusão</h3>
+  <p>Visualização completa de acertos e erros:</p>
+  <div style="display:grid; grid-template-columns:auto auto; gap:2px; max-width:400px; margin:14px auto; background:var(--border); padding:2px; border-radius:8px;">
+    <div style="background:var(--bg-3); padding:12px; text-align:center; font-weight:600;"></div>
+    <div style="background:var(--bg-3); padding:12px; text-align:center; font-weight:600;">Previsto Positivo</div>
+    <div style="background:var(--bg-3); padding:12px; text-align:center; font-weight:600;">Real Positivo</div>
+    <div style="background:rgba(16, 185, 129, 0.2); padding:12px; text-align:center;"><strong>VP</strong><br><span style="font-size:12px;">Verdadeiro Positivo</span></div>
+    <div style="background:rgba(239, 68, 68, 0.2); padding:12px; text-align:center;"><strong>FP</strong><br><span style="font-size:12px;">Falso Positivo</span></div>
+    <div style="background:var(--bg-3); padding:12px; text-align:center; font-weight:600;">Real Negativo</div>
+    <div style="background:rgba(239, 68, 68, 0.2); padding:12px; text-align:center;"><strong>FN</strong><br><span style="font-size:12px;">Falso Negativo</span></div>
+    <div style="background:rgba(16, 185, 129, 0.2); padding:12px; text-align:center;"><strong>VN</strong><br><span style="font-size:12px;">Verdadeiro Negativo</span></div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 Exemplo prático:</strong> se o modelo detecta 100 tickets "alta" e 90 realmente são (VP=90, FP=10), mas existem 120 tickets "alta" no total e o modelo achou só 90 (FN=30):
+    <ul style="margin-top:8px;">
+      <li><strong>Precisão:</strong> 90 / (90+10) = 90%</li>
+      <li><strong>Recall:</strong> 90 / (90+30) = 75%</li>
+      <li><strong>F1:</strong> 2 * (0.9 * 0.75) / (0.9 + 0.75) = 81.8%</li>
+    </ul>
+  </div>
+</section>
+
+<!-- MÓDULO 8: CONEXÃO COM RAG -->
+<section class="module" id="m8">
+  <h2><span class="num">8</span> Conexão com RAG</h2>
+  <p class="subtitle">Como tudo que você aprendeu aqui se aplica ao Módulo 7 (RAG).</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Conexão</div>
+    <div class="analogy"><span class="emoji">🔗</span>Os embeddings que usamos em RAG são vetores — e vetores são a base de todo ML. Quando você entende clustering, entende como Vector DBs organizam chunks. Quando entende similaridade, entende como a busca vetorial funciona.</div>
+  </div>
+
+  <h3>Conceitos que se conectam</h3>
+  <table>
+    <tr>
+      <th>Conceito de ML</th>
+      <th>Aplicação em RAG</th>
+    </tr>
+    <tr>
+      <td><strong>Vetores / Embeddings</strong></td>
+      <td>Chunks são transformados em vetores. A busca vetorial encontra chunks similares por similaridade de cosseno.</td>
+    </tr>
+    <tr>
+      <td><strong>Clustering (K-Means)</strong></td>
+      <td>Vector DBs usam algoritmos similares (HNSW, IVF) para organizar vetores e acelerar a busca.</td>
+    </tr>
+    <tr>
+      <td><strong>Similaridade de cosseno</strong></td>
+      <td>Métrica central da busca vetorial. Mede o ângulo entre vetores da pergunta e dos chunks.</td>
+    </tr>
+    <tr>
+      <td><strong>Overfitting</strong></td>
+      <td>Modelos de embedding podem overfitar no domínio de treinamento. Por isso testamos diferentes modelos.</td>
+    </tr>
+    <tr>
+      <td><strong>Métricas de avaliação</strong></td>
+      <td>RAGAS usa métricas similares (faithfulness, relevancy) para avaliar a qualidade do RAG.</td>
+    </tr>
+  </table>
+
+  <h3>Exemplo: embeddings como clustering</h3>
+  <pre><span class="com"># No RAG, chunks similares são "agrupados" semanticamente</span>
+<span class="com"># Isso é essencialmente clustering no espaço vetorial</span>
+
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">from</span> sklearn.metrics.pairwise <span class="kw">import</span> cosine_similarity
+
+<span class="com"># Embeddings de 3 chunks</span>
+chunk_1 = np.<span class="fn">array</span>([<span class="num">0.23</span>, -<span class="num">0.71</span>, <span class="num">0.45</span>])  <span class="com"># "contrato vence em março"</span>
+chunk_2 = np.<span class="fn">array</span>([<span class="num">0.21</span>, -<span class="num">0.69</span>, <span class="num">0.47</span>])  <span class="com"># "prazo final é março"</span>
+chunk_3 = np.<span class="fn">array</span>([-<span class="num">0.82</span>, <span class="num">0.34</span>, -<span class="num">0.19</span>]) <span class="com"># "pizza de calabresa"</span>
+
+<span class="com"># Calcula similaridade entre chunks</span>
+sim_12 = <span class="fn">cosine_similarity</span>([chunk_1], [chunk_2])[<span class="num">0</span>][<span class="num">0</span>]
+sim_13 = <span class="fn">cosine_similarity</span>([chunk_1], [chunk_3])[<span class="num">0</span>][<span class="num">0</span>]
+
+<span class="fn">print</span>(<span class="str">f"Similaridade chunk 1-2: {sim_12:.3f}"</span>)  <span class="com"># 0.998 (muito similares)</span>
+<span class="fn">print</span>(<span class="str">f"Similaridade chunk 1-3: {sim_13:.3f}"</span>)  <span class="com"># -0.42 (diferentes)</span>
+
+<span class="com"># No RAG, quando o usuário faz uma pergunta:</span>
+<span class="com"># 1. A pergunta vira um vetor (embedding)</span>
+<span class="com"># 2. Calculamos similaridade com todos os chunks</span>
+<span class="com"># 3. Retornamos os top-K mais similares</span></pre>
+
+  <div class="tip-box">
+    <strong>💡 No Módulo 7 (RAG):</strong> você vai ver como esses conceitos se aplicam na prática. O pipeline de RAG usa embeddings (vetores), busca por similaridade (cosine similarity) e organização eficiente (clustering via HNSW). Tudo que você aprendeu aqui é a base!
+  </div>
+</section>
+
+<!-- MÓDULO 9: QUIZ -->
+<section class="module" id="quiz">
+  <h2><span class="num">🎯</span> Quiz — teste seu conhecimento</h2>
+  <p class="subtitle">Clique em uma alternativa para ver se acertou.</p>
+
+  <div class="quiz-q" data-correct="1">
+    <div class="q-text">1. Qual a diferença fundamental entre programação tradicional e Machine Learning?</div>
+    <div class="quiz-opt" data-idx="0">ML é mais rápido que programação tradicional</div>
+    <div class="quiz-opt" data-idx="1">Em ML, o algoritmo descobre as regras a partir dos dados; na programação tradicional, você escreve as regras</div>
+    <div class="quiz-opt" data-idx="2">ML não precisa de dados para funcionar</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="2">
+    <div class="q-text">2. Você tem dados de tickets com tempos de resolução (em minutos). Quer prever o tempo de um novo ticket. Qual tipo de ML usar?</div>
+    <div class="quiz-opt" data-idx="0">Classificação</div>
+    <div class="quiz-opt" data-idx="1">Clustering</div>
+    <div class="quiz-opt" data-idx="2">Regressão</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="0">
+    <div class="q-text">3. O que é overfitting?</div>
+    <div class="quiz-opt" data-idx="0">Modelo muito complexo que decora os dados de treino mas não generaliza</div>
+    <div class="quiz-opt" data-idx="1">Modelo muito simples que não aprende nem os dados de treino</div>
+    <div class="quiz-opt" data-idx="2">Modelo que funciona perfeitamente em dados novos</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="1">
+    <div class="q-text">4. Qual algoritmo é usado para agrupar dados sem rótulos prévios?</div>
+    <div class="quiz-opt" data-idx="0">Regressão Linear</div>
+    <div class="quiz-opt" data-idx="1">K-Means (Clustering)</div>
+    <div class="quiz-opt" data-idx="2">Random Forest</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="2">
+    <div class="q-text">5. Na regressão linear y = a*x + b, o que representa 'a'?</div>
+    <div class="quiz-opt" data-idx="0">O valor de y quando x = 0</div>
+    <div class="quiz-opt" data-idx="1">O erro do modelo</div>
+    <div class="quiz-opt" data-idx="2">A inclinação da reta (quanto cada unidade de x influencia y)</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="0">
+    <div class="q-text">6. Qual métrica é melhor para avaliar um modelo de classificação com classes desbalanceadas?</div>
+    <div class="quiz-opt" data-idx="0">F1-Score</div>
+    <div class="quiz-opt" data-idx="1">Acurácia</div>
+    <div class="quiz-opt" data-idx="2">MSE (Mean Squared Error)</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="1">
+    <div class="q-text">7. Como os embeddings usados em RAG se conectam com ML clássico?</div>
+    <div class="quiz-opt" data-idx="0">Não há conexão — são tecnologias completamente diferentes</div>
+    <div class="quiz-opt" data-idx="1">Embeddings são vetores, e vetores são a base de clustering, similaridade e busca vetorial</div>
+    <div class="quiz-opt" data-idx="2">Embeddings são usados apenas em redes neurais, não em ML clássico</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="2">
+    <div class="q-text">8. Qual é o objetivo do Gradient Descent?</div>
+    <div class="quiz-opt" data-idx="0">Maximizar o erro do modelo</div>
+    <div class="quiz-opt" data-idx="1">Agrupar dados em clusters</div>
+    <div class="quiz-opt" data-idx="2">Minimizar a função de custo (erro) ajustando os parâmetros do modelo</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="0">
+    <div class="q-text">9. O que é a matriz de confusão?</div>
+    <div class="quiz-opt" data-idx="0">Uma tabela que mostra VP, FP, FN, VN — acertos e erros do modelo de classificação</div>
+    <div class="quiz-opt" data-idx="1">Uma técnica de regularização para evitar overfitting</div>
+    <div class="quiz-opt" data-idx="2">Um algoritmo de clustering</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="1">
+    <div class="q-text">10. Qual técnica ajuda a evitar overfitting?</div>
+    <div class="quiz-opt" data-idx="0">Aumentar a complexidade do modelo</div>
+    <div class="quiz-opt" data-idx="1">Regularização (L1/L2), cross-validation, mais dados</div>
+    <div class="quiz-opt" data-idx="2">Treinar apenas nos dados de teste</div>
+    <div class="quiz-feedback"></div>
+  </div>
+</section>
+
+<!-- PRÓXIMO MÓDULO -->
+<section class="module" id="next">
+  <h2><span class="num">→</span> O que vem a seguir?</h2>
+  <p class="subtitle">Agora que você entende ML clássico, vamos mergulhar nas redes neurais.</p>
+
+  <div class="next-module">
+    <div class="nm-icon">🧠</div>
+    <div class="nm-content">
+      <div class="nm-label">Próximo módulo</div>
+      <div class="nm-title">Módulo 2 · Redes Neurais</div>
+      <div class="nm-desc">Vamos entender a arquitetura que tornou possível o Deep Learning: neurônios artificiais, camadas, backpropagation e como redes aprendem representações complexas.</div>
+    </div>
+  </div>
+
+  <h3>Conceitos que vamos construir aqui</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">🔵</div>
+      <h4>Neurônio artificial</h4>
+      <p>A unidade básica de uma rede neural.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📚</div>
+      <h4>Camadas</h4>
+      <p>Input, hidden e output — a estrutura da rede.</p>
+    </div>
+    <div class="card">
+      <div class="icon">⚡</div>
+      <h4>Ativação</h4>
+      <p>ReLU, sigmoid — funções que dão não-linearidade.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔄</div>
+      <h4>Backpropagation</h4>
+      <p>Como a rede "aprende" ajustando pesos.</p>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 Conexão com RAG:</strong> os modelos de embedding que usamos em RAG são redes neurais treinadas. Entender a arquitetura ajuda a entender por que embeddings capturam significado e como escolher o modelo certo para seu caso de uso.
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p><strong>Curso Completo de IA</strong> · Módulo 1: Machine Learning Clássico · 2026</p>
+  <p style="margin-top:8px;">Fase 1: Fundamentos → Módulo 0: Introdução → Módulo 1: ML Clássico → Módulo 2: Redes Neurais → ... → Módulo 7: RAG</p>
+</footer>
+
+<script>
+// ===== REGRESSION SIMULATOR =====
+const regressionData = [
+  { x: 2, y: 62 }, { x: 3, y: 78 }, { x: 4, y: 88 }, { x: 5, y: 105 },
+  { x: 6, y: 118 }, { x: 7, y: 135 }, { x: 8, y: 152 }, { x: 9, y: 168 }
+];
+
+function renderRegression() {
+  const slope = parseFloat(document.getElementById('slope').value);
+  const intercept = parseFloat(document.getElementById('intercept').value);
+  document.getElementById('slopeVal').textContent = slope.toFixed(1);
+  document.getElementById('interceptVal').textContent = intercept;
+  document.getElementById('eqA').textContent = slope.toFixed(1);
+  document.getElementById('eqB').textContent = intercept;
+
+  const container = document.getElementById('regressionChart');
+  const width = container.offsetWidth;
+  const height = container.offsetHeight;
+  const padding = { left: 50, right: 30, top: 30, bottom: 50 };
+
+  const xMin = 0, xMax = 10;
+  const yMin = 0, yMax = 200;
+
+  const scaleX = (x) => padding.left + ((x - xMin) / (xMax - xMin)) * (width - padding.left - padding.right);
+  const scaleY = (y) => height - padding.bottom - ((y - yMin) / (yMax - yMin)) * (height - padding.top - padding.bottom);
+
+  let html = '';
+
+  // Eixos
+  html += `<div class="chart-axis x"></div>`;
+  html += `<div class="chart-axis y"></div>`;
+  html += `<div class="chart-label x-label">Complexidade do ticket</div>`;
+  html += `<div class="chart-label y-label">Tempo de resolução (min)</div>`;
+
+  // Labels dos eixos
+  for (let i = 0; i <= 10; i += 2) {
+    const x = scaleX(i);
+    html += `<div class="chart-label" style="left:${x}px; bottom:20px; transform:translateX(-50%);">${i}</div>`;
+  }
+  for (let i = 0; i <= 200; i += 50) {
+    const y = scaleY(i);
+    html += `<div class="chart-label" style="left:15px; top:${y}px; transform:translateY(-50%);">${i}</div>`;
+  }
+
+  // Pontos de dados
+  regressionData.forEach(d => {
+    const x = scaleX(d.x);
+    const y = scaleY(d.y);
+    html += `<div class="chart-point" style="left:${x}px; top:${y}px;" title="Complexidade: ${d.x}, Tempo: ${d.y}min"></div>`;
+  });
+
+  // Linha de regressão
+  const x1 = scaleX(xMin);
+  const y1 = scaleY(slope * xMin + intercept);
+  const x2 = scaleX(xMax);
+  const y2 = scaleY(slope * xMax + intercept);
+  const length = Math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2);
+  const angle = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+  html += `<div class="chart-line" style="left:${x1}px; top:${y1}px; width:${length}px; transform:rotate(${angle}deg);"></div>`;
+
+  // Previsão para x=7
+  const predX = 7;
+  const predY = slope * predX + intercept;
+  const predXpx = scaleX(predX);
+  const predYpx = scaleY(predY);
+  html += `<div class="chart-prediction" style="left:${predXpx}px; top:${predYpx}px;" title="Previsão: ${predY.toFixed(1)}min"></div>`;
+  document.getElementById('prediction').textContent = predY.toFixed(0);
+
+  container.innerHTML = html;
+}
+
+document.getElementById('slope').addEventListener('input', renderRegression);
+document.getElementById('intercept').addEventListener('input', renderRegression);
+renderRegression();
+
+// ===== CLUSTERING SIMULATOR =====
+const clusterPoints = [];
+const numPoints = 60;
+for (let i = 0; i < numPoints; i++) {
+  const cluster = Math.floor(Math.random() * 3);
+  const centers = [[25, 30], [65, 70], [75, 25]];
+  const x = centers[cluster][0] + (Math.random() - 0.5) * 20;
+  const y = centers[cluster][1] + (Math.random() - 0.5) * 20;
+  clusterPoints.push({ x, y, trueCluster: cluster });
+}
+
+let clusterCenters = [];
+let clusterAssignments = [];
+
+function initClustering() {
+  const k = parseInt(document.getElementById('numClusters').value);
+  clusterCenters = [];
+  for (let i = 0; i < k; i++) {
+    clusterCenters.push({
+      x: 20 + Math.random() * 60,
+      y: 20 + Math.random() * 60
+    });
+  }
+  clusterAssignments = new Array(numPoints).fill(0);
+}
+
+function kmeansIteration() {
+  const k = clusterCenters.length;
+
+  // Atribui pontos ao centro mais próximo
+  clusterPoints.forEach((p, i) => {
+    let minDist = Infinity;
+    let closest = 0;
+    clusterCenters.forEach((c, j) => {
+      const dist = Math.sqrt((p.x - c.x) ** 2 + (p.y - c.y) ** 2);
+      if (dist < minDist) {
+        minDist = dist;
+        closest = j;
+      }
+    });
+    clusterAssignments[i] = closest;
+  });
+
+  // Atualiza centros
+  clusterCenters.forEach((c, j) => {
+    const assigned = clusterPoints.filter((p, i) => clusterAssignments[i] === j);
+    if (assigned.length > 0) {
+      c.x = assigned.reduce((sum, p) => sum + p.x, 0) / assigned.length;
+      c.y = assigned.reduce((sum, p) => sum + p.y, 0) / assigned.length;
+    }
+  });
+}
+
+function renderClustering() {
+  const container = document.getElementById('clusterViz');
+  const colors = ['#7c5cff', '#00d4ff', '#10b981', '#f59e0b', '#ef4444'];
+
+  let html = '';
+  clusterPoints.forEach((p, i) => {
+    const cluster = clusterAssignments[i];
+    const color = colors[cluster % colors.length];
+    html += `<div class="cluster-point" style="left:${p.x}%; top:${p.y}%; background:${color}; box-shadow:0 0 8px ${color};" title="Cluster ${cluster}"></div>`;
+  });
+
+  clusterCenters.forEach((c, j) => {
+    const color = colors[j % colors.length];
+    html += `<div class="cluster-center" style="left:${c.x}%; top:${c.y}%; border-color:${color}; color:${color};"></div>`;
+  });
+
+  container.innerHTML = html;
+}
+
+function resetClustering() {
+  initClustering();
+  document.getElementById('iteration').value = 0;
+  document.getElementById('iterationVal').textContent = '0';
+  renderClustering();
+}
+
+document.getElementById('numClusters').addEventListener('input', () => {
+  document.getElementById('numClustersVal').textContent = document.getElementById('numClusters').value;
+  resetClustering();
+});
+
+document.getElementById('iteration').addEventListener('input', () => {
+  const iter = parseInt(document.getElementById('iteration').value);
+  document.getElementById('iterationVal').textContent = iter;
+  initClustering();
+  for (let i = 0; i < iter; i++) {
+    kmeansIteration();
+  }
+  renderClustering();
+});
+
+resetClustering();
+
+// ===== OVERFITTING SIMULATOR =====
+const overfitData = [
+  { x: 1, y: 2.5 }, { x: 2, y: 4.8 }, { x: 3, y: 6.2 }, { x: 4, y: 9.1 },
+  { x: 5, y: 11.5 }, { x: 6, y: 13.8 }, { x: 7, y: 16.2 }, { x: 8, y: 18.5 },
+  { x: 9, y: 20.1 }, { x: 10, y: 22.8 }
+];
+
+function renderOverfit() {
+  const complexity = parseInt(document.getElementById('complexity').value);
+  document.getElementById('complexityVal').textContent = complexity;
+
+  const container = document.getElementById('overfitChart');
+  const width = container.offsetWidth;
+  const height = container.offsetHeight;
+  const padding = { left: 50, right: 30, top: 30, bottom: 50 };
+
+  const xMin = 0, xMax = 11;
+  const yMin = 0, yMax = 25;
+
+  const scaleX = (x) => padding.left + ((x - xMin) / (xMax - xMin)) * (width - padding.left - padding.right);
+  const scaleY = (y) => height - padding.bottom - ((y - yMin) / (yMax - yMin)) * (height - padding.top - padding.bottom);
+
+  let html = '';
+
+  // Eixos
+  html += `<div class="chart-axis x"></div>`;
+  html += `<div class="chart-axis y"></div>`;
+  html += `<div class="chart-label x-label">Feature X</div>`;
+  html += `<div class="chart-label y-label">Target Y</div>`;
+
+  // Pontos
+  overfitData.forEach(d => {
+    const x = scaleX(d.x);
+    const y = scaleY(d.y);
+    html += `<div class="chart-point" style="left:${x}px; top:${y}px;"></div>`;
+  });
+
+  // Curva de regressão polinomial (simplificada)
+  const points = [];
+  for (let x = 0; x <= 11; x += 0.5) {
+    let y = 0;
+    for (let i = 0; i <= complexity; i++) {
+      const coef = i === 0 ? 1 : (i === 1 ? 2 : (i === 2 ? 0.1 : 0.01));
+      y += coef * Math.pow(x, i);
+    }
+    // Adiciona oscilação para simular overfitting
+    if (complexity > 5) {
+      y += Math.sin(x * complexity * 0.5) * (complexity - 5) * 0.5;
+    }
+    points.push({ x: scaleX(x), y: scaleY(y) });
+  }
+
+  // Desenha a curva
+  for (let i = 0; i < points.length - 1; i++) {
+    const p1 = points[i];
+    const p2 = points[i + 1];
+    const length = Math.sqrt((p2.x - p1.x) ** 2 + (p2.y - p1.y) ** 2);
+    const angle = Math.atan2(p2.y - p1.y, p2.x - p1.x) * 180 / Math.PI;
+    html += `<div class="chart-line" style="left:${p1.x}px; top:${p1.y}px; width:${length}px; transform:rotate(${angle}deg);"></div>`;
+  }
+
+  container.innerHTML = html;
+
+  // Status
+  const status = document.getElementById('fitStatus');
+  if (complexity <= 2) {
+    status.textContent = '❌ Underfitting — modelo muito simples';
+    status.style.color = 'var(--error)';
+  } else if (complexity <= 5) {
+    status.textContent = '✅ Modelo ideal — boa generalização';
+    status.style.color = 'var(--success)';
+  } else {
+    status.textContent = '⚠️ Overfitting — modelo muito complexo, decora os dados';
+    status.style.color = 'var(--warn)';
+  }
+}
+
+document.getElementById('complexity').addEventListener('input', renderOverfit);
+renderOverfit();
+
+// ===== QUIZ =====
+document.querySelectorAll('.quiz-q').forEach(q => {
+  const correct = parseInt(q.dataset.correct);
+  const feedback = q.querySelector('.quiz-feedback');
+  q.querySelectorAll('.quiz-opt').forEach(opt => {
+    opt.addEventListener('click', () => {
+      const idx = parseInt(opt.dataset.idx);
+      q.querySelectorAll('.quiz-opt').forEach(o => o.classList.remove('correct', 'wrong'));
+      if (idx === correct) {
+        opt.classList.add('correct');
+        feedback.textContent = '✅ Correto!';
+        feedback.style.color = 'var(--success)';
+      } else {
+        opt.classList.add('wrong');
+        q.querySelector(`[data-idx="${correct}"]`).classList.add('correct');
+        feedback.textContent = '❌ Não foi dessa vez. A resposta correta está destacada.';
+        feedback.style.color = 'var(--error)';
+      }
+      feedback.style.display = 'block';
+    });
+  });
+});
+</script>
+
+</body>
+</html>

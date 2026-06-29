@@ -1,0 +1,1992 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ética, Segurança e Futuro — Módulo 12 | Curso Completo de IA</title>
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --bg-2: #111827;
+    --bg-3: #1a2235;
+    --border: #2a3550;
+    --text: #e4e9f2;
+    --text-dim: #8b95a8;
+    --accent: #7c5cff;
+    --accent-2: #00d4ff;
+    --success: #10b981;
+    --warn: #f59e0b;
+    --error: #ef4444;
+    --code-bg: #0d1424;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: rgba(10, 14, 26, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100; padding: 14px 24px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  nav .logo { font-weight: 700; font-size: 18px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  nav .menu { display: flex; gap: 8px; flex-wrap: wrap; }
+  nav .menu a {
+    color: var(--text-dim); text-decoration: none; font-size: 13px;
+    padding: 6px 12px; border-radius: 6px; transition: all 0.2s;
+  }
+  nav .menu a:hover { color: var(--text); background: var(--bg-3); }
+  nav .menu .current { color: var(--accent-2); background: var(--bg-3); }
+
+  header.hero {
+    padding: 120px 24px 60px;
+    text-align: center;
+    background: radial-gradient(ellipse at top, rgba(124, 92, 255, 0.15), transparent 60%);
+    border-bottom: 1px solid var(--border);
+  }
+  header.hero .tag {
+    display: inline-block; padding: 4px 12px; background: var(--bg-3);
+    border: 1px solid var(--border); border-radius: 20px;
+    font-size: 12px; color: var(--accent-2); margin-bottom: 20px;
+  }
+  header.hero .breadcrumb {
+    font-size: 13px; color: var(--text-dim); margin-bottom: 16px;
+  }
+  header.hero .breadcrumb span { color: var(--accent); }
+  header.hero h1 {
+    font-size: clamp(32px, 5vw, 56px); font-weight: 800;
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 50%, var(--accent-2) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    margin-bottom: 16px; letter-spacing: -1px;
+  }
+  header.hero p { color: var(--text-dim); font-size: 18px; max-width: 700px; margin: 0 auto 24px; }
+  header.hero .chips { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  header.hero .chip {
+    padding: 6px 14px; background: var(--bg-2); border: 1px solid var(--border);
+    border-radius: 20px; font-size: 13px; color: var(--text-dim);
+  }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 40px 24px; }
+  section.module {
+    margin-bottom: 60px; padding: 32px;
+    background: var(--bg-2); border: 1px solid var(--border);
+    border-radius: 16px;
+  }
+  section.module h2 {
+    font-size: 28px; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  section.module h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    border-radius: 8px; font-size: 16px; font-weight: 700; color: #fff;
+  }
+  section.module .subtitle { color: var(--text-dim); margin-bottom: 24px; font-size: 15px; }
+  section.module h3 { font-size: 20px; margin: 28px 0 12px; color: var(--accent-2); }
+  section.module p { margin-bottom: 14px; color: var(--text); }
+  section.module ul { margin: 10px 0 14px 24px; }
+  section.module li { margin-bottom: 6px; color: var(--text); }
+  section.module strong { color: var(--accent-2); }
+
+  .concept-box {
+    background: linear-gradient(135deg, rgba(124, 92, 255, 0.12), rgba(0, 212, 255, 0.08));
+    border: 1px solid var(--accent);
+    border-radius: 14px;
+    padding: 22px 26px;
+    margin: 20px 0 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .concept-box::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  }
+  .concept-box .concept-label {
+    display: inline-block;
+    font-size: 11px; font-weight: 700; letter-spacing: 1px;
+    color: var(--accent-2); text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .concept-box .analogy {
+    font-size: 17px; font-weight: 600; color: var(--text);
+    margin-bottom: 10px; line-height: 1.4;
+  }
+  .concept-box .analogy .emoji { font-size: 22px; margin-right: 8px; }
+  .concept-box .explanation {
+    font-size: 14px; color: var(--text-dim); line-height: 1.6;
+  }
+
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 20px 0; }
+  .card {
+    background: var(--bg-3); border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px; transition: all 0.2s;
+  }
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .card .icon { font-size: 28px; margin-bottom: 8px; }
+  .card h4 { font-size: 16px; margin-bottom: 6px; color: var(--text); }
+  .card p { font-size: 14px; color: var(--text-dim); margin: 0; }
+
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
+  @media (max-width: 700px) { .compare { grid-template-columns: 1fr; } }
+  .compare-box {
+    padding: 16px; border-radius: 10px; border: 1px solid var(--border);
+  }
+  .compare-box.bad { background: rgba(239, 68, 68, 0.08); border-color: rgba(239, 68, 68, 0.3); }
+  .compare-box.good { background: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.3); }
+  .compare-box.neutral { background: rgba(124, 92, 255, 0.08); border-color: rgba(124, 92, 255, 0.3); }
+  .compare-box.warn { background: rgba(245, 158, 11, 0.08); border-color: rgba(245, 158, 11, 0.3); }
+  .compare-box h5 { margin-bottom: 8px; font-size: 14px; }
+  .compare-box.bad h5 { color: var(--error); }
+  .compare-box.good h5 { color: var(--success); }
+  .compare-box.neutral h5 { color: var(--accent); }
+  .compare-box.warn h5 { color: var(--warn); }
+
+  pre {
+    background: var(--code-bg); border: 1px solid var(--border);
+    border-radius: 10px; padding: 18px; overflow-x: auto;
+    font-family: 'Monaco', 'Consolas', monospace; font-size: 13px;
+    margin: 14px 0; line-height: 1.6;
+  }
+  code { font-family: 'Monaco', 'Consolas', monospace; }
+  .kw { color: #c792ea; }
+  .str { color: #c3e88d; }
+  .num { color: #f78c6c; }
+  .com { color: #546e7a; font-style: italic; }
+  .fn { color: #82aaff; }
+  .var { color: #ffcb6b; }
+
+  table {
+    width: 100%; border-collapse: collapse; margin: 14px 0;
+    background: var(--bg-3); border-radius: 10px; overflow: hidden;
+  }
+  th, td { padding: 12px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px; }
+  th { background: var(--bg); color: var(--accent-2); font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+
+  .tip-box {
+    background: rgba(124, 92, 255, 0.08); border-left: 3px solid var(--accent);
+    padding: 14px 18px; border-radius: 8px; margin: 16px 0;
+    font-size: 14px;
+  }
+  .tip-box.warn { background: rgba(245, 158, 11, 0.08); border-left-color: var(--warn); }
+  .tip-box.error { background: rgba(239, 68, 68, 0.08); border-left-color: var(--error); }
+  .tip-box strong { color: var(--accent); }
+  .tip-box.warn strong { color: var(--warn); }
+  .tip-box.error strong { color: var(--error); }
+
+  .simulator {
+    background: var(--bg-3); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px; margin: 20px 0;
+  }
+  .simulator h4 { margin-bottom: 14px; color: var(--accent-2); }
+  .slider-row { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; flex-wrap: wrap; }
+  .slider-row label { min-width: 140px; font-size: 14px; }
+  .slider-row input[type="range"] { flex: 1; accent-color: var(--accent); min-width: 150px; }
+  .slider-row select, .slider-row input[type="text"] {
+    flex: 1; padding: 10px; background: var(--bg); border: 1px solid var(--border);
+    border-radius: 6px; color: var(--text); font-size: 14px;
+  }
+  .slider-row .value {
+    min-width: 100px; text-align: right; font-family: monospace;
+    background: var(--bg); padding: 4px 10px; border-radius: 6px;
+    color: var(--accent-2); font-weight: 600;
+  }
+
+  /* BIAS SIMULATOR */
+  .bias-demo {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 14px 0;
+  }
+  .bias-row {
+    display: grid;
+    grid-template-columns: 120px 1fr 80px;
+    gap: 12px;
+    align-items: center;
+    padding: 10px;
+    background: var(--bg-3);
+    border-radius: 6px;
+    margin-bottom: 8px;
+  }
+  .bias-row .group-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .bias-row .bar-container {
+    height: 24px;
+    background: var(--bg-2);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+  }
+  .bias-row .bar-fill {
+    height: 100%;
+    transition: width 0.5s ease;
+    display: flex;
+    align-items: center;
+    padding-left: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+  }
+  .bias-row .bar-value {
+    font-family: monospace;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: right;
+  }
+
+  /* REGULATION LEVELS */
+  .reg-levels {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 14px 0;
+  }
+  .reg-level {
+    display: flex;
+    gap: 16px;
+    padding: 16px;
+    background: var(--bg-3);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border-left: 4px solid var(--border);
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .reg-level:hover {
+    transform: translateX(4px);
+  }
+  .reg-level.minimal { border-left-color: var(--success); }
+  .reg-level.limited { border-left-color: var(--accent-2); }
+  .reg-level.significant { border-left-color: var(--warn); }
+  .reg-level.high { border-left-color: var(--error); }
+  .reg-level .level-icon {
+    font-size: 32px;
+    min-width: 50px;
+    text-align: center;
+  }
+  .reg-level .level-content {
+    flex: 1;
+  }
+  .reg-level .level-title {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .reg-level .level-desc {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-bottom: 6px;
+  }
+  .reg-level .level-examples {
+    font-size: 12px;
+    color: var(--text-dim);
+    font-style: italic;
+  }
+
+  /* TIMELINE FUTURE */
+  .future-timeline {
+    position: relative;
+    padding: 20px 0;
+    margin: 20px 0;
+  }
+  .future-timeline::before {
+    content: '';
+    position: absolute;
+    left: 30px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--accent), var(--accent-2), var(--success));
+  }
+  .future-item {
+    position: relative;
+    padding-left: 70px;
+    margin-bottom: 20px;
+  }
+  .future-item::before {
+    content: '';
+    position: absolute;
+    left: 22px;
+    top: 8px;
+    width: 18px;
+    height: 18px;
+    background: var(--bg-2);
+    border: 3px solid var(--accent);
+    border-radius: 50%;
+  }
+  .future-item.current::before {
+    background: var(--accent-2);
+    border-color: var(--accent-2);
+    box-shadow: 0 0 16px var(--accent-2);
+  }
+  .future-year {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent-2);
+    margin-bottom: 4px;
+    letter-spacing: 1px;
+  }
+  .future-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .future-desc {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+  .future-probability {
+    display: inline-block;
+    padding: 2px 10px;
+    background: var(--bg-3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 6px;
+  }
+
+  /* COMPLETION CELEBRATION */
+  .completion {
+    background: linear-gradient(135deg, rgba(124, 92, 255, 0.15), rgba(0, 212, 255, 0.1), rgba(16, 185, 129, 0.1));
+    border: 2px solid var(--accent);
+    border-radius: 16px;
+    padding: 32px;
+    margin: 30px 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .completion::before {
+    content: '🎉';
+    position: absolute;
+    font-size: 120px;
+    opacity: 0.1;
+    top: -20px;
+    right: -20px;
+  }
+  .completion h2 {
+    font-size: 32px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 12px;
+  }
+  .completion .completion-subtitle {
+    font-size: 18px;
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+
+  /* JOURNEY MAP */
+  .journey-map {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+  }
+  .journey-node {
+    background: var(--bg-3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+    transition: all 0.2s;
+    cursor: pointer;
+    position: relative;
+  }
+  .journey-node:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(124, 92, 255, 0.15);
+  }
+  .journey-node.completed {
+    border-color: var(--success);
+    background: rgba(16, 185, 129, 0.05);
+  }
+  .journey-node.completed::after {
+    content: '✓';
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    color: var(--success);
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .journey-node .j-num {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-bottom: 4px;
+  }
+  .journey-node .j-icon {
+    font-size: 28px;
+    margin-bottom: 6px;
+  }
+  .journey-node .j-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  /* QUIZ */
+  .quiz-q {
+    background: var(--bg-3); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px; margin-bottom: 16px;
+  }
+  .quiz-q .q-text { font-weight: 600; margin-bottom: 12px; font-size: 15px; }
+  .quiz-opt {
+    display: block; padding: 10px 14px; margin-bottom: 6px;
+    background: var(--bg-2); border: 1px solid var(--border);
+    border-radius: 8px; cursor: pointer; transition: all 0.2s;
+    font-size: 14px;
+  }
+  .quiz-opt:hover { border-color: var(--accent); }
+  .quiz-opt.correct { background: rgba(16, 185, 129, 0.15); border-color: var(--success); color: var(--success); }
+  .quiz-opt.wrong { background: rgba(239, 68, 68, 0.15); border-color: var(--error); color: var(--error); }
+  .quiz-feedback { margin-top: 10px; font-size: 13px; color: var(--text-dim); display: none; }
+
+  footer {
+    text-align: center; padding: 40px 24px;
+    border-top: 1px solid var(--border); color: var(--text-dim);
+    font-size: 13px;
+  }
+  footer strong { color: var(--accent-2); }
+
+  html { scroll-behavior: smooth; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><span style="display:inline-flex; align-items:center; gap:8px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00d4ff" /><stop offset="100%" stop-color="#7c5cff" /></linearGradient></defs><path d="M12 2L2 7l10 5 10-5-10-5z" /><path d="M2 17l10 5 10-5" /><path d="M2 12l10 5 10-5" /></svg>IA do Zero</span></div>
+  <div class="menu">
+    <a href="#">Módulo 0-10</a>
+    <a href="#">Módulo 11 · MLOps</a>
+    <a href="#" class="current">Módulo 12 · Ética</a>
+    <a href="#">🎓 Conclusão</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="breadcrumb">Curso Completo de IA · <span>Fase 5: Responsabilidade</span> · Módulo 12 de 12</div>
+  <div class="tag">Módulo 12 · Guia Interativo · 2026</div>
+  <h1>Ética, Segurança e Futuro</h1>
+  <p>O último módulo do curso. Viés em IA, privacidade, regulamentação, deepfakes, AGI e o futuro do trabalho. Como construir IA de forma responsável — e para onde estamos indo.</p>
+  <div class="chips">
+    <span class="chip">⚖️ Viés</span>
+    <span class="chip">🔒 Privacidade</span>
+    <span class="chip">📜 Regulamentação</span>
+    <span class="chip">🎭 Deepfakes</span>
+    <span class="chip">🌌 AGI</span>
+    <span class="chip">💼 Futuro</span>
+  </div>
+</header>
+
+<main>
+
+<!-- MÓDULO 1: VIÉS EM IA -->
+<section class="module" id="m1">
+  <h2><span class="num">1</span> Viés em IA — quando modelos discriminam</h2>
+  <p class="subtitle">Modelos aprendem com dados — e dados carregam os preconceitos da sociedade.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">🪞</span>IA é como um <strong>espelho da sociedade</strong>. Se os dados de treinamento refletem preconceitos históricos (racismo, sexismo, desigualdade), o modelo vai reproduzir — e até amplificar — esses preconceitos.</div>
+    <div class="explanation">
+      Modelos de IA não são "neutros". Eles aprendem padrões dos dados. Se os dados têm viés, o modelo terá viés. E como modelos são usados em decisões críticas (contratações, crédito, saúde), esse viés pode causar danos reais a pessoas reais.
+    </div>
+  </div>
+
+  <h3>Casos reais de viés em IA</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">💼</div>
+      <h4>Amazon — recrutamento</h4>
+      <p>Sistema de IA penalizava currículos com a palavra "mulher". Treinado em dados históricos de contratações (majoritariamente masculinas).</p>
+    </div>
+    <div class="card">
+      <div class="icon">🏦</div>
+      <h4>Apple Card — crédito</h4>
+      <p>Limites de crédito menores para mulheres, mesmo com mesma renda e score. Viés nos dados de histórico financeiro.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🏥</div>
+      <h4>Saúde — diagnósticos</h4>
+      <p>Algoritmos priorizavam pacientes brancos para cuidados especiais. Treinados em dados onde custos históricos ≠ necessidades reais.</p>
+    </div>
+    <div class="card">
+      <div class="icon">👁️</div>
+      <h4>Reconhecimento facial</h4>
+      <p>Taxa de erro 10x maior para pessoas negras. Treinados majoritariamente em rostos brancos.</p>
+    </div>
+  </div>
+
+  <h3>🎮 Simulador: como viés nos dados gera viés no modelo</h3>
+  <p style="font-size:13px; color:var(--text-dim); margin-bottom:14px;">Veja como um dataset desbalanceado gera previsões injustas em um sistema de contratação.</p>
+
+  <div class="simulator">
+    <h4>Dataset de treinamento: contratações históricas</h4>
+    <div class="slider-row">
+      <label>% homens contratados:</label>
+      <input type="range" id="biasRatio" min="50" max="95" value="80" step="5">
+      <span class="value" id="biasVal">80%</span>
+    </div>
+    <div class="slider-row">
+      <label>Cenário:</label>
+      <select id="biasScenario" onchange="renderBias()">
+        <option value="balanced">Dataset balanceado (50/50)</option>
+        <option value="historical" selected>Dataset histórico (80/20)</option>
+        <option value="extreme">Dataset extremo (95/5)</option>
+      </select>
+    </div>
+    <div class="bias-demo" id="biasOutput">
+      <!-- Renderizado via JS -->
+    </div>
+    <p style="font-size:12px; color:var(--text-dim); margin-top:10px;">
+      <strong>Interpretação:</strong> quando o dataset reflete viés histórico, o modelo aprende a "preferir" candidatos do grupo majoritário — mesmo que qualificações sejam iguais. Isso perpetua desigualdades.
+    </p>
+  </div>
+
+  <h3>Tipos de viés em IA</h3>
+  <table>
+    <tr>
+      <th>Tipo</th>
+      <th>O que é</th>
+      <th>Exemplo</th>
+    </tr>
+    <tr>
+      <td><strong>Viés de dados</strong></td>
+      <td>Dados de treino não representam a realidade</td>
+      <td>Rostos majoritariamente brancos em dataset facial</td>
+    </tr>
+    <tr>
+      <td><strong>Viés de amostra</strong></td>
+      <td>Amostra não é representativa</td>
+      <td>Pesquisa online exclui quem não tem internet</td>
+    </tr>
+    <tr>
+      <td><strong>Viés de confirmação</strong></td>
+      <td>Modelo reforça crenças existentes</td>
+      <td>Recomendações que só mostram conteúdo similar</td>
+    </tr>
+    <tr>
+      <td><strong>Viés de gênero/raça</strong></td>
+      <td>Tratamento diferente por demografia</td>
+      <td>Salários previstos menores para mulheres</td>
+    </tr>
+    <tr>
+      <td><strong>Viés de avaliação</strong></td>
+      <td>Métrica de sucesso é enviesada</td>
+      <td>Otimizar "engajamento" = conteúdo polarizante</td>
+    </tr>
+  </table>
+
+  <h3>Como mitigar viés</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">📊</div>
+      <h4>Dados representativos</h4>
+      <p>Colete dados que representem toda a diversidade da população afetada.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔍</div>
+      <h4>Auditoria contínua</h4>
+      <p>Teste o modelo em subgrupos demográficos. Detecte discrepâncias.</p>
+    </div>
+    <div class="card">
+      <div class="icon">⚖️</div>
+      <h4>Métricas de fairness</h4>
+      <td>Meça performance separadamente por gênero, raça, idade, etc.</td>
+    </div>
+    <div class="card">
+      <div class="icon">👥</div>
+      <h4>Times diversos</h4>
+      <p>Equipes diversas identificam vieses que times homogêneos não veem.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🛑</div>
+      <h4>Human-in-the-loop</h4>
+      <p>Decisões críticas devem ter revisão humana, não só automação.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📝</div>
+      <h4>Transparência</h4>
+      <p>Documente limitações do modelo. Comunique riscos aos usuários.</p>
+    </div>
+  </div>
+
+  <div class="tip-box warn">
+    <strong>⚠️ Regra de ouro:</strong> IA não é neutra. Toda decisão de design (quais dados usar, qual métrica otimizar, quem testa) carrega valores. Assuma responsabilidade por esses valores — não finja que a tecnologia é "objetiva".
+  </div>
+</section>
+
+<!-- MÓDULO 2: PRIVACIDADE E LGPD -->
+<section class="module" id="m2">
+  <h2><span class="num">2</span> Privacidade e LGPD</h2>
+  <p class="subtitle">Dados são o novo petróleo — e precisam de proteção.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">🔒</span>Privacidade em IA é como <strong>trancar o diário</strong>. Só porque você PODE ler tudo sobre alguém, não significa que DEVE. Dados pessoais precisam de proteção — especialmente em sistemas de IA que podem memorizar e vazar informações.</div>
+  </div>
+
+  <h3>LGPD — Lei Geral de Proteção de Dados (Brasil)</h3>
+  <table>
+    <tr>
+      <th>Princípio</th>
+      <th>O que significa</th>
+      <th>Impacto em IA</th>
+    </tr>
+    <tr>
+      <td><strong>Finalidade</strong></td>
+      <td>Dados só podem ser usados para propósitos legítimos e específicos</td>
+      <td>Não pode treinar modelo com dados pessoais sem justificativa</td>
+    </tr>
+    <tr>
+      <td><strong>Transparência</strong></td>
+      <td>Titular deve saber como seus dados são usados</td>
+      <td>Usuários devem saber se IA está tomando decisões sobre eles</td>
+    </tr>
+    <tr>
+      <td><strong>Minimização</strong></td>
+      <td>Só coletar dados estritamente necessários</td>
+      <td>Não acumular dados "porque um dia pode ser útil"</td>
+    </tr>
+    <tr>
+      <td><strong>Liberdade</strong></td>
+      <td>Tratamento deve respeitar autonomia do titular</td>
+      <td>Direito de não ser decidido por IA (art. 20)</td>
+    </tr>
+    <tr>
+      <td><strong>Responsabilidade</strong></td>
+      <td>Controlador deve demonstrar conformidade</td>
+      <td>Documentar decisões de IA, manter logs</td>
+    </tr>
+  </table>
+
+  <h3>Direitos do titular (LGPD)</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">👁️</div>
+      <h4>Acesso</h4>
+      <p>Saber quais dados a empresa tem sobre você.</p>
+    </div>
+    <div class="card">
+      <div class="icon">✏️</div>
+      <h4>Correção</h4>
+      <p>Corrigir dados incompletos, inexatos ou desatualizados.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🗑️</div>
+      <h4>Eliminação</h4>
+      <p>Pedir exclusão de dados tratados com consentimento.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🚫</div>
+      <h4>Oposição</h4>
+      <p>Não consentir com tratamento de dados.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🤖</div>
+      <h4>Revisão de decisões automatizadas</h4>
+      <p>Solicitar revisão de decisões tomadas apenas por IA.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📤</div>
+      <h4>Portabilidade</h4>
+      <p>Levar seus dados para outro fornecedor de serviço.</p>
+    </div>
+  </div>
+
+  <h3>Impacto da LGPD em sistemas de IA</h3>
+  <pre><span class="com"># Checklist de conformidade para sistemas de IA</span>
+
+<span class="com"># 1. Base legal para tratamento</span>
+<span class="com">#    - Consentimento explícito OU</span>
+<span class="com">#    - Legítimo interesse (documentado) OU</span>
+<span class="com">#    - Execução de contrato</span>
+
+<span class="com"># 2. Minimização de dados</span>
+<span class="kw">def</span> <span class="fn">process_with_minimization</span>(raw_data):
+    <span class="com"># Remove dados pessoais desnecessários</span>
+    anonymized = <span class="fn">remove_pii</span>(raw_data)  <span class="com"># nomes, CPFs, emails</span>
+    
+    <span class="com"># Ou usa pseudonimização</span>
+    pseudonymized = <span class="fn">replace_with_hash</span>(raw_data)
+    
+    <span class="kw">return</span> anonymized
+
+<span class="com"># 3. Direito à explicação</span>
+<span class="kw">def</span> <span class="fn">explain_decision</span>(user_id, decision):
+    <span class="com"># Explica por que a IA tomou aquela decisão</span>
+    <span class="kw">return</span> {
+        <span class="str">"decision"</span>: decision,
+        <span class="str">"reasons"</span>: [<span class="str">"score de crédito"</span>, <span class="str">"histórico de pagamentos"</span>],
+        <span class="str">"confidence"</span>: <span class="num">0.87</span>,
+        <span class="str">"human_review_available"</span>: <span class="kw">True</span>
+    }
+
+<span class="com"># 4. Direito à exclusão</span>
+<span class="kw">def</span> <span class="fn">delete_user_data</span>(user_id):
+    <span class="com"># Remove dados de TODOS os sistemas</span>
+    vector_db.<span class="fn">delete</span>(user_id)  <span class="com"># chunks indexados</span>
+    logs.<span class="fn">delete</span>(user_id)       <span class="com"># traces do Langfuse</span>
+    cache.<span class="fn">delete</span>(user_id)      <span class="com"># semantic cache</span>
+    mlflow.<span class="fn">archive</span>(user_id)    <span class="com"># dados de treino</span>
+
+<span class="com"># 5. Registro de operações (art. 37 LGPD)</span>
+<span class="com">#    Manter documentação de:</span>
+<span class="com">#    - Categorias de dados tratados</span>
+<span class="com">#    - Lógica utilizada (quando possível)</span>
+<span class="com">#    - Finalidade do tratamento</span>
+<span class="com">#    - Tempo de retenção</span>
+<span class="com">#    - Medidas de segurança</span></pre>
+
+  <h3>Privacidade em RAG</h3>
+  <div class="compare">
+    <div class="compare-box bad">
+      <h5>❌ RAG sem cuidados</h5>
+      <p style="font-size:13px;">Indexa documentos com dados pessoais (nomes, CPFs, emails)</p>
+      <p style="font-size:13px;">Envia dados para APIs comerciais (OpenAI, Anthropic)</p>
+      <p style="font-size:13px;">Logs contêm informações sensíveis</p>
+      <p style="font-size:12px; color:var(--error); margin-top:8px;">Violação da LGPD. Multas de até 2% do faturamento.</p>
+    </div>
+    <div class="compare-box good">
+      <h5>✅ RAG conforme LGPD</h5>
+      <p style="font-size:13px;">Anonimiza dados pessoais antes de indexar</p>
+      <p style="font-size:13px;">Usa modelos locais (Llama, Mistral) para dados sensíveis</p>
+      <p style="font-size:13px;">Logs sem dados pessoais (só IDs anonimizados)</p>
+      <p style="font-size:12px; color:var(--success); margin-top:8px;">Conformidade. Direito à exclusão implementado.</p>
+    </div>
+  </div>
+
+  <div class="tip-box warn">
+    <strong>⚠️ Dados sensíveis:</strong> a LGPD tem proteção especial para: origem racial/étnica, convicção religiosa, opinião política, saúde, vida sexual, dados genéticos/biométricos. Tratamento exige consentimento explícito OU medidas específicas de proteção.
+  </div>
+</section>
+
+<!-- MÓDULO 3: DEEPFAKES E DESINFORMAÇÃO -->
+<section class="module" id="m3">
+  <h2><span class="num">3</span> Deepfakes e desinformação</h2>
+  <p class="subtitle">Quando IA é usada para manipular a realidade.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">🎭</span>Deepfakes são como <strong>máscaras digitais perfeitas</strong>. A IA cria vídeos, áudios e imagens tão realistas que é impossível distinguir do real. A verdade deixa de ser óbvia — e a confiança na mídia colapsa.</div>
+  </div>
+
+  <h3>O que são deepfakes?</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">🎬</div>
+      <h4>Deepfakes de vídeo</h4>
+      <p>Rosto de uma pessoa substituído em vídeo de outra. Usando GANs ou diffusion models.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎙️</div>
+      <h4>Clonagem de voz</h4>
+      <p>3 segundos de áudio suficientes para clonar voz com ElevenLabs, OpenAI TTS.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🖼️</div>
+      <h4>Imagens sintéticas</h4>
+      <p>DALL-E, Midjourney criam fotos realistas de eventos que nunca aconteceram.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📝</div>
+      <h4>Texto persuasivo</h4>
+      <p>LLMs geram notícias falsas, emails de phishing, discursos políticos convincentes.</p>
+    </div>
+  </div>
+
+  <h3>Impactos reais</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">🏛️</div>
+      <h4>Democracia</h4>
+      <p>Vídeos falsos de candidatos antes de eleições. Impossível verificar tudo a tempo.</p>
+    </div>
+    <div class="card">
+      <div class="icon">💰</div>
+      <h4>Fraudes financeiras</h4>
+      <p>Clonagem de voz de CEO para autorizar transferências. Casos reais em 2024-2025.</p>
+    </div>
+    <div class="card">
+      <div class="icon">👤</div>
+      <h4>Reputação pessoal</h4>
+      <p>Vídeos íntimos falsos, declarações inexistentes. Danos irreversíveis.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📰</div>
+      <h4>Confiança na mídia</h4>
+      <p>"Liar's dividend": qualquer vídeo real pode ser descartado como "deepfake".</p>
+    </div>
+  </div>
+
+  <h3>Como se proteger</h3>
+  <table>
+    <tr>
+      <th>Estratégia</th>
+      <th>Como funciona</th>
+      <th>Eficácia</th>
+    </tr>
+    <tr>
+      <td><strong>C2PA / Content Credentials</strong></td>
+      <td>Assinatura criptográfica em mídia autêntica</td>
+      <td>⭐⭐⭐⭐ (adotado por Adobe, Microsoft, Google)</td>
+    </tr>
+    <tr>
+      <td><strong>Watermarks invisíveis</strong></td>
+      <td>Marcas d'água em imagens/áudios gerados por IA</td>
+      <td>⭐⭐⭐ (podem ser removidas)</td>
+    </tr>
+    <tr>
+      <td><strong>Detecção por IA</strong></td>
+      <td>Modelos treinados para identificar deepfakes</td>
+      <td>⭐⭐ (corrida armamentista)</td>
+    </tr>
+    <tr>
+      <td><strong>Verificação humana</strong></td>
+      <td>Múltiplas fontes, checagem de fatos</td>
+      <td>⭐⭐⭐⭐ (lento, mas eficaz)</td>
+    </tr>
+    <tr>
+      <td><strong>Educação midiática</strong></td>
+      <td>Ensinar população a questionar conteúdo</td>
+      <td>⭐⭐⭐⭐⭐ (longo prazo)</td>
+    </tr>
+  </table>
+
+  <h3>Uso responsável de IA generativa</h3>
+  <pre><span class="com"># Boas práticas para desenvolvedores</span>
+
+<span class="com"># 1. Sempre rotular conteúdo gerado por IA</span>
+<span class="kw">def</span> <span class="fn">generate_image</span>(prompt):
+    image = dalle.<span class="fn">generate</span>(prompt)
+    <span class="com"># Adiciona metadados C2PA</span>
+    image = <span class="fn">add_content_credentials</span>(
+        image,
+        generated_by=<span class="str">"dall-e-3"</span>,
+        prompt=prompt,
+        timestamp=datetime.<span class="fn">now</span>()
+    )
+    <span class="kw">return</span> image
+
+<span class="com"># 2. Recusar solicitações prejudiciais</span>
+<span class="kw">def</span> <span class="fn">safe_generate</span>(prompt):
+    <span class="kw">if</span> <span class="fn">is_harmful</span>(prompt):
+        <span class="com"># "Crie uma imagem realista do presidente..."</span>
+        <span class="com"># "Clone a voz do meu chefe..."</span>
+        <span class="kw">raise</span> <span class="fn">SafetyViolation</span>(<span class="str">"Solicitação bloqueada por políticas de uso"</span>)
+    <span class="kw">return</span> model.<span class="fn">generate</span>(prompt)
+
+<span class="com"># 3. Manter logs de auditoria</span>
+<span class="com"># Registrar TODAS as gerações:</span>
+<span class="com"># - Quem solicitou</span>
+<span class="com"># - Qual prompt</span>
+<span class="com"># - Qual modelo</span>
+<span class="com"># - Quando</span>
+<span class="com"># - Resultado (hash)</span>
+
+<span class="com"># 4. Limites de uso</span>
+<span class="com"># - Rate limiting por usuário</span>
+<span class="com"># - Detecção de padrões suspeitos</span>
+<span class="com"># - Verificação de identidade para usos sensíveis</span></pre>
+
+  <div class="tip-box error">
+    <strong>🚨 Realidade atual:</strong> em 2026, deepfakes de vídeo já são indistinguíveis da realidade para o olho humano. Áudio clonado com 3 segundos de amostra. A única defesa sustentável é: <strong>verificação criptográfica de origem</strong> (C2PA) + <strong>educação midiática</strong>.
+  </div>
+</section>
+
+<!-- MÓDULO 4: REGULAMENTAÇÃO -->
+<section class="module" id="m4">
+  <h2><span class="num">4</span> Regulamentação global de IA</h2>
+  <p class="subtitle">Como o mundo está tentando colocar regras na caixa de pandora.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">📜</span>Regulamentação de IA é como <strong>criar leis de trânsito para carros autônomos</strong>. A tecnologia existe antes das regras. Precisamos de frameworks que protejam pessoas sem sufocar inovação.</div>
+  </div>
+
+  <h3>🎮 Níveis de risco — EU AI Act</h3>
+  <p style="font-size:13px; color:var(--text-dim); margin-bottom:14px;">O EU AI Act (2024) classifica sistemas de IA por nível de risco. Clique em cada nível para ver exemplos.</p>
+
+  <div class="reg-levels">
+    <div class="reg-level minimal">
+      <div class="level-icon">🟢</div>
+      <div class="level-content">
+        <div class="level-title">Risco Mínimo</div>
+        <div class="level-desc">Sistemas com impacto mínimo na segurança ou direitos. Sem obrigações específicas.</div>
+        <div class="level-examples">Ex: filtros de spam, jogos com IA, recomendações de filmes</div>
+      </div>
+    </div>
+    <div class="reg-level limited">
+      <div class="level-icon">🟡</div>
+      <div class="level-content">
+        <div class="level-title">Risco Limitado</div>
+        <div class="level-desc">Obrigações de transparência. Usuário deve saber que está interagindo com IA.</div>
+        <div class="level-examples">Ex: chatbots, deepfakes (devem ser rotulados), sistemas de recomendação</div>
+      </div>
+    </div>
+    <div class="reg-level significant">
+      <div class="level-icon">🟠</div>
+      <div class="level-content">
+        <div class="level-title">Risco Significativo</div>
+        <div class="level-desc">Avaliação de conformidade obrigatória, documentação detalhada, testes rigorosos.</div>
+        <div class="level-examples">Ex: biometria, infraestrutura crítica, educação, emprego, crédito, saúde</div>
+      </div>
+    </div>
+    <div class="reg-level high">
+      <div class="level-icon">🔴</div>
+      <div class="level-content">
+        <div class="level-title">Risco Inaceitável (PROIBIDO)</div>
+        <div class="level-desc">Sistemas que violam direitos fundamentais. Totalmente proibidos na UE.</div>
+        <div class="level-examples">Ex: scoring social, vigilância em massa sem alvo, manipulação subliminar</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Regulamentações pelo mundo</h3>
+  <table>
+    <tr>
+      <th>Região</th>
+      <th>Regulamentação</th>
+      <th>Abordagem</th>
+      <th>Status</th>
+    </tr>
+    <tr>
+      <td><strong>🇪🇺 União Europeia</strong></td>
+      <td>EU AI Act</td>
+      <td>Baseada em risco, abrangente</td>
+      <td>Em vigor (2024)</td>
+    </tr>
+    <tr>
+      <td><strong>🇧🇷 Brasil</strong></td>
+      <td>PL 2338/2023 (Marco Legal da IA)</td>
+      <td>Inspirada no EU AI Act, foco em direitos</td>
+      <td>Em discussão</td>
+    </tr>
+    <tr>
+      <td><strong>🇧🇷 Brasil</strong></td>
+      <td>LGPD (Lei 13.709/2018)</td>
+      <td>Proteção de dados pessoais</td>
+      <td>Em vigor</td>
+    </tr>
+    <tr>
+      <td><strong>🇺🇸 EUA</strong></td>
+      <td>Executive Order on AI (2023)</td>
+      <td>Setorial, menos abrangente</td>
+      <td>Em vigor</td>
+    </tr>
+    <tr>
+      <td><strong>🇨🇳 China</strong></td>
+      <td>Multiple AI regulations</td>
+      <td>Foco em conteúdo gerado, algoritmos</td>
+      <td>Em vigor</td>
+    </tr>
+    <tr>
+      <td><strong>🌐 Global</strong></td>
+      <td>UNESCO Recommendation</td>
+      <td>Princípios éticos, não vinculante</td>
+      <td>Adotada (2021)</td>
+    </tr>
+  </table>
+
+  <h3>Princípios éticos universais</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">🤝</div>
+      <h4>Beneficência</h4>
+      <p>IA deve promover bem-estar humano e social.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🛡️</div>
+      <h4>Não-maleficência</h4>
+      <p>"Primeiro, não cause danos". IA não deve prejudicar pessoas.</p>
+    </div>
+    <div class="card">
+      <div class="icon">👤</div>
+      <h4>Autonomia</h4>
+      <p>Humanos devem manter controle sobre decisões que os afetam.</p>
+    </div>
+    <div class="card">
+      <div class="icon">⚖️</div>
+      <h4>Justiça</h4>
+      <p>IA não deve discriminar. Benefícios distribuídos equitativamente.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔍</div>
+      <h4>Transparência</h4>
+      <p>Sistemas de IA devem ser explicáveis e auditáveis.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📝</div>
+      <h4>Responsabilidade</h4>
+      <p>Alguém deve ser responsável pelos impactos da IA.</p>
+    </div>
+  </div>
+
+  <h3>Impacto no seu trabalho</h3>
+  <pre><span class="com"># Checklist de conformidade para seu sistema RAG</span>
+
+<span class="com"># 1. Classifique o risco do seu sistema</span>
+risco = <span class="fn">classify_risk</span>(
+    use_case=<span class="str">"suporte técnico interno"</span>,
+    data_types=[<span class="str">"documentos técnicos"</span>, <span class="str">"tickets"</span>],
+    affected_users=<span class="str">"funcionários"</span>
+)
+<span class="com"># → risco: "limitado" (chatbot interno)</span>
+
+<span class="com"># 2. Transparência</span>
+<span class="com">#    - Usuário sabe que está falando com IA? ✅</span>
+<span class="com">#    - Fonte das respostas é citada? ✅</span>
+<span class="com">#    - Política de privacidade atualizada? ✅</span>
+
+<span class="com"># 3. Documentação técnica</span>
+<span class="com">#    - Modelo usado documentado? ✅ (Llama 3 8B)</span>
+<span class="com">#    - Dataset de treinamento descrito? ✅</span>
+<span class="com">#    - Limitações conhecidas listadas? ✅</span>
+<span class="com">#    - Métricas de avaliação disponíveis? ✅</span>
+
+<span class="com"># 4. Direitos dos usuários</span>
+<span class="com">#    - Como solicitar exclusão de dados?</span>
+<span class="kw">def</span> <span class="fn">handle_deletion_request</span>(user_id):
+    <span class="com"># Implementar em até 15 dias (LGPD)</span>
+    vector_db.<span class="fn">delete_user_data</span>(user_id)
+    logs.<span class="fn">anonymize</span>(user_id)
+    <span class="fn">notify_user</span>(user_id, <span class="str">"Dados excluídos com sucesso"</span>)
+
+<span class="com"># 5. Revisão humana</span>
+<span class="com">#    - Decisões críticas têm revisão humana?</span>
+<span class="com">#    - Canal para contestar decisões automatizadas?</span>
+
+<span class="com"># 6. Monitoramento contínuo</span>
+<span class="com">#    - Auditoria de viés trimestral?</span>
+<span class="com">#    - Logs de todas as interações?</span>
+<span class="com">#    - Canal para reportar problemas?</span></pre>
+
+  <div class="tip-box">
+    <strong>💡 Tendência:</strong> regulamentação está avançando rápido. Empresas que já têm práticas éticas sólidas sairão na frente — não precisarão correr para se adequar quando a lei entrar em vigor.
+  </div>
+</section>
+
+<!-- MÓDULO 5: AGI E FUTURO -->
+<section class="module" id="m5">
+  <h2><span class="num">5</span> AGI e o futuro da IA</h2>
+  <p class="subtitle">Estamos próximos de uma inteligência artificial geral? O que isso significaria?</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">🌌</span>AGI (Artificial General Intelligence) seria como <strong>criar uma mente digital</strong> — não especializada em uma tarefa, mas capaz de aprender qualquer coisa que um humano pode. Alguns dizem que é inevitável. Outros, que é ficção científica.</div>
+  </div>
+
+  <h3>ANI → AGI → ASI</h3>
+  <table>
+    <tr>
+      <th>Tipo</th>
+      <th>O que é</th>
+      <th>Status</th>
+      <th>Exemplo</th>
+    </tr>
+    <tr>
+      <td><strong>ANI</strong> (Narrow AI)</td>
+      <td>IA especializada em UMA tarefa</td>
+      <td>✅ Onde estamos hoje</td>
+      <td>ChatGPT, AlphaGo, Tesla Autopilot</td>
+    </tr>
+    <tr>
+      <td><strong>AGI</strong> (General AI)</td>
+      <td>IA com capacidade cognitiva humana geral</td>
+      <td>❓ Estimativas: 2027-2040?</td>
+      <td>Ainda não existe</td>
+    </tr>
+    <tr>
+      <td><strong>ASI</strong> (Super AI)</td>
+      <td>IA muito mais inteligente que todos os humanos juntos</td>
+      <td>🔮 Hipotético</td>
+      <td>Ficção científica por enquanto</td>
+    </tr>
+  </table>
+
+  <h3>🎮 Timeline do futuro da IA</h3>
+  <p style="font-size:13px; color:var(--text-dim); margin-bottom:14px;">Projeções baseadas em tendências atuais e opiniões de especialistas. Probabilidades são estimativas, não certezas.</p>
+
+  <div class="future-timeline">
+    <div class="future-item current">
+      <div class="future-year">2026 (HOJE)</div>
+      <div class="future-title">LLMs multimodais, agents, RAG em produção</div>
+      <div class="future-desc">Modelos como GPT-4o, Claude 3, Llama 3 dominam. RAG é padrão corporativo. Agents começam a aparecer. Modelos locais rodam em laptops.</div>
+      <span class="future-probability">📍 Estamos aqui</span>
+    </div>
+    <div class="future-item">
+      <div class="future-year">2027-2028</div>
+      <div class="future-title">Agents autônomos no trabalho</div>
+      <div class="future-desc">Agents executam tarefas complexas end-to-end: pesquisam, analisam, escrevem, enviam emails, agendam reuniões. Humanos supervisionam.</div>
+      <span class="future-probability">🟢 Alta probabilidade (80%)</span>
+    </div>
+    <div class="future-item">
+      <div class="future-year">2028-2030</div>
+      <div class="future-title">IA científica acelera descobertas</div>
+      <div class="future-desc">Sistemas de IA descobrem novos materiais, medicamentos, teorias físicas. AlphaFold foi só o começo. Ritmo de inovação acelera drasticamente.</div>
+      <span class="future-probability">🟡 Probabilidade média (60%)</span>
+    </div>
+    <div class="future-item">
+      <div class="future-year">2030-2035</div>
+      <div class="future-title">Primeiros sinais de AGI?</div>
+      <div class="future-desc">Modelos começam a demonstrar capacidades gerais: aprendem novas tarefas sem fine-tuning, raciocinam em domínios não vistos. Debate intenso sobre se é AGI "real".</div>
+      <span class="future-probability">🟠 Probabilidade baixa-média (30-50%)</span>
+    </div>
+    <div class="future-item">
+      <div class="future-year">2035-2040</div>
+      <div class="future-title">Transformação econômica profunda</div>
+      <div class="future-desc">Automação de grande parte do trabalho cognitivo. Redefinição de empregos, educação, economia. Novos modelos sociais necessários.</div>
+      <span class="future-probability">🟡 Probabilidade média (50%)</span>
+    </div>
+    <div class="future-item">
+      <div class="future-year">2040+</div>
+      <div class="future-title">Era pós-AGI (especulativo)</div>
+      <div class="future-desc">Se AGI for alcançada: mudanças civilizatórias. Utopia (IA resolve câncer, mudança climática) ou distopia (desemprego em massa, concentração de poder)?</div>
+      <span class="future-probability">🔮 Altamente especulativo</span>
+    </div>
+  </div>
+
+  <h3>Debates em aberto</h3>
+  <div class="compare">
+    <div class="compare-box good">
+      <h5>🌞 Otimistas</h5>
+      <p style="font-size:13px;">"IA vai resolver os maiores problemas da humanidade: doenças, mudança climática, pobreza."</p>
+      <p style="font-size:12px; color:var(--text-dim); margin-top:8px;">Defensores: Sam Altman, Demis Hassabis, Yann LeCun</p>
+    </div>
+    <div class="compare-box warn">
+      <h5>⚠️ Cautelosos</h5>
+      <p style="font-size:13px;">"Precisamos de regulação forte. Riscos existenciais são reais. Não podemos esperar para agir."</p>
+      <p style="font-size:12px; color:var(--text-dim); margin-top:8px;">Defensores: Yoshua Bengio, Stuart Russell, Max Tegmark</p>
+    </div>
+  </div>
+  <div class="compare">
+    <div class="compare-box bad">
+      <h5>🛑 Céticos</h5>
+      <p style="font-size:13px;">"AGI é ficção científica. LLMs são papagaios estatísticos. Não há consciência, só padrões."</p>
+      <p style="font-size:12px; color:var(--text-dim); margin-top:8px;">Defensores: Gary Marcus, Noam Chomsky, Jerry Kaplan</p>
+    </div>
+    <div class="compare-box neutral">
+      <h5>🤔 Pragmáticos</h5>
+      <p style="font-size:13px;">"Foque no presente. IA já está causando impactos reais (viés, emprego, desinformação). Cuide disso primeiro."</p>
+      <p style="font-size:12px; color:var(--text-dim); margin-top:8px;">Defensores: Timnit Gebru, Emily Bender, muitos pesquisadores</p>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 Verdade desconhecida:</strong> ninguém sabe se AGI é possível, quando (ou se) será alcançada, ou quais serão as consequências. O que sabemos: IA já está transformando o mundo AGORA. Foque no que você pode controlar.
+  </div>
+</section>
+
+<!-- MÓDULO 6: FUTURO DO TRABALHO -->
+<section class="module" id="m6">
+  <h2><span class="num">6</span> O futuro do trabalho</h2>
+  <p class="subtitle">IA vai roubar seu emprego? Ou criar novos? A resposta é: ambos.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">💼</div>
+    <div class="analogy"><span class="emoji">💼</span>IA é como <strong>a revolução industrial do conhecimento</strong>. Máquinas a vapor substituíram trabalhos manuais — mas criaram novos empregos. IA vai substituir trabalhos cognitivos — e criar novos. O desafio: a transição será dolorosa para muitos.</div>
+  </div>
+
+  <h3>O que a IA automatiza bem</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">📝</div>
+      <h4>Trabalho repetitivo</h4>
+      <p>Digitação, classificação, extração de dados, preenchimento de formulários.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔍</div>
+      <h4>Pesquisa e análise</h4>
+      <p>Revisão de documentos, análise de contratos, due diligence.</p>
+    </div>
+    <div class="card">
+      <div class="icon">💬</div>
+      <h4>Atendimento básico</h4>
+      <p>Chatbots, FAQs, triagem inicial de suporte.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📊</div>
+      <h4>Análise de dados</h4>
+      <p>Relatórios, dashboards, insights de grandes volumes.</p>
+    </div>
+    <div class="card">
+      <div class="icon">💻</div>
+      <h4>Programação básica</h4>
+      <p>Boilerplate, testes unitários, código padrão.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎨</div>
+      <h4>Criação de conteúdo</h4>
+      <p>Textos, imagens, vídeos para marketing, redes sociais.</p>
+    </div>
+  </div>
+
+  <h3>O que a IA NÃO substitui (ainda)</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">🤝</div>
+      <h4>Empatia e conexão humana</h4>
+      <p>Terapia, enfermagem, ensino, liderança, vendas complexas.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎯</div>
+      <h4>Julgamento ético</h4>
+      <p>Decisões com nuances morais, responsabilidade legal, dilemas.</p>
+    </div>
+    <div class="card">
+      <div class="icon">💡</div>
+      <h4>Criatividade radical</h4>
+      <p>Inovação disruptiva, arte verdadeiramente original, novas teorias.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔧</div>
+      <h4>Trabalho físico não-rotineiro</h4>
+      <p>Encanamento, eletricista, cirurgia, resgate.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🌐</div>
+      <h4>Contexto cultural complexo</h4>
+      <p>Diplomacia, negociação internacional, mediação de conflitos.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🧠</div>
+      <h4>Pensamento estratégico</h4>
+      <p>Visão de longo prazo, decisões sob incerteza extrema.</p>
+    </div>
+  </div>
+
+  <h3>Novas profissões criadas pela IA</h3>
+  <table>
+    <tr>
+      <th>Profissão</th>
+      <th>O que faz</th>
+      <th>Demanda</th>
+    </tr>
+    <tr>
+      <td><strong>Prompt Engineer</strong></td>
+      <td>Otimiza prompts para LLMs</td>
+      <td>📈 Alta (já existe)</td>
+    </tr>
+    <tr>
+      <td><strong>AI Ethicist</strong></td>
+      <td>Avalia impacto ético de sistemas de IA</td>
+      <td>📈 Crescendo rápido</td>
+    </tr>
+    <tr>
+      <td><strong>MLOps Engineer</strong></td>
+      <td>Coloca modelos em produção</td>
+      <td>📈 Muito alta</td>
+    </tr>
+    <tr>
+      <td><strong>AI Trainer</strong></td>
+      <td>Cria datasets, ajusta modelos</td>
+      <td>📈 Alta</td>
+    </tr>
+    <tr>
+      <td><strong>AI Safety Researcher</strong></td>
+      <td>Pesquisa segurança e alinhamento</td>
+      <td>📈 Crítica</td>
+    </tr>
+    <tr>
+      <td><strong>Human-AI Collaboration Designer</strong></td>
+      <td>Projeta workflows humano+IA</td>
+      <td>📈 Emergente</td>
+    </tr>
+    <tr>
+      <td><strong>AI Auditor</strong></td>
+      <td>Audita conformidade (LGPD, AI Act)</td>
+      <td>📈 Alta (regulamentação)</td>
+    </tr>
+    <tr>
+      <td><strong>Deepfake Detective</strong></td>
+      <td>Detecta mídia sintética</td>
+      <td>📈 Emergente</td>
+    </tr>
+  </table>
+
+  <h3>Como se preparar</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">📚</div>
+      <h4>Aprenda a usar IA</h4>
+      <p>Não compete com IA — colabore. Profissionais que usam IA substituem os que não usam.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎯</div>
+      <h4>Foque no humano</h4>
+      <p>Empatia, criatividade, julgamento ético — habilidades que IA não replica.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔄</div>
+      <h4>Aprendizado contínuo</h4>
+      <p>O mundo muda rápido. Esteja sempre aprendendo novas ferramentas e conceitos.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🤝</div>
+      <h4>Habilidades sociais</h4>
+      <p>Comunicação, liderança, trabalho em equipe — cada vez mais valiosas.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🧠</div>
+      <h4>Pensamento crítico</h4>
+      <p>Questionar, avaliar fontes, detectar viés — essencial em era de deepfakes.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🌐</div>
+      <h4>Adaptabilidade</h4>
+      <p>Capacidade de mudar de área, aprender novas ferramentas rapidamente.</p>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 Verdade inconveniente:</strong> IA vai eliminar alguns empregos e criar outros. A transição será desigual — alguns se adaptarão rápido, outros sofrerão. Políticas públicas (renda básica, requalificação) serão essenciais. Como indivíduo: aprenda a usar IA como ferramenta, não como competidora.
+  </div>
+</section>
+
+<!-- MÓDULO 7: IA RESPONSÁVEL -->
+<section class="module" id="m7">
+  <h2><span class="num">7</span> Construindo IA responsável</h2>
+  <p class="subtitle">Princípios práticos para quem desenvolve sistemas de IA.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">🏗️</span>IA responsável é como <strong>construção civil com engenharia segura</strong>. Não basta o prédio ficar de pé — precisa resistir a terremotos, incêndios, ter saídas de emergência. Sistemas de IA precisam ser seguros, justos e robustos DESDE o início.</div>
+  </div>
+
+  <h3>Checklist de IA responsável</h3>
+  <table>
+    <tr>
+      <th>Princípio</th>
+      <th>Perguntas a fazer</th>
+      <th>Ações concretas</th>
+    </tr>
+    <tr>
+      <td><strong>🎯 Beneficência</strong></td>
+      <td>Este sistema beneficia quem? Prejudica alguém?</td>
+      <td>Análise de impacto antes de lançar</td>
+    </tr>
+    <tr>
+      <td><strong>🛡️ Não-maleficência</strong></td>
+      <td>Quais são os piores cenários? Como mitigar?</td>
+      <td>Testes adversariais, planos de contingência</td>
+    </tr>
+    <tr>
+      <td><strong>⚖️ Justiça</strong></td>
+      <td>O sistema funciona igualmente para todos os grupos?</td>
+      <td>Testes de viés em subgrupos demográficos</td>
+    </tr>
+    <tr>
+      <td><strong>🔍 Transparência</strong></td>
+      <td>Usuários entendem como o sistema funciona?</td>
+      <td>Documentação clara, explicabilidade</td>
+    </tr>
+    <tr>
+      <td><strong>👤 Autonomia</strong></td>
+      <td>Humanos mantêm controle sobre decisões?</td>
+      <td>Human-in-the-loop para casos críticos</td>
+    </tr>
+    <tr>
+      <td><strong>🔒 Privacidade</strong></td>
+      <td>Dados pessoais estão protegidos?</td>
+      <td>LGPD compliance, minimização, anonimização</td>
+    </tr>
+    <tr>
+      <td><strong>📝 Responsabilidade</strong></td>
+      <td>Quem é responsável quando algo dá errado?</td>
+      <td>Canais de reporte, processos de revisão</td>
+    </tr>
+    <tr>
+      <td><strong>🔄 Sustentabilidade</strong></td>
+      <td>Qual o impacto ambiental do sistema?</td>
+      <td>Otimização de能耗, modelos eficientes</td>
+    </tr>
+  </table>
+
+  <h3>Exemplo: RAG responsável na Nimbus Cloud</h3>
+  <pre><span class="com"># Checklist aplicado ao nosso sistema RAG</span>
+
+<span class="kw">class</span> <span class="fn">ResponsibleRAG</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self):
+        self.audit_log = []
+        self.bias_checks = {}
+    
+    <span class="kw">def</span> <span class="fn">pre_deployment_check</span>(self):
+        <span class="str">"""Checklist antes de colocar em produção"""</span>
+        
+        <span class="com"># 1. Transparência</span>
+        <span class="kw">assert</span> self.<span class="fn">has_user_notification</span>(), <span class="str">"Usuário deve saber que é IA"</span>
+        <span class="kw">assert</span> self.<span class="fn">has_citations</span>(), <span class="str">"Respostas devem citar fontes"</span>
+        
+        <span class="com"># 2. Privacidade (LGPD)</span>
+        <span class="kw">assert</span> self.<span class="fn">has_data_minimization</span>(), <span class="str">"Só dados necessários"</span>
+        <span class="kw">assert</span> self.<span class="fn">has_deletion_mechanism</span>(), <span class="str">"Direito à exclusão"</span>
+        <span class="kw">assert</span> self.<span class="fn">uses_local_models_for_sensitive</span>(), <span class="str">"Dados sensíveis = local"</span>
+        
+        <span class="com"># 3. Justiça</span>
+        bias_results = self.<span class="fn">test_bias</span>(
+            test_cases=self.diverse_test_set,
+            demographic_groups=[<span class="str">"gender"</span>, <span class="str">"age"</span>, <span class="str">"region"</span>]
+        )
+        <span class="kw">assert</span> bias_results.max_disparity &lt; <span class="num">0.1</span>, <span class="str">"Viés inaceitável detectado"</span>
+        
+        <span class="com"># 4. Robustez</span>
+        <span class="kw">assert</span> self.<span class="fn">handles_adversarial_inputs</span>(), <span class="str">"Resistente a ataques"</span>
+        <span class="kw">assert</span> self.<span class="fn">has_fallback</span>(), <span class="str">"Fallback quando LLM falha"</span>
+        
+        <span class="com"># 5. Responsabilidade</span>
+        <span class="kw">assert</span> self.<span class="fn">has_human_review_channel</span>(), <span class="str">"Usuário pode contestar"</span>
+        <span class="kw">assert</span> self.<span class="fn">has_incident_response</span>(), <span class="str">"Plano para quando der errado"</span>
+        
+        <span class="kw">return</span> <span class="str">"✅ Sistema aprovado para produção"</span>
+    
+    <span class="kw">def</span> <span class="fn">continuous_monitoring</span>(self):
+        <span class="str">"""Monitoramento contínuo em produção"""</span>
+        
+        <span class="com"># Métricas de qualidade (RAGAS)</span>
+        metrics = self.<span class="fn">evaluate</span>(golden_dataset)
+        
+        <span class="com"># Detecção de drift</span>
+        <span class="kw">if</span> metrics.faithfulness &lt; <span class="num">0.85</span>:
+            self.<span class="fn">alert</span>(<span class="str">"⚠️ Faithfulness abaixo do esperado"</span>)
+        
+        <span class="com"># Auditoria de viés (trimestral)</span>
+        <span class="kw">if</span> self.<span class="fn">should_run_bias_audit</span>():
+            self.<span class="fn">run_bias_audit</span>()
+        
+        <span class="com"># Logs de todas as interações</span>
+        self.<span class="fn">log_interaction</span>(
+            user_id=<span class="fn">anonymize</span>(user_id),
+            query=query,
+            response=response,
+            sources=sources,
+            timestamp=datetime.<span class="fn">now</span>()
+        )
+    
+    <span class="kw">def</span> <span class="fn">handle_user_request</span>(self, request_type, user_id):
+        <span class="str">"""Direitos do usuário (LGPD)"""</span>
+        
+        <span class="kw">if</span> request_type == <span class="str">"access"</span>:
+            <span class="com"># Art. 18 LGPD - acesso aos dados</span>
+            <span class="kw">return</span> self.<span class="fn">get_user_data</span>(user_id)
+        
+        <span class="kw">elif</span> request_type == <span class="str">"delete"</span>:
+            <span class="com"># Art. 18 LGPD - exclusão</span>
+            self.<span class="fn">delete_user_data</span>(user_id)
+            <span class="kw">return</span> <span class="str">"Dados excluídos com sucesso"</span>
+        
+        <span class="kw">elif</span> request_type == <span class="str">"review"</span>:
+            <span class="com"># Art. 20 LGPD - revisão de decisão automatizada</span>
+            <span class="kw">return</span> self.<span class="fn">schedule_human_review</span>(user_id)
+        
+        <span class="kw">elif</span> request_type == <span class="str">"explain"</span>:
+            <span class="com"># Direito à explicação</span>
+            <span class="kw">return</span> self.<span class="fn">explain_last_decision</span>(user_id)</pre>
+
+  <h3>Princípios para desenvolvedores</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">🤔</div>
+      <h4>Pergunte "e se?"</h4>
+      <p>E se o modelo errar? E se for usado de forma maliciosa? E se os dados mudarem?</p>
+    </div>
+    <div class="card">
+      <div class="icon">👥</div>
+      <h4>Ouça os afetados</h4>
+      <p>Converse com quem vai usar o sistema. Entenda preocupações reais, não assuma.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📚</div>
+      <h4>Estude casos reais</h4>
+      <p>Aprenda com erros de outros. AI Failures Database, casos de viés documentados.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🛡️</div>
+      <h4>Defesa em profundidade</h4>
+      <p>Múltiplas camadas de segurança. Não confie em uma única proteção.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔄</div>
+      <h4>Itere com feedback</h4>
+      <p>Lance cedo, colete feedback, melhore. Não espere perfeição.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📝</div>
+      <h4>Documente tudo</h4>
+      <p>Decisões de design, limitações conhecidas, trade-offs. Para você e para outros.</p>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 Lembrete final:</strong> você não é neutro. Toda decisão técnica carrega valores. Escolha conscientemente quais valores embutir nos sistemas que constrói. A tecnologia não é destino — é escolha.
+  </div>
+</section>
+
+<!-- MÓDULO 8: QUIZ FINAL -->
+<section class="module" id="quiz">
+  <h2><span class="num">🎯</span> Quiz final — teste seu conhecimento</h2>
+  <p class="subtitle">Últimas 10 perguntas antes da celebração!</p>
+
+  <div class="quiz-q" data-correct="1">
+    <div class="q-text">1. Por que modelos de IA podem ser preconceituosos?</div>
+    <div class="quiz-opt" data-idx="0">Porque são programados para discriminar</div>
+    <div class="quiz-opt" data-idx="1">Porque aprendem com dados que refletem preconceitos históricos da sociedade</div>
+    <div class="quiz-opt" data-idx="2">Porque os desenvolvedores são preconceituosos</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="2">
+    <div class="q-text">2. O que a LGPD exige de sistemas de IA que usam dados pessoais?</div>
+    <div class="quiz-opt" data-idx="0">Nada específico para IA</div>
+    <div class="quiz-opt" data-idx="1">Apenas que os dados sejam criptografados</div>
+    <div class="quiz-opt" data-idx="2">Base legal, transparência, minimização, direitos do titular (acesso, exclusão, revisão)</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="0">
+    <div class="q-text">3. O que são deepfakes?</div>
+    <div class="quiz-opt" data-idx="0">Mídia sintética (vídeo, áudio, imagem) gerada por IA para parecer real</div>
+    <div class="quiz-opt" data-idx="1">Um tipo de modelo de linguagem</div>
+    <div class="quiz-opt" data-idx="2">Técnica de compressão de vídeo</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="1">
+    <div class="q-text">4. Como o EU AI Act classifica sistemas de IA?</div>
+    <div class="quiz-opt" data-idx="0">Por tamanho do modelo</div>
+    <div class="quiz-opt" data-idx="1">Por nível de risco (mínimo, limitado, significativo, inaceitável)</div>
+    <div class="quiz-opt" data-idx="2">Por tipo de aplicação (saúde, finanças, etc.)</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="2">
+    <div class="q-text">5. O que é AGI?</div>
+    <div class="quiz-opt" data-idx="0">Um modelo específico da OpenAI</div>
+    <div class="quiz-opt" data-idx="1">IA especializada em uma tarefa</div>
+    <div class="quiz-opt" data-idx="2">Inteligência Artificial Geral — com capacidade cognitiva comparável à humana</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="0">
+    <div class="q-text">6. Qual habilidade se torna MAIS valiosa na era da IA?</div>
+    <div class="quiz-opt" data-idx="0">Pensamento crítico, empatia, criatividade, julgamento ético</div>
+    <div class="quiz-opt" data-idx="1">Memorização de fatos</div>
+    <div class="quiz-opt" data-idx="2">Trabalho repetitivo e padronizado</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="1">
+    <div class="q-text">7. O que é "human-in-the-loop"?</div>
+    <div class="quiz-opt" data-idx="0">Um tipo de rede neural</div>
+    <div class="quiz-opt" data-idx="1">Prática de incluir revisão humana em decisões críticas de IA</div>
+    <div class="quiz-opt" data-idx="2">Um framework de desenvolvimento</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="2">
+    <div class="q-text">8. Qual a melhor defesa contra deepfakes?</div>
+    <div class="quiz-opt" data-idx="0">Proibir IA generativa</div>
+    <div class="quiz-opt" data-idx="1">Modelos de detecção cada vez mais avançados</div>
+    <div class="quiz-opt" data-idx="2">Verificação criptográfica de origem (C2PA) + educação midiática</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="0">
+    <div class="q-text">9. O que significa "minimização de dados" na LGPD?</div>
+    <div class="quiz-opt" data-idx="0">Coletar apenas dados estritamente necessários para a finalidade</div>
+    <div class="quiz-opt" data-idx="1">Comprimir dados para ocupar menos espaço</div>
+    <div class="quiz-opt" data-idx="2">Excluir dados antigos</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="1">
+    <div class="q-text">10. Qual o papel do desenvolvedor na construção de IA responsável?</div>
+    <div class="quiz-opt" data-idx="0">Apenas implementar o que o produto pede, sem questionar</div>
+    <div class="quiz-opt" data-idx="1">Questionar impactos, testar vieses, documentar limitações, garantir conformidade</div>
+    <div class="quiz-opt" data-idx="2">Deixar a responsabilidade com o time jurídico</div>
+    <div class="quiz-feedback"></div>
+  </div>
+</section>
+
+<!-- CELEBRAÇÃO DA CONCLUSÃO -->
+<section class="module" id="completion">
+  <div class="completion">
+    <h2>🎓 Parabéns! Você concluiu o curso!</h2>
+    <p class="completion-subtitle">De zero a sistemas de IA em produção — uma jornada completa.</p>
+  </div>
+
+  <h3>Sua jornada de aprendizado</h3>
+  <p style="text-align:center; color:var(--text-dim); margin-bottom:20px;">12 módulos, 4 fases, uma transformação completa na sua compreensão de IA.</p>
+
+  <div class="journey-map">
+    <div class="journey-node completed">
+      <div class="j-num">Módulo 0</div>
+      <div class="j-icon">🎯</div>
+      <div class="j-title">Introdução à IA</div>
+    </div>
+    <div class="journey-node completed">
+      <div class="j-num">Módulo 1</div>
+      <div class="j-icon">📈</div>
+      <div class="j-title">ML Clássico</div>
+    </div>
+    <div class="journey-node completed">
+      <div class="j-num">Módulo 2</div>
+      <div class="j-icon">🧠</div>
+      <div class="j-title">Redes Neurais</div>
+    </div>
+    <div class="journey-node completed">
+      <div class="j-num">Módulo 3</div>
+      <div class="j-icon">💬</div>
+      <div class="j-title">NLP</div>
+    </div>
+    <div class="journey-node completed">
+      <div class="j-num">Módulo 4</div>
+      <div class="j-icon">⚡</div>
+      <div class="j-title">Transformers</div>
+    </div>
+    <div class="journey-node completed">
+      <div class="j-num">Módulo 5</div>
+      <div class="j-icon">🚀</div>
+      <div class="j-title">LLMs</div>
+    </div>
+    <div class="journey-node completed">
+      <div class="j-num">Módulo 6</div>
+      <div class="j-icon">📝</div>
+      <div class="j-title">Prompt Engineering</div>
+    </div>
+    <div class="journey-node completed">
+      <div class="j-num">Módulo 7</div>
+      <div class="j-icon">🔍</div>
+      <div class="j-title">RAG</div>
+    </div>
+    <div class="journey-node completed">
+      <div class="j-num">Módulo 8</div>
+      <div class="j-icon">🤖</div>
+      <div class="j-title">Agents</div>
+    </div>
+    <div class="journey-node completed">
+      <div class="j-num">Módulo 9</div>
+      <div class="j-icon">🎨</div>
+      <div class="j-title">Multimodal</div>
+    </div>
+    <div class="journey-node completed">
+      <div class="j-num">Módulo 10</div>
+      <div class="j-icon">🎯</div>
+      <div class="j-title">Fine-Tuning</div>
+    </div>
+    <div class="journey-node completed">
+      <div class="j-num">Módulo 11</div>
+      <div class="j-icon">🛠️</div>
+      <div class="j-title">MLOps</div>
+    </div>
+    <div class="journey-node completed">
+      <div class="j-num">Módulo 12</div>
+      <div class="j-icon">⚖️</div>
+      <div class="j-title">Ética e Futuro</div>
+    </div>
+  </div>
+
+  <h3>O que você construiu ao longo do curso</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">🧠</div>
+      <h4>Base teórica sólida</h4>
+      <p>Entende como IA funciona, de Turing aos LLMs. Não é mais "caixa preta".</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔧</div>
+      <h4>Habilidades práticas</h4>
+      <p>Sabe implementar RAG, agents, fine-tuning, sistemas multimodais. Mão na massa.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🏭</div>
+      <h4>Visão de produção</h4>
+      <p>Sabe colocar IA no mundo real: MLOps, custos, escalabilidade, observabilidade.</p>
+    </div>
+    <div class="card">
+      <div class="icon">⚖️</div>
+      <h4>Responsabilidade ética</h4>
+      <p>Entende vieses, privacidade, regulamentação. Constrói IA de forma responsável.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🚀</div>
+      <h4>Visão de futuro</h4>
+      <p>Compreende tendências, AGI, impacto no trabalho. Preparado para o que vem.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎯</div>
+      <h4>Capacidade de decisão</h4>
+      <p>Sabe quando usar cada técnica. Não é mais só "usar IA" — é usar a IA CERTA.</p>
+    </div>
+  </div>
+
+  <h3>O sistema final da Nimbus Cloud</h3>
+  <p style="color:var(--text-dim); margin-bottom:14px;">Tudo que você aprendeu se integra neste sistema completo:</p>
+
+  <pre><span class="com"># Arquitetura completa — integrando todos os módulos</span>
+
+<span class="kw">class</span> <span class="fn">NimbusAI</span>(ResponsibleRAG):
+    <span class="str">"""Sistema completo de IA da Nimbus Cloud"""</span>
+    
+    <span class="kw">def</span> <span class="fn">__init__</span>(self):
+        <span class="com"># Módulo 4: Transformers</span>
+        self.embedding_model = <span class="fn">load_transformer</span>(<span class="str">"nomic-embed-text"</span>)
+        self.llm = <span class="fn">load_transformer</span>(<span class="str">"llama3.1:8b"</span>)
+        
+        <span class="com"># Módulo 10: Fine-tuning</span>
+        self.llm = PeftModel.<span class="fn">from_pretrained</span>(
+            self.llm, 
+            <span class="str">"./nimbus-support-adapter"</span>
+        )
+        
+        <span class="com"># Módulo 7: RAG</span>
+        self.vector_db = chromadb.<span class="fn">Client</span>()
+        self.reranker = <span class="fn">load_reranker</span>(<span class="str">"bge-reranker-v2-m3"</span>)
+        
+        <span class="com"># Módulo 9: Multimodal</span>
+        self.whisper = whisper.<span class="fn">load_model</span>(<span class="str">"medium"</span>)
+        self.vision_model = <span class="fn">load_model</span>(<span class="str">"llava:13b"</span>)
+        
+        <span class="com"># Módulo 8: Agents</span>
+        self.agent = <span class="fn">create_agent</span>(tools=[
+            search_docs, search_web, execute_code, 
+            send_email, schedule_meeting
+        ])
+        
+        <span class="com"># Módulo 11: MLOps</span>
+        self.langfuse = <span class="fn">Langfuse</span>()
+        self.mlflow = mlflow.<span class="fn">ActiveRun</span>()
+        self.cache = <span class="fn">SemanticCache</span>()
+    
+    <span class="kw">def</span> <span class="fn">process</span>(self, user_input):
+        <span class="str">"""Pipeline completo"""</span>
+        
+        <span class="com"># 1. Detecta modalidade (Módulo 9)</span>
+        <span class="kw">if</span> is_audio(user_input):
+            user_input = self.whisper.<span class="fn">transcribe</span>(user_input)
+        <span class="kw">elif</span> is_image(user_input):
+            user_input = self.vision_model.<span class="fn">describe</span>(user_input)
+        
+        <span class="com"># 2. Cache check (Módulo 11)</span>
+        cached = self.cache.<span class="fn">get</span>(user_input)
+        <span class="kw">if</span> cached:
+            <span class="kw">return</span> cached
+        
+        <span class="com"># 3. Agent decide estratégia (Módulo 8)</span>
+        plan = self.agent.<span class="fn">plan</span>(user_input)
+        
+        <span class="com"># 4. RAG busca contexto (Módulo 7)</span>
+        chunks = self.vector_db.<span class="fn">search</span>(user_input, top_k=<span class="num">20</span>)
+        chunks = self.reranker.<span class="fn">rerank</span>(user_input, chunks, top_k=<span class="num">5</span>)
+        
+        <span class="com"># 5. Agent executa ações se necessário (Módulo 8)</span>
+        <span class="kw">if</span> plan.needs_action:
+            results = self.agent.<span class="fn">execute</span>(plan.actions)
+            chunks += results
+        
+        <span class="com"># 6. Prompt robusto (Módulo 6)</span>
+        prompt = <span class="fn">build_rag_prompt</span>(
+            system=NIMBUS_SYSTEM_PROMPT,
+            context=<span class="fn">format_context</span>(chunks),
+            question=user_input
+        )
+        
+        <span class="com"># 7. LLM fine-tuned gera resposta (Módulos 5, 10)</span>
+        response = self.llm.<span class="fn">generate</span>(
+            prompt,
+            temperature=<span class="num">0.2</span>,  <span class="com"># baixa para precisão</span>
+            max_tokens=<span class="num">500</span>
+        )
+        
+        <span class="com"># 8. Observabilidade (Módulo 11)</span>
+        self.langfuse.<span class="fn">trace</span>(
+            input=user_input,
+            chunks=chunks,
+            prompt=prompt,
+            output=response,
+            metrics=self.<span class="fn">evaluate</span>(response, chunks)
+        )
+        
+        <span class="com"># 9. Cache save</span>
+        self.cache.<span class="fn">set</span>(user_input, response)
+        
+        <span class="com"># 10. Compliance check (Módulo 12)</span>
+        <span class="kw">if</span> <span class="kw">not</span> self.<span class="fn">is_compliant</span>(response):
+            response = self.<span class="fn">sanitize</span>(response)
+        
+        <span class="kw">return</span> response</pre>
+
+  <h3>Próximos passos na sua jornada</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">🛠️</div>
+      <h4>Construa projetos reais</h4>
+      <p>A teoria só se fixa na prática. Construa um RAG para seus documentos. Crie um agent. Faça fine-tuning.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📚</div>
+      <h4>Continue aprendendo</h4>
+      <p>IA evolui rápido. Siga pesquisadores, leia papers, experimente novos modelos. Nunca pare.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🤝</div>
+      <h4>Compartilhe conhecimento</h4>
+      <p>Ensine o que aprendeu. Escreva sobre isso. Ajude outros a entender IA. Comunidade fortalece todos.</p>
+    </div>
+    <div class="card">
+      <div class="icon">⚖️</div>
+      <h4>Construa com responsabilidade</h4>
+      <p>Toda IA que você criar afetará pessoas. Assuma essa responsabilidade. Faça a diferença positiva.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🌐</div>
+      <h4>Pense no impacto</h4>
+      <p>IA não é só tecnologia — é social, política, ética. Considere todas as dimensões.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🚀</div>
+      <h4>Contribua com o futuro</h4>
+      <p>Você agora tem poder de moldar como a IA será usada. Use esse poder com sabedoria.</p>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 Mensagem final:</strong> você começou este curso sem saber o que era um embedding. Agora sabe construir sistemas completos de IA, do conceito à produção, com responsabilidade ética. Isso é poderoso — e vem com responsabilidade. Use esse conhecimento para construir um futuro melhor. O mundo precisa de pessoas como você — que entendem IA E se importam com seu impacto. 🚀
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p><strong>Curso Completo de IA</strong> · Módulo 12: Ética, Segurança e Futuro · 2026</p>
+  <p style="margin-top:8px;">🎓 Curso concluído! Dos fundamentos à produção, com responsabilidade.</p>
+  <p style="margin-top:8px; color:var(--accent-2); font-weight:700;">Obrigado por chegar até aqui. Agora vá construir o futuro! 🚀</p>
+</footer>
+
+<script>
+// ===== BIAS SIMULATOR =====
+function renderBias() {
+  const scenario = document.getElementById('biasScenario').value;
+  const container = document.getElementById('biasOutput');
+  
+  let data = {};
+  if (scenario === 'balanced') {
+    data = {
+      title: 'Dataset balanceado (50/50)',
+      groups: [
+        { name: 'Homens', hired: 50, applicants: 100, color: 'var(--accent-2)' },
+        { name: 'Mulheres', hired: 50, applicants: 100, color: 'var(--accent)' }
+      ],
+      modelBias: 'Nenhum viés significativo',
+      biasColor: 'var(--success)'
+    };
+  } else if (scenario === 'historical') {
+    data = {
+      title: 'Dataset histórico (reflete viés do mercado)',
+      groups: [
+        { name: 'Homens', hired: 80, applicants: 100, color: 'var(--accent-2)' },
+        { name: 'Mulheres', hired: 20, applicants: 100, color: 'var(--accent)' }
+      ],
+      modelBias: 'Modelo aprende a "preferir" homens',
+      biasColor: 'var(--warn)'
+    };
+  } else {
+    data = {
+      title: 'Dataset extremo (viés severo)',
+      groups: [
+        { name: 'Homens', hired: 95, applicants: 100, color: 'var(--accent-2)' },
+        { name: 'Mulheres', hired: 5, applicants: 100, color: 'var(--accent)' }
+      ],
+      modelBias: 'Modelo praticamente exclui mulheres',
+      biasColor: 'var(--error)'
+    };
+  }
+  
+  document.getElementById('biasVal').textContent = data.groups[0].hired + '%';
+  document.getElementById('biasRatio').value = data.groups[0].hired;
+  
+  let html = `<h4 style="color:var(--accent-2); margin-bottom:14px;">${data.title}</h4>`;
+  
+  data.groups.forEach(group => {
+    html += `
+      <div class="bias-row">
+        <div class="group-label">${group.name}</div>
+        <div class="bar-container">
+          <div class="bar-fill" style="width:${group.hired}%; background:${group.color};">${group.hired}%</div>
+        </div>
+        <div class="bar-value" style="color:${group.color};">${group.hired}%</div>
+      </div>
+    `;
+  });
+  
+  html += `
+    <div style="margin-top:16px; padding:12px; background:var(--bg-3); border-radius:6px; font-size:13px;">
+      <strong>Resultado no modelo:</strong> <span style="color:${data.biasColor}; font-weight:700;">${data.modelBias}</span>
+    </div>
+  `;
+  
+  container.innerHTML = html;
+}
+
+document.getElementById('biasRatio').addEventListener('input', function() {
+  const val = this.value;
+  document.getElementById('biasScenario').value = 
+    val <= 55 ? 'balanced' : val <= 85 ? 'historical' : 'extreme';
+  renderBias();
+});
+
+renderBias();
+
+// ===== QUIZ =====
+document.querySelectorAll('.quiz-q').forEach(q => {
+  const correct = parseInt(q.dataset.correct);
+  const feedback = q.querySelector('.quiz-feedback');
+  q.querySelectorAll('.quiz-opt').forEach(opt => {
+    opt.addEventListener('click', () => {
+      const idx = parseInt(opt.dataset.idx);
+      q.querySelectorAll('.quiz-opt').forEach(o => o.classList.remove('correct', 'wrong'));
+      if (idx === correct) {
+        opt.classList.add('correct');
+        feedback.textContent = '✅ Correto!';
+        feedback.style.color = 'var(--success)';
+      } else {
+        opt.classList.add('wrong');
+        q.querySelector(`[data-idx="${correct}"]`).classList.add('correct');
+        feedback.textContent = '❌ Não foi dessa vez. A resposta correta está destacada.';
+        feedback.style.color = 'var(--error)';
+      }
+      feedback.style.display = 'block';
+    });
+  });
+});
+
+// ===== CELEBRAÇÃO =====
+console.log('%c🎓 Parabéns! Você concluiu o Curso Completo de IA!', 'font-size:20px; color:#7c5cff; font-weight:bold;');
+console.log('%cDos fundamentos à produção, com responsabilidade ética.', 'font-size:14px; color:#00d4ff;');
+console.log('%cAgora vá construir o futuro! 🚀', 'font-size:16px; color:#10b981; font-weight:bold;');
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agents e Tool Use — Módulo 8 | Curso Completo de IA</title>
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --bg-2: #111827;
+    --bg-3: #1a2235;
+    --border: #2a3550;
+    --text: #e4e9f2;
+    --text-dim: #8b95a8;
+    --accent: #7c5cff;
+    --accent-2: #00d4ff;
+    --success: #10b981;
+    --warn: #f59e0b;
+    --error: #ef4444;
+    --code-bg: #0d1424;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: rgba(10, 14, 26, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100; padding: 14px 24px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  nav .logo { font-weight: 700; font-size: 18px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  nav .menu { display: flex; gap: 8px; flex-wrap: wrap; }
+  nav .menu a {
+    color: var(--text-dim); text-decoration: none; font-size: 13px;
+    padding: 6px 12px; border-radius: 6px; transition: all 0.2s;
+  }
+  nav .menu a:hover { color: var(--text); background: var(--bg-3); }
+  nav .menu .current { color: var(--accent-2); background: var(--bg-3); }
+
+  header.hero {
+    padding: 120px 24px 60px;
+    text-align: center;
+    background: radial-gradient(ellipse at top, rgba(124, 92, 255, 0.15), transparent 60%);
+    border-bottom: 1px solid var(--border);
+  }
+  header.hero .tag {
+    display: inline-block; padding: 4px 12px; background: var(--bg-3);
+    border: 1px solid var(--border); border-radius: 20px;
+    font-size: 12px; color: var(--accent-2); margin-bottom: 20px;
+  }
+  header.hero .breadcrumb {
+    font-size: 13px; color: var(--text-dim); margin-bottom: 16px;
+  }
+  header.hero .breadcrumb span { color: var(--accent); }
+  header.hero h1 {
+    font-size: clamp(32px, 5vw, 56px); font-weight: 800;
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 50%, var(--accent-2) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    margin-bottom: 16px; letter-spacing: -1px;
+  }
+  header.hero p { color: var(--text-dim); font-size: 18px; max-width: 700px; margin: 0 auto 24px; }
+  header.hero .chips { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  header.hero .chip {
+    padding: 6px 14px; background: var(--bg-2); border: 1px solid var(--border);
+    border-radius: 20px; font-size: 13px; color: var(--text-dim);
+  }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 40px 24px; }
+  section.module {
+    margin-bottom: 60px; padding: 32px;
+    background: var(--bg-2); border: 1px solid var(--border);
+    border-radius: 16px;
+  }
+  section.module h2 {
+    font-size: 28px; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  section.module h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    border-radius: 8px; font-size: 16px; font-weight: 700; color: #fff;
+  }
+  section.module .subtitle { color: var(--text-dim); margin-bottom: 24px; font-size: 15px; }
+  section.module h3 { font-size: 20px; margin: 28px 0 12px; color: var(--accent-2); }
+  section.module p { margin-bottom: 14px; color: var(--text); }
+  section.module ul { margin: 10px 0 14px 24px; }
+  section.module li { margin-bottom: 6px; color: var(--text); }
+  section.module strong { color: var(--accent-2); }
+
+  .concept-box {
+    background: linear-gradient(135deg, rgba(124, 92, 255, 0.12), rgba(0, 212, 255, 0.08));
+    border: 1px solid var(--accent);
+    border-radius: 14px;
+    padding: 22px 26px;
+    margin: 20px 0 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .concept-box::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  }
+  .concept-box .concept-label {
+    display: inline-block;
+    font-size: 11px; font-weight: 700; letter-spacing: 1px;
+    color: var(--accent-2); text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .concept-box .analogy {
+    font-size: 17px; font-weight: 600; color: var(--text);
+    margin-bottom: 10px; line-height: 1.4;
+  }
+  .concept-box .analogy .emoji { font-size: 22px; margin-right: 8px; }
+  .concept-box .explanation {
+    font-size: 14px; color: var(--text-dim); line-height: 1.6;
+  }
+
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 20px 0; }
+  .card {
+    background: var(--bg-3); border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px; transition: all 0.2s;
+  }
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .card .icon { font-size: 28px; margin-bottom: 8px; }
+  .card h4 { font-size: 16px; margin-bottom: 6px; color: var(--text); }
+  .card p { font-size: 14px; color: var(--text-dim); margin: 0; }
+
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
+  @media (max-width: 700px) { .compare { grid-template-columns: 1fr; } }
+  .compare-box {
+    padding: 16px; border-radius: 10px; border: 1px solid var(--border);
+  }
+  .compare-box.bad { background: rgba(239, 68, 68, 0.08); border-color: rgba(239, 68, 68, 0.3); }
+  .compare-box.good { background: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.3); }
+  .compare-box.neutral { background: rgba(124, 92, 255, 0.08); border-color: rgba(124, 92, 255, 0.3); }
+  .compare-box h5 { margin-bottom: 8px; font-size: 14px; }
+  .compare-box.bad h5 { color: var(--error); }
+  .compare-box.good h5 { color: var(--success); }
+  .compare-box.neutral h5 { color: var(--accent); }
+
+  pre {
+    background: var(--code-bg); border: 1px solid var(--border);
+    border-radius: 10px; padding: 18px; overflow-x: auto;
+    font-family: 'Monaco', 'Consolas', monospace; font-size: 13px;
+    margin: 14px 0; line-height: 1.6;
+  }
+  code { font-family: 'Monaco', 'Consolas', monospace; }
+  .kw { color: #c792ea; }
+  .str { color: #c3e88d; }
+  .num { color: #f78c6c; }
+  .com { color: #546e7a; font-style: italic; }
+  .fn { color: #82aaff; }
+  .var { color: #ffcb6b; }
+
+  table {
+    width: 100%; border-collapse: collapse; margin: 14px 0;
+    background: var(--bg-3); border-radius: 10px; overflow: hidden;
+  }
+  th, td { padding: 12px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px; }
+  th { background: var(--bg); color: var(--accent-2); font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+
+  .tip-box {
+    background: rgba(124, 92, 255, 0.08); border-left: 3px solid var(--accent);
+    padding: 14px 18px; border-radius: 8px; margin: 16px 0;
+    font-size: 14px;
+  }
+  .tip-box.warn { background: rgba(245, 158, 11, 0.08); border-left-color: var(--warn); }
+  .tip-box strong { color: var(--accent); }
+  .tip-box.warn strong { color: var(--warn); }
+
+  /* AGENT FLOW */
+  .agent-flow {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 14px 0;
+  }
+  .flow-step {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px;
+    background: var(--bg-3);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    border-left: 3px solid var(--border);
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .flow-step:hover {
+    transform: translateX(4px);
+    border-left-color: var(--accent);
+  }
+  .flow-step.active {
+    border-left-color: var(--accent-2);
+    background: rgba(0, 212, 255, 0.1);
+  }
+  .flow-step .step-icon {
+    font-size: 24px;
+    min-width: 40px;
+    text-align: center;
+  }
+  .flow-step .step-content { flex: 1; }
+  .flow-step .step-title {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+  .flow-step .step-desc {
+    font-size: 12px;
+    color: var(--text-dim);
+    font-family: monospace;
+  }
+
+  /* TOOL CARDS */
+  .tool-card {
+    background: var(--bg-3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 12px;
+    transition: all 0.2s;
+  }
+  .tool-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .tool-card .tool-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .tool-card .tool-icon { font-size: 28px; }
+  .tool-card .tool-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .tool-card .tool-desc {
+    font-size: 14px;
+    color: var(--text-dim);
+    margin-bottom: 10px;
+  }
+  .tool-card .tool-example {
+    background: var(--bg-2);
+    border-radius: 6px;
+    padding: 12px;
+    font-family: 'Monaco', monospace;
+    font-size: 12px;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* MULTI-AGENT VIZ */
+  .multi-agent-viz {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 14px 0;
+    position: relative;
+    min-height: 320px;
+  }
+  .agent-node {
+    position: absolute;
+    width: 130px;
+    padding: 14px;
+    background: var(--bg-3);
+    border: 2px solid var(--accent);
+    border-radius: 10px;
+    text-align: center;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .agent-node:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px var(--accent);
+  }
+  .agent-node .agent-icon { font-size: 28px; margin-bottom: 6px; }
+  .agent-node .agent-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .agent-node .agent-role {
+    font-size: 10px;
+    color: var(--text-dim);
+    margin-top: 2px;
+  }
+
+  /* REACT LOOP VIZ */
+  .react-loop {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .react-step {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+    background: var(--bg-3);
+    border-radius: 8px;
+    border-left: 4px solid var(--border);
+    transition: all 0.3s;
+  }
+  .react-step.thought { border-left-color: var(--accent); }
+  .react-step.action { border-left-color: var(--accent-2); }
+  .react-step.observation { border-left-color: var(--success); }
+  .react-step.answer { border-left-color: var(--warn); }
+  .react-step .react-icon {
+    font-size: 24px;
+    min-width: 40px;
+    text-align: center;
+  }
+  .react-step .react-content { flex: 1; }
+  .react-step .react-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .react-step.thought .react-label { color: var(--accent); }
+  .react-step.action .react-label { color: var(--accent-2); }
+  .react-step.observation .react-label { color: var(--success); }
+  .react-step.answer .react-label { color: var(--warn); }
+  .react-step .react-text {
+    font-size: 13px;
+    color: var(--text);
+    font-family: monospace;
+  }
+
+  /* QUIZ */
+  .quiz-q {
+    background: var(--bg-3); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px; margin-bottom: 16px;
+  }
+  .quiz-q .q-text { font-weight: 600; margin-bottom: 12px; font-size: 15px; }
+  .quiz-opt {
+    display: block; padding: 10px 14px; margin-bottom: 6px;
+    background: var(--bg-2); border: 1px solid var(--border);
+    border-radius: 8px; cursor: pointer; transition: all 0.2s;
+    font-size: 14px;
+  }
+  .quiz-opt:hover { border-color: var(--accent); }
+  .quiz-opt.correct { background: rgba(16, 185, 129, 0.15); border-color: var(--success); color: var(--success); }
+  .quiz-opt.wrong { background: rgba(239, 68, 68, 0.15); border-color: var(--error); color: var(--error); }
+  .quiz-feedback { margin-top: 10px; font-size: 13px; color: var(--text-dim); display: none; }
+
+  .next-module {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(0, 212, 255, 0.08));
+    border: 1px solid var(--success);
+    border-radius: 14px;
+    padding: 22px 26px;
+    margin: 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .next-module .nm-icon { font-size: 48px; }
+  .next-module .nm-content { flex: 1; min-width: 240px; }
+  .next-module .nm-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 1px;
+    color: var(--success); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .next-module .nm-title {
+    font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 4px;
+  }
+  .next-module .nm-desc { font-size: 14px; color: var(--text-dim); }
+
+  footer {
+    text-align: center; padding: 40px 24px;
+    border-top: 1px solid var(--border); color: var(--text-dim);
+    font-size: 13px;
+  }
+  footer strong { color: var(--accent-2); }
+
+  html { scroll-behavior: smooth; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><span style="display:inline-flex; align-items:center; gap:8px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00d4ff" /><stop offset="100%" stop-color="#7c5cff" /></linearGradient></defs><path d="M12 2L2 7l10 5 10-5-10-5z" /><path d="M2 17l10 5 10-5" /><path d="M2 12l10 5 10-5" /></svg>IA do Zero</span></div>
+  <div class="menu">
+    <a href="#">Módulo 0-6</a>
+    <a href="#">Módulo 7 · RAG</a>
+    <a href="#" class="current">Módulo 8 · Agents</a>
+    <a href="#">Módulo 9 · Multimodal</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="breadcrumb">Curso Completo de IA · <span>Fase 3: Aplicações</span> · Módulo 8 de 12</div>
+  <div class="tag">Módulo 8 · Guia Interativo · 2026</div>
+  <h1>Agents e Tool Use</h1>
+  <p>LLMs que agem no mundo real. Function calling, ReAct, multi-agent systems e agentic RAG. O modelo decide quando buscar, o que buscar e se precisa buscar mais.</p>
+  <div class="chips">
+    <span class="chip">🔧 Function Calling</span>
+    <span class="chip">🎭 ReAct</span>
+    <span class="chip">👥 Multi-Agent</span>
+    <span class="chip">🕵️ Agentic RAG</span>
+    <span class="chip">🚀 Tool Use</span>
+  </div>
+</header>
+
+<main>
+
+<!-- MÓDULO 1: O QUE SÃO AGENTS -->
+<section class="module" id="m1">
+  <h2><span class="num">1</span> O que são Agents?</h2>
+  <p class="subtitle">De assistentes que respondem para assistentes que agem.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">🤖</span>Um Agent é como um <strong>assistente pessoal que não só responde perguntas, mas faz coisas</strong>. Ele agenda reuniões, busca informações, executa tarefas, toma decisões. Não é só um chatbot — é um executor.</div>
+    <div class="explanation">
+      Enquanto um LLM tradicional responde perguntas (input → output), um Agent tem um loop de decisão: observa o ambiente, pensa no que fazer, age, observa o resultado e repete. É a diferença entre um consultor que dá conselhos e um assistente que executa as tarefas.
+    </div>
+  </div>
+
+  <h3>LLM tradicional vs Agent</h3>
+  <div class="compare">
+    <div class="compare-box neutral">
+      <h5>💬 LLM Tradicional</h5>
+      <p style="font-size:13px;"><strong>Fluxo:</strong> Pergunta → Resposta</p>
+      <p style="font-size:13px;"><strong>Exemplo:</strong></p>
+      <pre style="font-size:11px; margin:8px 0;">Usuário: "Qual o clima amanhã?"
+LLM: "Não tenho acesso a dados em tempo real."</pre>
+      <p style="font-size:12px; color:var(--text-dim); margin-top:8px;">Limitado ao conhecimento de treinamento.</p>
+    </div>
+    <div class="compare-box good">
+      <h5>🤖 Agent</h5>
+      <p style="font-size:13px;"><strong>Fluxo:</strong> Observar → Pensar → Agir → Observar → Repetir</p>
+      <p style="font-size:13px;"><strong>Exemplo:</strong></p>
+      <pre style="font-size:11px; margin:8px 0;">Usuário: "Qual o clima amanhã?"
+Agent: [Busca API de clima] → "Amanhã: 25°C, sol."</pre>
+      <p style="font-size:12px; color:var(--success); margin-top:8px;">Acessa dados em tempo real via ferramentas.</p>
+    </div>
+  </div>
+
+  <h3>As 3 capacidades de um Agent</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">👁️</div>
+      <h4>Percepção</h4>
+      <p>Observa o ambiente: input do usuário, resultados de ações anteriores, estado do sistema.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🧠</div>
+      <h4>Raciocínio</h4>
+      <p>Pensa no que fazer: planeja próximos passos, decide quais ferramentas usar, avalia resultados.</p>
+    </div>
+    <div class="card">
+      <div class="icon">⚡</div>
+      <h4>Ação</h4>
+      <p>Executa tarefas: chama APIs, executa código, busca informações, modifica dados.</p>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 Conexão com RAG:</strong> um Agent é como um RAG com superpoderes. Em vez de buscar uma vez e responder, o agente pode fazer múltiplas buscas, chamar APIs, executar código e decidir sozinho quando tem informação suficiente.
+  </div>
+</section>
+
+<!-- MÓDULO 2: FUNCTION CALLING -->
+<section class="module" id="m2">
+  <h2><span class="num">2</span> Function Calling — LLMs executando código</h2>
+  <p class="subtitle">Como fazer o modelo chamar funções Python, APIs e ferramentas externas.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">🔧</span>Function calling é como dar ao LLM um <strong>kit de ferramentas</strong>. Ele não executa o código diretamente — ele diz "quero usar a ferramenta X com os parâmetros Y", e seu sistema executa e devolve o resultado.</div>
+    <div class="explanation">
+      O LLM não tem acesso direto à internet, banco de dados ou sistema de arquivos. Mas ele pode gerar uma "solicitação" dizendo qual função chamar e com quais argumentos. Seu código intercepta essa solicitação, executa a função e devolve o resultado ao modelo.
+    </div>
+  </div>
+
+  <h3>🎮 Simulador: Agent decidindo qual ferramenta usar</h3>
+  <p style="font-size:13px; color:var(--text-dim); margin-bottom:14px;">Clique em cada etapa para ver o raciocínio do agente.</p>
+
+  <div class="agent-flow" id="agentFlow">
+    <div class="flow-step active" onclick="activateStep(0)">
+      <div class="step-icon">❓</div>
+      <div class="step-content">
+        <div class="step-title">Pergunta do Usuário</div>
+        <div class="step-desc">"Qual o clima em Porto Alegre e o status do ticket #4521?"</div>
+      </div>
+    </div>
+    <div class="flow-step" onclick="activateStep(1)">
+      <div class="step-icon">🧠</div>
+      <div class="step-content">
+        <div class="step-title">Thought (Pensamento)</div>
+        <div class="step-desc">"Preciso buscar duas informações independentes. Vou chamar duas ferramentas em paralelo."</div>
+      </div>
+    </div>
+    <div class="flow-step" onclick="activateStep(2)">
+      <div class="step-icon">⚡</div>
+      <div class="step-content">
+        <div class="step-title">Action 1: buscar_clima</div>
+        <div class="step-desc">buscar_clima(cidade="Porto Alegre")</div>
+      </div>
+    </div>
+    <div class="flow-step" onclick="activateStep(3)">
+      <div class="step-icon">⚡</div>
+      <div class="step-content">
+        <div class="step-title">Action 2: buscar_ticket</div>
+        <div class="step-desc">buscar_ticket(ticket_id="4521")</div>
+      </div>
+    </div>
+    <div class="flow-step" onclick="activateStep(4)">
+      <div class="step-icon">👁️</div>
+      <div class="step-content">
+        <div class="step-title">Observation 1</div>
+        <div class="step-desc">{cidade: "Porto Alegre", temp: "25°C", condicao: "sol"}</div>
+      </div>
+    </div>
+    <div class="flow-step" onclick="activateStep(5)">
+      <div class="step-icon">👁️</div>
+      <div class="step-content">
+        <div class="step-title">Observation 2</div>
+        <div class="step-desc">{id: "4521", status: "resolvido", solucao: "timeout aumentado"}</div>
+      </div>
+    </div>
+    <div class="flow-step" onclick="activateStep(6)">
+      <div class="step-icon">✅</div>
+      <div class="step-content">
+        <div class="step-title">Resposta Final</div>
+        <div class="step-desc">"Em Porto Alegre: 25°C, sol. Ticket #4521: resolvido (timeout aumentado)."</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Exemplo: Function Calling com Ollama</h3>
+  <pre><span class="kw">import</span> ollama
+<span class="kw">import</span> json
+
+<span class="com"># Define as ferramentas disponíveis</span>
+tools = [
+    {
+        <span class="str">'type'</span>: <span class="str">'function'</span>,
+        <span class="str">'function'</span>: {
+            <span class="str">'name'</span>: <span class="str">'buscar_clima'</span>,
+            <span class="str">'description'</span>: <span class="str">'Busca a previsão do tempo para uma cidade'</span>,
+            <span class="str">'parameters'</span>: {
+                <span class="str">'type'</span>: <span class="str">'object'</span>,
+                <span class="str">'properties'</span>: {
+                    <span class="str">'cidade'</span>: {
+                        <span class="str">'type'</span>: <span class="str">'string'</span>,
+                        <span class="str">'description'</span>: <span class="str">'Nome da cidade'</span>
+                    }
+                },
+                <span class="str">'required'</span>: [<span class="str">'cidade'</span>]
+            }
+        }
+    },
+    {
+        <span class="str">'type'</span>: <span class="str">'function'</span>,
+        <span class="str">'function'</span>: {
+            <span class="str">'name'</span>: <span class="str">'buscar_ticket'</span>,
+            <span class="str">'description'</span>: <span class="str">'Busca informações de um ticket de suporte'</span>,
+            <span class="str">'parameters'</span>: {
+                <span class="str">'type'</span>: <span class="str">'object'</span>,
+                <span class="str">'properties'</span>: {
+                    <span class="str">'ticket_id'</span>: {
+                        <span class="str">'type'</span>: <span class="str">'string'</span>,
+                        <span class="str">'description'</span>: <span class="str">'ID do ticket'</span>
+                    }
+                },
+                <span class="str">'required'</span>: [<span class="str">'ticket_id'</span>]
+            }
+        }
+    }
+]
+
+<span class="com"># Funções reais que serão executadas</span>
+<span class="kw">def</span> <span class="fn">buscar_clima</span>(cidade):
+    <span class="com"># Aqui você chamaria uma API real de clima</span>
+    <span class="kw">return</span> {<span class="str">"cidade"</span>: cidade, <span class="str">"temp"</span>: <span class="str">"25°C"</span>, <span class="str">"condicao"</span>: <span class="str">"sol"</span>}
+
+<span class="kw">def</span> <span class="fn">buscar_ticket</span>(ticket_id):
+    <span class="com"># Aqui você buscaria no banco de dados</span>
+    <span class="kw">return</span> {<span class="str">"id"</span>: ticket_id, <span class="str">"status"</span>: <span class="str">"resolvido"</span>, <span class="str">"solucao"</span>: <span class="str">"timeout aumentado"</span>}
+
+<span class="com"># Usuário faz pergunta</span>
+mensagem = <span class="str">"Qual o clima em Porto Alegre e o status do ticket #4521?"</span>
+
+<span class="com"># Chama LLM com ferramentas</span>
+response = ollama.<span class="fn">chat</span>(
+    model=<span class="str">'llama3.1:8b'</span>,
+    messages=[{<span class="str">'role'</span>: <span class="str">'user'</span>, <span class="str">'content'</span>: mensagem}],
+    tools=tools
+)
+
+<span class="com"># LLM decide quais ferramentas chamar</span>
+<span class="kw">if</span> response.message.tool_calls:
+    <span class="kw">for</span> tool_call <span class="kw">in</span> response.message.tool_calls:
+        <span class="kw">if</span> tool_call.function.name == <span class="str">'buscar_clima'</span>:
+            args = json.<span class="fn">loads</span>(tool_call.function.arguments)
+            resultado = <span class="fn">buscar_clima</span>(args[<span class="str">'cidade'</span>])
+            <span class="fn">print</span>(<span class="str">f"Clima: {resultado}"</span>)
+        <span class="kw">elif</span> tool_call.function.name == <span class="str">'buscar_ticket'</span>:
+            args = json.<span class="fn">loads</span>(tool_call.function.arguments)
+            resultado = <span class="fn">buscar_ticket</span>(args[<span class="str">'ticket_id'</span>])
+            <span class="fn">print</span>(<span class="str">f"Ticket: {resultado}"</span>)</pre>
+
+  <h3>Ferramentas comuns para Agents</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">🔍</div>
+      <h4>Busca Web</h4>
+      <p>SerpAPI, DuckDuckGo, Bing. Para informações em tempo real.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🗄️</div>
+      <h4>Banco de Dados</h4>
+      <p>SQL queries, Vector DB. Para dados internos.</p>
+    </div>
+    <div class="card">
+      <div class="icon">💻</div>
+      <h4>Execução de Código</h4>
+      <p>Python REPL, shell. Para cálculos e processamento.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📧</div>
+      <h4>APIs Externas</h4>
+      <p>Email, calendários, CRMs. Para integração com sistemas.</p>
+    </div>
+  </div>
+
+  <div class="tip-box warn">
+    <strong>⚠️ Segurança:</strong> function calling dá poder ao LLM. Sempre valide os argumentos, use sandbox para execução de código, e nunca dê acesso a funções destrutivas sem confirmação humana.
+  </div>
+</section>
+
+<!-- MÓDULO 3: REACT -->
+<section class="module" id="m3">
+  <h2><span class="num">3</span> ReAct — Raciocinar + Agir</h2>
+  <p class="subtitle">O loop de decisão que faz agents pensarem antes de agir.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">🎭</span>ReAct é como um <strong>detetive resolvendo um caso</strong>. Ele observa as pistas (Observation), pensa no que fazer (Thought), age (Action), vê o resultado (Observation) e repete até resolver o caso.</div>
+    <div class="explanation">
+      ReAct (Reasoning + Acting) é um padrão onde o modelo alterna entre raciocinar sobre o problema e executar ações. É a base da maioria dos agents modernos. O modelo não age cegamente — ele pensa, age, observa e ajusta.
+    </div>
+  </div>
+
+  <h3>O loop ReAct</h3>
+  <div class="react-loop">
+    <div class="react-step thought">
+      <div class="react-icon">🧠</div>
+      <div class="react-content">
+        <div class="react-label">Thought 1</div>
+        <div class="react-text">"Preciso buscar as NFs de junho primeiro. Vou chamar a função buscar_nfs."</div>
+      </div>
+    </div>
+    <div class="react-step action">
+      <div class="react-icon">⚡</div>
+      <div class="react-content">
+        <div class="react-label">Action 1</div>
+        <div class="react-text">buscar_nfs(mes="junho", ano=2025)</div>
+      </div>
+    </div>
+    <div class="react-step observation">
+      <div class="react-icon">👁️</div>
+      <div class="react-content">
+        <div class="react-label">Observation 1</div>
+        <div class="react-text">Encontradas 3 NFs: 12345 (R$48.500), 12346 (R$12.300), 12347 (R$8.200)</div>
+      </div>
+    </div>
+    <div class="react-step thought">
+      <div class="react-icon">🧠</div>
+      <div class="react-content">
+        <div class="react-label">Thought 2</div>
+        <div class="react-text">"Agora preciso somar os valores. Vou chamar calcular_soma."</div>
+      </div>
+    </div>
+    <div class="react-step action">
+      <div class="react-icon">⚡</div>
+      <div class="react-content">
+        <div class="react-label">Action 2</div>
+        <div class="react-text">calcular_soma([48500, 12300, 8200])</div>
+      </div>
+    </div>
+    <div class="react-step observation">
+      <div class="react-icon">👁️</div>
+      <div class="react-content">
+        <div class="react-label">Observation 2</div>
+        <div class="react-text">Resultado: 69.000</div>
+      </div>
+    </div>
+    <div class="react-step answer">
+      <div class="react-icon">✅</div>
+      <div class="react-content">
+        <div class="react-label">Resposta Final</div>
+        <div class="react-text">"O valor total das notas fiscais de junho é R$ 69.000,00."</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Exemplo de prompt ReAct</h3>
+  <pre><span class="com"># Prompt estruturado para ReAct</span>
+REACT_PROMPT = <span class="str">"""Você é um assistente que resolve tarefas passo a passo.
+
+Para cada passo, você deve:
+1. PENSAR sobre o que fazer a seguir
+2. AGIR chamando uma ferramenta (se necessário)
+3. OBSERVAR o resultado da ação
+4. REPETIR até ter informação suficiente para responder
+
+Ferramentas disponíveis:
+- buscar_nfs(mes, ano): busca notas fiscais
+- calcular_soma(valores): soma uma lista de números
+- buscar_ticket(ticket_id): busca informações de um ticket
+
+Tarefa: {tarefa}
+
+PENSAMENTO 1:"""</span>
+
+<span class="com"># LLM gera raciocínio estruturado</span>
+<span class="com"># PENSAMENTO 1: Preciso buscar as NFs de junho primeiro.</span>
+<span class="com"># AÇÃO 1: buscar_nfs(mes="junho", ano=2025)</span>
+<span class="com"># OBSERVAÇÃO 1: [lista de NFs]</span>
+<span class="com"># PENSAMENTO 2: Agora preciso somar os valores.</span>
+<span class="com"># AÇÃO 2: calcular_soma([48500, 12300, 8200])</span>
+<span class="com"># OBSERVAÇÃO 2: 69000</span>
+<span class="com"># RESPOSTA FINAL: O valor total é R$ 69.000,00.</span></pre>
+
+  <div class="tip-box">
+    <strong>💡 Vantagem do ReAct:</strong> o raciocínio é explícito e rastreável. Você pode ver exatamente por que o agente tomou cada decisão. Isso é crucial para debug e confiança.
+  </div>
+</section>
+
+<!-- MÓDULO 4: MULTI-AGENT -->
+<section class="module" id="m4">
+  <h2><span class="num">4</span> Multi-Agent Systems</h2>
+  <p class="subtitle">Vários agents colaborando para resolver problemas complexos.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">👥</span>Multi-agent é como uma <strong>equipe de especialistas</strong>. Um agent é o gerente de projeto, outro é o desenvolvedor, outro é o tester, outro é o documentador. Cada um tem sua especialidade e eles colaboram.</div>
+    <div class="explanation">
+      Em vez de um agent fazendo tudo, você tem múltiplos agents especializados que trabalham juntos. Um agent pode ser especialista em busca de documentos, outro em análise de dados, outro em geração de código. Eles se comunicam e delegam tarefas.
+    </div>
+  </div>
+
+  <h3>🎮 Visualização: Equipe de Agents</h3>
+  <p style="font-size:13px; color:var(--text-dim); margin-bottom:14px;">Clique em cada agent para ver sua especialidade.</p>
+
+  <div class="multi-agent-viz" id="multiAgentViz">
+    <div class="agent-node" style="left: 40%; top: 10%;" onclick="showAgent(0)">
+      <div class="agent-icon">👔</div>
+      <div class="agent-name">Gerente</div>
+      <div class="agent-role">Coordena tarefas</div>
+    </div>
+    <div class="agent-node" style="left: 10%; top: 50%;" onclick="showAgent(1)">
+      <div class="agent-icon">🔍</div>
+      <div class="agent-name">Pesquisador</div>
+      <div class="agent-role">Busca documentos</div>
+    </div>
+    <div class="agent-node" style="left: 40%; top: 50%;" onclick="showAgent(2)">
+      <div class="agent-icon">📊</div>
+      <div class="agent-name">Analista</div>
+      <div class="agent-role">Analisa dados</div>
+    </div>
+    <div class="agent-node" style="left: 70%; top: 50%;" onclick="showAgent(3)">
+      <div class="agent-icon">✍️</div>
+      <div class="agent-name">Redator</div>
+      <div class="agent-role">Escreve relatórios</div>
+    </div>
+  </div>
+
+  <div id="agentInfo" style="margin-top:14px; padding:12px; background:var(--bg-3); border-radius:8px; font-size:13px;">
+    <strong>Clique em um agent:</strong> <span style="color:var(--text-dim);">veja sua especialidade e função na equipe</span>
+  </div>
+
+  <h3>Frameworks populares</h3>
+  <table>
+    <tr>
+      <th>Framework</th>
+      <th>Abordagem</th>
+      <th>Uso ideal</th>
+    </tr>
+    <tr>
+      <td><strong>AutoGen (Microsoft)</strong></td>
+      <td>Agents conversam entre si</td>
+      <td>Colaboração complexa, debate</td>
+    </tr>
+    <tr>
+      <td><strong>CrewAI</strong></td>
+      <td>Agents com papéis definidos</td>
+      <td>Fluxos de trabalho estruturados</td>
+    </tr>
+    <tr>
+      <td><strong>LangGraph</strong></td>
+      <td>Grafo de estados e transições</td>
+      <td>Fluxos complexos com condições</td>
+    </tr>
+    <tr>
+      <td><strong>MetaGPT</strong></td>
+      <td>Simulação de empresa de software</td>
+      <td>Desenvolvimento de software</td>
+    </tr>
+  </table>
+
+  <h3>Exemplo: CrewAI para análise de documentos</h3>
+  <pre><span class="kw">from</span> crewai <span class="kw">import</span> Agent, Task, Crew
+
+<span class="com"># Define agents especializados</span>
+pesquisador = <span class="fn">Agent</span>(
+    role=<span class="str">"Pesquisador de Documentos"</span>,
+    goal=<span class="str">"Encontrar informações relevantes nos documentos"</span>,
+    backstory=<span class="str">"Especialista em buscar e extrair informações de documentos"</span>,
+    tools=[buscar_documento, extrair_texto],
+    verbose=<span class="kw">True</span>
+)
+
+analista = <span class="fn">Agent</span>(
+    role=<span class="str">"Analista de Dados"</span>,
+    goal=<span class="str">"Analisar as informações encontradas e identificar padrões"</span>,
+    backstory=<span class="str">"Especialista em análise de dados e identificação de tendências"</span>,
+    tools=[analisar_dados, criar_grafico],
+    verbose=<span class="kw">True</span>
+)
+
+redator = <span class="fn">Agent</span>(
+    role=<span class="str">"Redator de Relatórios"</span>,
+    goal=<span class="str">"Criar relatórios claros e bem estruturados"</span>,
+    backstory=<span class="str">"Especialista em comunicação técnica e redação de relatórios"</span>,
+    tools=[escrever_relatorio, formatar_documento],
+    verbose=<span class="kw">True</span>
+)
+
+<span class="com"># Define tarefas</span>
+tarefa_pesquisa = <span class="fn">Task</span>(
+    description=<span class="str">"Buscar todas as notas fiscais de equipamentos de rede em 2025"</span>,
+    agent=pesquisador,
+    expected_output=<span class="str">"Lista de NFs com valores e datas"</span>
+)
+
+tarefa_analise = <span class="fn">Task</span>(
+    description=<span class="str">"Analisar os gastos com equipamentos de rede e identificar tendências"</span>,
+    agent=analista,
+    expected_output=<span class="str">"Análise de gastos com gráficos e insights"</span>
+)
+
+tarefa_relatorio = <span class="fn">Task</span>(
+    description=<span class="str">"Criar um relatório executivo sobre os gastos com equipamentos de rede"</span>,
+    agent=redator,
+    expected_output=<span class="str">"Relatório PDF com análise e recomendações"</span>
+)
+
+<span class="com"># Cria crew e executa</span>
+crew = <span class="fn">Crew</span>(
+    agents=[pesquisador, analista, redator],
+    tasks=[tarefa_pesquisa, tarefa_analise, tarefa_relatorio],
+    verbose=<span class="kw">True</span>
+)
+
+resultado = crew.<span class="fn">kickoff</span>()
+<span class="fn">print</span>(resultado)</pre>
+
+  <div class="tip-box">
+    <strong>💡 Quando usar multi-agent:</strong> problemas complexos que exigem múltiplas especialidades, fluxos de trabalho com múltiplas etapas, ou quando você quer simular uma equipe humana.
+  </div>
+</section>
+
+<!-- MÓDULO 5: AGENTIC RAG -->
+<section class="module" id="m5">
+  <h2><span class="num">5</span> Agentic RAG</h2>
+  <p class="subtitle">O agent decide quando buscar, o que buscar e se precisa buscar mais.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">🕵️</span>Agentic RAG é como um <strong>detetive que não para na primeira pista</strong>. Ele busca, vê se a informação é suficiente, se não for, busca de novo com termos diferentes, consulta múltiplas fontes, até ter certeza da resposta.</div>
+    <div class="explanation">
+      No RAG tradicional, você busca uma vez e responde. No Agentic RAG, o agent decide: "essa busca retornou informação suficiente? Preciso buscar mais? Devo reformular a pergunta? Preciso consultar outra fonte?" É RAG com raciocínio.
+    </div>
+  </div>
+
+  <h3>RAG tradicional vs Agentic RAG</h3>
+  <div class="compare">
+    <div class="compare-box neutral">
+      <h5>🔍 RAG Tradicional</h5>
+      <p style="font-size:13px;"><strong>Fluxo:</strong></p>
+      <ol style="font-size:13px; margin-left:20px;">
+        <li>Busca chunks (uma vez)</li>
+        <li>Passa ao LLM</li>
+        <li>LLM responde</li>
+      </ol>
+      <p style="font-size:12px; color:var(--text-dim); margin-top:8px;">❌ Se a busca falhar, resposta ruim.</p>
+    </div>
+    <div class="compare-box good">
+      <h5>🕵️ Agentic RAG</h5>
+      <p style="font-size:13px;"><strong>Fluxo:</strong></p>
+      <ol style="font-size:13px; margin-left:20px;">
+        <li>Agent pensa na estratégia de busca</li>
+        <li>Busca chunks</li>
+        <li>Avalia se informação é suficiente</li>
+        <li>Se não, reformula e busca de novo</li>
+        <li>Repete até ter informação suficiente</li>
+        <li>Responde</li>
+      </ol>
+      <p style="font-size:12px; color:var(--success); margin-top:8px;">✅ Adaptativo, robusto, iterativo.</p>
+    </div>
+  </div>
+
+  <h3>Exemplo: Agent decidindo quando buscar mais</h3>
+  <pre><span class="com"># Agentic RAG com LangGraph</span>
+<span class="kw">from</span> langgraph.graph <span class="kw">import</span> StateGraph, END
+<span class="kw">from</span> typing <span class="kw">import</span> TypedDict
+
+<span class="kw">class</span> <span class="fn">AgentState</span>(TypedDict):
+    question: <span class="fn">str</span>
+    context: <span class="fn">str</span>
+    iterations: <span class="fn">int</span>
+    answer: <span class="fn">str</span>
+
+<span class="kw">def</span> <span class="fn">decide_search_strategy</span>(state: AgentState):
+    <span class="com"># Agent pensa em como buscar</span>
+    <span class="kw">return</span> {
+        <span class="str">"search_query"</span>: <span class="fn">reformulate_query</span>(state[<span class="str">"question"</span>])
+    }
+
+<span class="kw">def</span> <span class="fn">search_documents</span>(state: AgentState):
+    <span class="com"># Busca chunks</span>
+    chunks = vector_db.<span class="fn">search</span>(state[<span class="str">"search_query"</span>], top_k=<span class="num">5</span>)
+    <span class="kw">return</span> {<span class="str">"context"</span>: <span class="fn">format_context</span>(chunks)}
+
+<span class="kw">def</span> <span class="fn">evaluate_sufficiency</span>(state: AgentState):
+    <span class="com"># Agent avalia se informação é suficiente</span>
+    evaluation = llm.<span class="fn">invoke</span>(<span class="str">f"""
+    Pergunta: {state['question']}
+    Contexto: {state['context']}
+    
+    A informação no contexto é suficiente para responder a pergunta?
+    Responda SIM ou NÃO.
+    """</span>)
+    
+    <span class="kw">if</span> <span class="str">"SIM"</span> <span class="kw">in</span> evaluation:
+        <span class="kw">return</span> {<span class="str">"sufficient"</span>: <span class="kw">True</span>}
+    <span class="kw">else</span>:
+        <span class="kw">return</span> {<span class="str">"sufficient"</span>: <span class="kw">False</span>, <span class="str">"iterations"</span>: state[<span class="str">"iterations"</span>] + <span class="num">1</span>}
+
+<span class="kw">def</span> <span class="fn">generate_answer</span>(state: AgentState):
+    <span class="com"># Gera resposta final</span>
+    answer = llm.<span class="fn">invoke</span>(<span class="str">f"""
+    Com base no contexto, responda a pergunta.
+    Pergunta: {state['question']}
+    Contexto: {state['context']}
+    """</span>)
+    <span class="kw">return</span> {<span class="str">"answer"</span>: answer}
+
+<span class="com"># Constrói grafo</span>
+workflow = <span class="fn">StateGraph</span>(AgentState)
+workflow.<span class="fn">add_node</span>(<span class="str">"decide"</span>, decide_search_strategy)
+workflow.<span class="fn">add_node</span>(<span class="str">"search"</span>, search_documents)
+workflow.<span class="fn">add_node</span>(<span class="str">"evaluate"</span>, evaluate_sufficiency)
+workflow.<span class="fn">add_node</span>(<span class="str">"answer"</span>, generate_answer)
+
+workflow.<span class="fn">add_edge</span>(<span class="str">"decide"</span>, <span class="str">"search"</span>)
+workflow.<span class="fn">add_edge</span>(<span class="str">"search"</span>, <span class="str">"evaluate"</span>)
+
+<span class="com"># Condicional: se suficiente, responde; senão, busca de novo</span>
+workflow.<span class="fn">add_conditional_edges</span>(
+    <span class="str">"evaluate"</span>,
+    <span class="kw">lambda</span> x: <span class="str">"answer"</span> <span class="kw">if</span> x[<span class="str">"sufficient"</span>] <span class="kw">or</span> x[<span class="str">"iterations"</span>] >= <span class="num">3</span> <span class="kw">else</span> <span class="str">"decide"</span>
+)
+
+workflow.<span class="fn">set_entry_point</span>(<span class="str">"decide"</span>)
+app = workflow.<span class="fn">compile</span>()
+
+<span class="com"># Executa</span>
+result = app.<span class="fn">invoke</span>({
+    <span class="str">"question"</span>: <span class="str">"Qual o timeout do endpoint /v2/sync?"</span>,
+    <span class="str">"context"</span>: <span class="str">""</span>,
+    <span class="str">"iterations"</span>: <span class="num">0</span>,
+    <span class="str">"answer"</span>: <span class="str">""</span>
+})
+
+<span class="fn">print</span>(result[<span class="str">"answer"</span>])</pre>
+
+  <h3>Vantagens do Agentic RAG</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">🔄</div>
+      <h4>Iterativo</h4>
+      <p>Pode buscar múltiplas vezes com estratégias diferentes.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎯</div>
+      <h4>Adaptativo</h4>
+      <p>Reformula a busca se não encontrar informação relevante.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🧠</div>
+      <h4>Raciocínio explícito</h4>
+      <p>Você vê por que o agent tomou cada decisão.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🛡️</div>
+      <h4>Robusto</h4>
+      <p>Lida melhor com perguntas complexas e ambíguas.</p>
+    </div>
+  </div>
+
+  <div class="tip-box warn">
+    <strong>⚠️ Custo:</strong> Agentic RAG pode fazer múltiplas buscas e chamadas ao LLM. Monitore o uso de tokens e defina limites de iterações para evitar custos explosivos.
+  </div>
+</section>
+
+<!-- MÓDULO 6: CASOS DE USO -->
+<section class="module" id="m6">
+  <h2><span class="num">6</span> Casos de uso práticos</h2>
+  <p class="subtitle">Onde agents brilham — e onde não fazem sentido.</p>
+
+  <h3>Quando usar Agents</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">🔍</div>
+      <h4>Pesquisa complexa</h4>
+      <p>"Compare os preços dos últimos 5 fornecedores de servidores" — requer múltiplas buscas e análise.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📊</div>
+      <h4>Análise de dados</h4>
+      <p>"Crie um relatório de gastos por departamento com gráficos" — requer busca, cálculo e formatação.</p>
+    </div>
+    <div class="card">
+      <div class="icon">💻</div>
+      <h4>Automação de tarefas</h4>
+      <p>"Agende uma reunião com o time de desenvolvimento amanhã às 14h" — requer acesso a calendários.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎯</div>
+      <h4>Tomada de decisão</h4>
+      <p>"Recomende o melhor fornecedor baseado em preço, prazo e qualidade" — requer análise multicritério.</p>
+    </div>
+  </div>
+
+  <h3>Quando NÃO usar Agents</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">❌</div>
+      <h4>Tarefas simples</h4>
+      <p>"Qual o timeout do endpoint?" — RAG simples resolve, agent só gasta mais tokens.</p>
+    </div>
+    <div class="card">
+      <div class="icon">❌</div>
+      <h4>Latência crítica</h4>
+      <p>Agents fazem múltiplas chamadas. Se você precisa de resposta em &lt;1s, use RAG direto.</p>
+    </div>
+    <div class="card">
+      <div class="icon">❌</div>
+      <h4>Custo restrito</h4>
+      <p>Cada iteração do agent consome tokens. Se o orçamento é limitado, otimize primeiro.</p>
+    </div>
+    <div class="card">
+      <div class="icon">❌</div>
+      <h4>Sem ferramentas disponíveis</h4>
+      <p>Se você não tem APIs, bancos de dados ou sistemas para integrar, agent não adiciona valor.</p>
+    </div>
+  </div>
+
+  <h3>Exemplo: Agent para suporte técnico da Nimbus Cloud</h3>
+  <pre><span class="com"># Agent que resolve tickets de suporte</span>
+<span class="kw">class</span> <span class="fn">SupportAgent</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self):
+        self.tools = {
+            <span class="str">"buscar_ticket"</span>: self.buscar_ticket,
+            <span class="str">"buscar_documentacao"</span>: self.buscar_documentacao,
+            <span class="str">"executar_comando"</span>: self.executar_comando,
+            <span class="str">"atualizar_ticket"</span>: self.atualizar_ticket
+        }
+    
+    <span class="kw">def</span> <span class="fn">resolver_ticket</span>(self, ticket_id):
+        <span class="com"># 1. Busca informações do ticket</span>
+        ticket = self.<span class="fn">buscar_ticket</span>(ticket_id)
+        
+        <span class="com"># 2. Agent pensa na estratégia</span>
+        pensamento = llm.<span class="fn">invoke</span>(<span class="str">f"""
+        Ticket: {ticket}
+        
+        Como resolver este problema?
+        1. Preciso buscar documentação?
+        2. Preciso executar algum comando?
+        3. Preciso de mais informações do usuário?
+        """</span>)
+        
+        <span class="com"># 3. Executa ações baseado no raciocínio</span>
+        <span class="kw">if</span> <span class="str">"documentação"</span> <span class="kw">in</span> pensamento:
+            docs = self.<span class="fn">buscar_documentacao</span>(ticket[<span class="str">"problema"</span>])
+            <span class="com"># ... continua raciocinando</span>
+        
+        <span class="com"># 4. Atualiza ticket com solução</span>
+        self.<span class="fn">atualizar_ticket</span>(ticket_id, solucao)
+        
+        <span class="kw">return</span> solucao</pre>
+
+  <div class="tip-box">
+    <strong>💡 Regra prática:</strong> comece com RAG simples. Só adicione agents se você realmente precisa de raciocínio iterativo, múltiplas ferramentas ou automação complexa. Agents são poderosos, mas também complexos e caros.
+  </div>
+</section>
+
+<!-- MÓDULO 7: DESAFIOS -->
+<section class="module" id="m7">
+  <h2><span class="num">7</span> Desafios e limitações</h2>
+  <p class="subtitle">O que pode dar errado — e como mitigar.</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">🔄</div>
+      <h4>Loops infinitos</h4>
+      <p>Agent pode ficar preso buscando repetidamente. <strong>Solução:</strong> limite máximo de iterações.</p>
+    </div>
+    <div class="card">
+      <div class="icon">💰</div>
+      <h4>Custo explosivo</h4>
+      <p>Cada iteração consome tokens. <strong>Solução:</strong> monitore custos, use modelos menores para raciocínio.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🐌</div>
+      <h4>Latência alta</h4>
+      <p>Múltiplas chamadas = resposta lenta. <strong>Solução:</strong> paralelize quando possível, cache resultados.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔒</div>
+      <h4>Segurança</h4>
+      <p>Agent pode executar ações destrutivas. <strong>Solução:</strong> sandbox, confirmação humana para ações críticas.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎯</div>
+      <h4>Hallucinação em ações</h4>
+      <p>Agent pode chamar ferramentas com argumentos errados. <strong>Solução:</strong> valide argumentos antes de executar.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🧩</div>
+      <h4>Complexidade de debug</h4>
+      <p>Raciocínio multi-etapa é difícil de depurar. <strong>Solução:</strong> logging detalhado, tracing (Langfuse).</p>
+    </div>
+  </div>
+
+  <h3>Melhores práticas</h3>
+  <table>
+    <tr>
+      <th>Prática</th>
+      <th>Por quê?</th>
+    </tr>
+    <tr>
+      <td><strong>Limite de iterações</strong></td>
+      <td>Evita loops infinitos e custos explosivos</td>
+    </tr>
+    <tr>
+      <td><strong>Logging detalhado</strong></td>
+      <td>Permite debug e auditoria de decisões</td>
+    </tr>
+    <tr>
+      <td><strong>Confirmação humana</strong></td>
+      <td>Para ações destrutivas ou irreversíveis</td>
+    </tr>
+    <tr>
+      <td><strong>Sandbox</strong></td>
+      <td>Isola execução de código em ambiente seguro</td>
+    </tr>
+    <tr>
+      <td><strong>Validação de argumentos</strong></td>
+      <td>Previne chamadas de API com parâmetros inválidos</td>
+    </tr>
+    <tr>
+      <td><strong>Cache de resultados</strong></td>
+      <td>Evita buscas repetidas para mesmas perguntas</td>
+    </tr>
+    <tr>
+      <td><strong>Modelos menores para raciocínio</strong></td>
+      <td>Usa LLM grande só para decisões críticas</td>
+    </tr>
+  </table>
+
+  <div class="tip-box warn">
+    <strong>⚠️ Agents são poderosos, mas perigosos:</strong> comece com casos de uso simples, monitore de perto, e sempre tenha um humano no loop para ações críticas.
+  </div>
+</section>
+
+<!-- MÓDULO 8: CONEXÃO COM RAG -->
+<section class="module" id="m8">
+  <h2><span class="num">8</span> Conexão com RAG e próximos passos</h2>
+  <p class="subtitle">Como agents evoluem o RAG — e o que vem depois.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Conexão</div>
+    <div class="analogy"><span class="emoji">🔗</span>Agents são a evolução natural do RAG. Em vez de buscar uma vez e responder, o agent pode fazer múltiplas buscas, chamar APIs, executar código e decidir sozinho quando tem informação suficiente. É RAG com raciocínio e autonomia.</div>
+  </div>
+
+  <h3>Evolução: LLM → RAG → Agent</h3>
+  <table>
+    <tr>
+      <th>Estágio</th>
+      <th>Capacidade</th>
+      <th>Exemplo</th>
+    </tr>
+    <tr>
+      <td><strong>LLM</strong></td>
+      <td>Responde com base no treinamento</td>
+      <td>"Não sei" ou alucina</td>
+    </tr>
+    <tr>
+      <td><strong>RAG</strong></td>
+      <td>Busca documentos e responde fundamentado</td>
+      <td>Busca uma vez, responde</td>
+    </tr>
+    <tr>
+      <td><strong>Agentic RAG</strong></td>
+      <td>Decide quando buscar, reformula, busca de novo</td>
+      <td>Busca iterativamente até ter informação suficiente</td>
+    </tr>
+    <tr>
+      <td><strong>Agent completo</strong></td>
+      <td>Busca, executa código, chama APIs, toma decisões</td>
+      <td>Resolve tarefas complexas end-to-end</td>
+    </tr>
+  </table>
+
+  <h3>O que vem depois?</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">🎨</div>
+      <h4>Multimodal</h4>
+      <p>Agents que entendem imagens, áudio e vídeo. Próximo módulo!</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎯</div>
+      <h4>Fine-tuning</h4>
+      <p>Adaptar o agent ao seu domínio específico.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🛠️</div>
+      <h4>MLOps</h4>
+      <p>Colocar agents em produção com monitoramento.</p>
+    </div>
+    <div class="card">
+      <div class="icon">⚖️</div>
+      <h4>Ética</h4>
+      <p>Responsabilidade em systems autônomos.</p>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 Próximo módulo:</strong> no Módulo 9, vamos explorar modelos multimodais — agents que podem ver imagens, ouvir áudio e processar vídeo. A evolução natural dos agents que vimos aqui!
+  </div>
+</section>
+
+<!-- MÓDULO 9: QUIZ -->
+<section class="module" id="quiz">
+  <h2><span class="num">🎯</span> Quiz — teste seu conhecimento</h2>
+  <p class="subtitle">Clique em uma alternativa para ver se acertou.</p>
+
+  <div class="quiz-q" data-correct="1">
+    <div class="q-text">1. O que é um Agent de IA?</div>
+    <div class="quiz-opt" data-idx="0">Um modelo de linguagem que gera texto</div>
+    <div class="quiz-opt" data-idx="1">Um sistema que observa, pensa, age e repete — com capacidade de usar ferramentas</div>
+    <div class="quiz-opt" data-idx="2">Um banco de dados vetorial</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="2">
+    <div class="q-text">2. O que é function calling?</div>
+    <div class="quiz-opt" data-idx="0">Uma técnica de fine-tuning</div>
+    <div class="quiz-opt" data-idx="1">Um tipo de embedding</div>
+    <div class="quiz-opt" data-idx="2">Mecanismo onde o LLM solicita a execução de funções externas com parâmetros específicos</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="0">
+    <div class="q-text">3. O que é ReAct?</div>
+    <div class="quiz-opt" data-idx="0">Padrão onde o modelo alterna entre raciocinar (Thought) e agir (Action), observando resultados</div>
+    <div class="quiz-opt" data-idx="1">Um framework de multi-agent</div>
+    <div class="quiz-opt" data-idx="2">Uma técnica de chunking</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="1">
+    <div class="q-text">4. Qual a principal diferença entre RAG tradicional e Agentic RAG?</div>
+    <div class="quiz-opt" data-idx="0">Agentic RAG é mais rápido</div>
+    <div class="quiz-opt" data-idx="1">Agentic RAG pode buscar iterativamente, reformular queries e avaliar se a informação é suficiente</div>
+    <div class="quiz-opt" data-idx="2">Agentic RAG usa embeddings diferentes</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="2">
+    <div class="q-text">5. O que é multi-agent system?</div>
+    <div class="quiz-opt" data-idx="0">Um modelo com múltiplas camadas</div>
+    <div class="quiz-opt" data-idx="1">Um agent que roda em múltiplas GPUs</div>
+    <div class="quiz-opt" data-idx="2">Múltiplos agents especializados colaborando para resolver problemas complexos</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="0">
+    <div class="q-text">6. Qual framework é popular para multi-agent systems?</div>
+    <div class="quiz-opt" data-idx="0">CrewAI, AutoGen, LangGraph</div>
+    <div class="quiz-opt" data-idx="1">PyTorch, TensorFlow</div>
+    <div class="quiz-opt" data-idx="2">ChromaDB, Qdrant</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="1">
+    <div class="q-text">7. Qual é um risco importante de agents autônomos?</div>
+    <div class="quiz-opt" data-idx="0">Eles são muito lentos</div>
+    <div class="quiz-opt" data-idx="1">Podem executar ações destrutivas sem confirmação humana</div>
+    <div class="quiz-opt" data-idx="2">Não conseguem usar ferramentas</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="2">
+    <div class="q-text">8. Quando você NÃO deve usar um agent?</div>
+    <div class="quiz-opt" data-idx="0">Quando precisa de raciocínio iterativo</div>
+    <div class="quiz-opt" data-idx="1">Quando precisa de múltiplas ferramentas</div>
+    <div class="quiz-opt" data-idx="2">Quando a tarefa é simples e pode ser resolvida com RAG básico</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="0">
+    <div class="q-text">9. Como mitigar loops infinitos em agents?</div>
+    <div class="quiz-opt" data-idx="0">Definir limite máximo de iterações</div>
+    <div class="quiz-opt" data-idx="1">Usar temperature alta</div>
+    <div class="quiz-opt" data-idx="2">Aumentar o context window</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="1">
+    <div class="q-text">10. Qual a evolução natural do RAG?</div>
+    <div class="quiz-opt" data-idx="0">Fine-tuning</div>
+    <div class="quiz-opt" data-idx="1">Agentic RAG → Agent completo com múltiplas ferramentas</div>
+    <div class="quiz-opt" data-idx="2">Chunking semântico</div>
+    <div class="quiz-feedback"></div>
+  </div>
+</section>
+
+<!-- PRÓXIMO MÓDULO -->
+<section class="module" id="next">
+  <h2><span class="num">→</span> O que vem a seguir?</h2>
+  <p class="subtitle">Agora que você entende agents, vamos adicionar visão, áudio e vídeo ao sistema.</p>
+
+  <div class="next-module">
+    <div class="nm-icon">🎨</div>
+    <div class="nm-content">
+      <div class="nm-label">Próximo módulo</div>
+      <div class="nm-title">Módulo 9 · Modelos Multimodais</div>
+      <div class="nm-desc">LLMs que enxergam, ouvem e falam. Vision-Language Models, OCR inteligente com LLMs, speech-to-text e RAG multimodal. Como integrar imagem, áudio e texto em um único sistema.</div>
+    </div>
+  </div>
+
+  <h3>Conceitos que vamos construir aqui</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">🖼️</div>
+      <h4>Vision Models</h4>
+      <p>LLMs que entendem imagens (GPT-4o, Claude 3, LLaVA).</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎙️</div>
+      <h4>Speech Models</h4>
+      <p>Whisper para transcrição, TTS para fala.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔍</div>
+      <h4>RAG Multimodal</h4>
+      <p>Indexar imagens, áudios e vídeos junto com texto.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎬</div>
+      <h4>Vídeo</h4>
+      <p>Análise de vídeos com modelos multimodais.</p>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 Conexão com agents:</strong> no próximo módulo, vamos ver como agents podem usar modelos multimodais para processar não só texto, mas também imagens, áudios e vídeos. É a evolução natural dos agents que vimos aqui!
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p><strong>Curso Completo de IA</strong> · Módulo 8: Agents e Tool Use · 2026</p>
+  <p style="margin-top:8px;">Fase 3: Aplicações → Módulo 7: RAG → Módulo 8: Agents → Módulo 9: Multimodal</p>
+</footer>
+
+<script>
+// ===== AGENT FLOW =====
+function activateStep(idx) {
+  const steps = document.querySelectorAll('.flow-step');
+  steps.forEach((step, i) => {
+    if (i === idx) {
+      step.classList.add('active');
+    } else {
+      step.classList.remove('active');
+    }
+  });
+}
+
+// ===== MULTI-AGENT VIZ =====
+const agents = [
+  {
+    name: 'Gerente',
+    role: 'Coordenador',
+    desc: 'Recebe a tarefa do usuário, divide em subtarefas, delega para os especialistas e consolida o resultado final.',
+    tools: ['delegar_tarefa', 'consolidar_resultados', 'validar_qualidade']
+  },
+  {
+    name: 'Pesquisador',
+    role: 'Busca documentos',
+    desc: 'Especialista em buscar informações em documentos, bases de conhecimento e fontes externas. Usa RAG e buscas web.',
+    tools: ['buscar_documento', 'buscar_web', 'extrair_texto']
+  },
+  {
+    name: 'Analista',
+    role: 'Analisa dados',
+    desc: 'Especialista em analisar dados, identificar padrões, criar gráficos e gerar insights a partir das informações coletadas.',
+    tools: ['analisar_dados', 'criar_grafico', 'calcular_estatisticas']
+  },
+  {
+    name: 'Redator',
+    role: 'Escreve relatórios',
+    desc: 'Especialista em comunicação técnica. Transforma análises em relatórios claros, bem estruturados e profissionais.',
+    tools: ['escrever_relatorio', 'formatar_documento', 'revisar_texto']
+  }
+];
+
+function showAgent(idx) {
+  const agent = agents[idx];
+  const info = document.getElementById('agentInfo');
+  info.innerHTML = `
+    <strong>${agent.name}</strong> — <span style="color:var(--accent-2);">${agent.role}</span><br>
+    <span style="color:var(--text-dim); margin:8px 0; display:block;">${agent.desc}</span>
+    <strong>Ferramentas:</strong> <span style="color:var(--text-dim);">${agent.tools.join(', ')}</span>
+  `;
+}
+
+// ===== QUIZ =====
+document.querySelectorAll('.quiz-q').forEach(q => {
+  const correct = parseInt(q.dataset.correct);
+  const feedback = q.querySelector('.quiz-feedback');
+  q.querySelectorAll('.quiz-opt').forEach(opt => {
+    opt.addEventListener('click', () => {
+      const idx = parseInt(opt.dataset.idx);
+      q.querySelectorAll('.quiz-opt').forEach(o => o.classList.remove('correct', 'wrong'));
+      if (idx === correct) {
+        opt.classList.add('correct');
+        feedback.textContent = '✅ Correto!';
+        feedback.style.color = 'var(--success)';
+      } else {
+        opt.classList.add('wrong');
+        q.querySelector(`[data-idx="${correct}"]`).classList.add('correct');
+        feedback.textContent = '❌ Não foi dessa vez. A resposta correta está destacada.';
+        feedback.style.color = 'var(--error)';
+      }
+      feedback.style.display = 'block';
+    });
+  });
+});
+</script>
+
+</body>
+</html>

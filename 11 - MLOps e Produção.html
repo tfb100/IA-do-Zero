@@ -1,0 +1,2428 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MLOps e Produção — Módulo 11 | Curso Completo de IA</title>
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --bg-2: #111827;
+    --bg-3: #1a2235;
+    --border: #2a3550;
+    --text: #e4e9f2;
+    --text-dim: #8b95a8;
+    --accent: #7c5cff;
+    --accent-2: #00d4ff;
+    --success: #10b981;
+    --warn: #f59e0b;
+    --error: #ef4444;
+    --code-bg: #0d1424;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: rgba(10, 14, 26, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100; padding: 14px 24px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  nav .logo { font-weight: 700; font-size: 18px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  nav .menu { display: flex; gap: 8px; flex-wrap: wrap; }
+  nav .menu a {
+    color: var(--text-dim); text-decoration: none; font-size: 13px;
+    padding: 6px 12px; border-radius: 6px; transition: all 0.2s;
+  }
+  nav .menu a:hover { color: var(--text); background: var(--bg-3); }
+  nav .menu .current { color: var(--accent-2); background: var(--bg-3); }
+
+  header.hero {
+    padding: 120px 24px 60px;
+    text-align: center;
+    background: radial-gradient(ellipse at top, rgba(124, 92, 255, 0.15), transparent 60%);
+    border-bottom: 1px solid var(--border);
+  }
+  header.hero .tag {
+    display: inline-block; padding: 4px 12px; background: var(--bg-3);
+    border: 1px solid var(--border); border-radius: 20px;
+    font-size: 12px; color: var(--accent-2); margin-bottom: 20px;
+  }
+  header.hero .breadcrumb {
+    font-size: 13px; color: var(--text-dim); margin-bottom: 16px;
+  }
+  header.hero .breadcrumb span { color: var(--accent); }
+  header.hero h1 {
+    font-size: clamp(32px, 5vw, 56px); font-weight: 800;
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 50%, var(--accent-2) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    margin-bottom: 16px; letter-spacing: -1px;
+  }
+  header.hero p { color: var(--text-dim); font-size: 18px; max-width: 700px; margin: 0 auto 24px; }
+  header.hero .chips { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  header.hero .chip {
+    padding: 6px 14px; background: var(--bg-2); border: 1px solid var(--border);
+    border-radius: 20px; font-size: 13px; color: var(--text-dim);
+  }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 40px 24px; }
+  section.module {
+    margin-bottom: 60px; padding: 32px;
+    background: var(--bg-2); border: 1px solid var(--border);
+    border-radius: 16px;
+  }
+  section.module h2 {
+    font-size: 28px; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  section.module h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    border-radius: 8px; font-size: 16px; font-weight: 700; color: #fff;
+  }
+  section.module .subtitle { color: var(--text-dim); margin-bottom: 24px; font-size: 15px; }
+  section.module h3 { font-size: 20px; margin: 28px 0 12px; color: var(--accent-2); }
+  section.module p { margin-bottom: 14px; color: var(--text); }
+  section.module ul { margin: 10px 0 14px 24px; }
+  section.module li { margin-bottom: 6px; color: var(--text); }
+  section.module strong { color: var(--accent-2); }
+
+  .concept-box {
+    background: linear-gradient(135deg, rgba(124, 92, 255, 0.12), rgba(0, 212, 255, 0.08));
+    border: 1px solid var(--accent);
+    border-radius: 14px;
+    padding: 22px 26px;
+    margin: 20px 0 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .concept-box::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  }
+  .concept-box .concept-label {
+    display: inline-block;
+    font-size: 11px; font-weight: 700; letter-spacing: 1px;
+    color: var(--accent-2); text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .concept-box .analogy {
+    font-size: 17px; font-weight: 600; color: var(--text);
+    margin-bottom: 10px; line-height: 1.4;
+  }
+  .concept-box .analogy .emoji { font-size: 22px; margin-right: 8px; }
+  .concept-box .explanation {
+    font-size: 14px; color: var(--text-dim); line-height: 1.6;
+  }
+
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 20px 0; }
+  .card {
+    background: var(--bg-3); border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px; transition: all 0.2s;
+  }
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .card .icon { font-size: 28px; margin-bottom: 8px; }
+  .card h4 { font-size: 16px; margin-bottom: 6px; color: var(--text); }
+  .card p { font-size: 14px; color: var(--text-dim); margin: 0; }
+
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
+  @media (max-width: 700px) { .compare { grid-template-columns: 1fr; } }
+  .compare-box {
+    padding: 16px; border-radius: 10px; border: 1px solid var(--border);
+  }
+  .compare-box.bad { background: rgba(239, 68, 68, 0.08); border-color: rgba(239, 68, 68, 0.3); }
+  .compare-box.good { background: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.3); }
+  .compare-box.neutral { background: rgba(124, 92, 255, 0.08); border-color: rgba(124, 92, 255, 0.3); }
+  .compare-box.warn { background: rgba(245, 158, 11, 0.08); border-color: rgba(245, 158, 11, 0.3); }
+  .compare-box h5 { margin-bottom: 8px; font-size: 14px; }
+  .compare-box.bad h5 { color: var(--error); }
+  .compare-box.good h5 { color: var(--success); }
+  .compare-box.neutral h5 { color: var(--accent); }
+  .compare-box.warn h5 { color: var(--warn); }
+
+  pre {
+    background: var(--code-bg); border: 1px solid var(--border);
+    border-radius: 10px; padding: 18px; overflow-x: auto;
+    font-family: 'Monaco', 'Consolas', monospace; font-size: 13px;
+    margin: 14px 0; line-height: 1.6;
+  }
+  code { font-family: 'Monaco', 'Consolas', monospace; }
+  .kw { color: #c792ea; }
+  .str { color: #c3e88d; }
+  .num { color: #f78c6c; }
+  .com { color: #546e7a; font-style: italic; }
+  .fn { color: #82aaff; }
+  .var { color: #ffcb6b; }
+
+  table {
+    width: 100%; border-collapse: collapse; margin: 14px 0;
+    background: var(--bg-3); border-radius: 10px; overflow: hidden;
+  }
+  th, td { padding: 12px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px; }
+  th { background: var(--bg); color: var(--accent-2); font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+
+  .tip-box {
+    background: rgba(124, 92, 255, 0.08); border-left: 3px solid var(--accent);
+    padding: 14px 18px; border-radius: 8px; margin: 16px 0;
+    font-size: 14px;
+  }
+  .tip-box.warn { background: rgba(245, 158, 11, 0.08); border-left-color: var(--warn); }
+  .tip-box.error { background: rgba(239, 68, 68, 0.08); border-left-color: var(--error); }
+  .tip-box strong { color: var(--accent); }
+  .tip-box.warn strong { color: var(--warn); }
+  .tip-box.error strong { color: var(--error); }
+
+  .simulator {
+    background: var(--bg-3); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px; margin: 20px 0;
+  }
+  .simulator h4 { margin-bottom: 14px; color: var(--accent-2); }
+  .slider-row { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; flex-wrap: wrap; }
+  .slider-row label { min-width: 140px; font-size: 14px; }
+  .slider-row input[type="range"] { flex: 1; accent-color: var(--accent); min-width: 150px; }
+  .slider-row select, .slider-row input[type="text"] {
+    flex: 1; padding: 10px; background: var(--bg); border: 1px solid var(--border);
+    border-radius: 6px; color: var(--text); font-size: 14px;
+  }
+  .slider-row .value {
+    min-width: 100px; text-align: right; font-family: monospace;
+    background: var(--bg); padding: 4px 10px; border-radius: 6px;
+    color: var(--accent-2); font-weight: 600;
+  }
+
+  /* DASHBOARD */
+  .dashboard {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 14px 0;
+  }
+  .dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .dashboard-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .dashboard-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .dashboard-status .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  .dashboard-status.healthy .dot { background: var(--success); }
+  .dashboard-status.healthy { color: var(--success); }
+  .dashboard-status.warning .dot { background: var(--warn); }
+  .dashboard-status.warning { color: var(--warn); }
+  .dashboard-status.critical .dot { background: var(--error); }
+  .dashboard-status.critical { color: var(--error); }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .metric-card {
+    background: var(--bg-3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    text-align: center;
+  }
+  .metric-card .metric-label {
+    font-size: 11px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .metric-card .metric-value {
+    font-size: 24px;
+    font-weight: 700;
+    font-family: monospace;
+  }
+  .metric-card .metric-trend {
+    font-size: 11px;
+    margin-top: 4px;
+  }
+  .metric-card .metric-trend.up { color: var(--success); }
+  .metric-card .metric-trend.down { color: var(--error); }
+  .metric-card .metric-trend.stable { color: var(--text-dim); }
+
+  /* TRACING TIMELINE */
+  .trace-timeline {
+    background: var(--bg-3);
+    border-radius: 10px;
+    padding: 16px;
+    margin: 14px 0;
+    max-height: 400px;
+    overflow-y: auto;
+  }
+  .trace-item {
+    display: flex;
+    gap: 12px;
+    padding: 10px;
+    background: var(--bg-2);
+    border-radius: 6px;
+    margin-bottom: 8px;
+    border-left: 3px solid var(--accent);
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .trace-item:hover {
+    background: rgba(124, 92, 255, 0.1);
+    transform: translateX(4px);
+  }
+  .trace-item .trace-icon {
+    font-size: 20px;
+    min-width: 30px;
+    text-align: center;
+  }
+  .trace-item .trace-content { flex: 1; }
+  .trace-item .trace-title {
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+  .trace-item .trace-detail {
+    font-size: 11px;
+    color: var(--text-dim);
+    font-family: monospace;
+  }
+  .trace-item .trace-time {
+    font-size: 11px;
+    color: var(--accent-2);
+    font-family: monospace;
+    min-width: 60px;
+    text-align: right;
+  }
+
+  /* DRIFT CHART */
+  .drift-chart {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 14px 0;
+    position: relative;
+    height: 280px;
+  }
+  .drift-point {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent-2);
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    transition: all 0.2s;
+    z-index: 2;
+  }
+  .drift-point:hover {
+    transform: translate(-50%, -50%) scale(1.5);
+    box-shadow: 0 0 12px var(--accent-2);
+  }
+  .drift-point.alert {
+    background: var(--error);
+    box-shadow: 0 0 12px var(--error);
+  }
+  .drift-line {
+    position: absolute;
+    height: 2px;
+    background: var(--accent-2);
+    transform-origin: left center;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .drift-threshold {
+    position: absolute;
+    left: 40px;
+    right: 20px;
+    height: 1px;
+    border-top: 2px dashed var(--warn);
+  }
+  .drift-label {
+    position: absolute;
+    font-size: 11px;
+    color: var(--text-dim);
+    font-family: monospace;
+  }
+
+  /* PIPELINE VIZ */
+  .pipeline-viz {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 14px 0;
+  }
+  .pipeline-stage {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: var(--bg-3);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    border-left: 3px solid var(--border);
+    transition: all 0.3s;
+  }
+  .pipeline-stage.active {
+    border-left-color: var(--success);
+    background: rgba(16, 185, 129, 0.1);
+  }
+  .pipeline-stage.running {
+    border-left-color: var(--accent-2);
+    background: rgba(0, 212, 255, 0.1);
+    animation: pulse 1.5s infinite;
+  }
+  .pipeline-stage.failed {
+    border-left-color: var(--error);
+    background: rgba(239, 68, 68, 0.1);
+  }
+  .pipeline-stage .stage-icon {
+    font-size: 20px;
+    min-width: 30px;
+    text-align: center;
+  }
+  .pipeline-stage .stage-content { flex: 1; }
+  .pipeline-stage .stage-title {
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+  .pipeline-stage .stage-desc {
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+  .pipeline-stage .stage-status {
+    font-size: 11px;
+    font-family: monospace;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: var(--bg-2);
+  }
+  .pipeline-stage .stage-status.success { color: var(--success); }
+  .pipeline-stage .stage-status.running { color: var(--accent-2); }
+  .pipeline-stage .stage-status.pending { color: var(--text-dim); }
+  .pipeline-stage .stage-status.failed { color: var(--error); }
+
+  /* COST CALCULATOR */
+  .cost-calc {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 14px 0;
+  }
+  .cost-row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 14px;
+    align-items: center;
+    padding: 10px;
+    background: var(--bg-3);
+    border-radius: 6px;
+    margin-bottom: 8px;
+  }
+  .cost-row .cost-label { font-size: 13px; color: var(--text); }
+  .cost-row .cost-value {
+    font-family: monospace;
+    font-size: 13px;
+    color: var(--text-dim);
+    min-width: 80px;
+    text-align: right;
+  }
+  .cost-row .cost-total {
+    font-family: monospace;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent-2);
+    min-width: 80px;
+    text-align: right;
+  }
+  .cost-summary {
+    margin-top: 16px;
+    padding: 14px;
+    background: var(--bg-3);
+    border-radius: 8px;
+    text-align: center;
+  }
+  .cost-summary .total-label {
+    font-size: 12px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .cost-summary .total-value {
+    font-size: 32px;
+    font-weight: 700;
+    font-family: monospace;
+    color: var(--accent-2);
+  }
+  .cost-summary .total-period {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+
+  /* QUIZ */
+  .quiz-q {
+    background: var(--bg-3); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px; margin-bottom: 16px;
+  }
+  .quiz-q .q-text { font-weight: 600; margin-bottom: 12px; font-size: 15px; }
+  .quiz-opt {
+    display: block; padding: 10px 14px; margin-bottom: 6px;
+    background: var(--bg-2); border: 1px solid var(--border);
+    border-radius: 8px; cursor: pointer; transition: all 0.2s;
+    font-size: 14px;
+  }
+  .quiz-opt:hover { border-color: var(--accent); }
+  .quiz-opt.correct { background: rgba(16, 185, 129, 0.15); border-color: var(--success); color: var(--success); }
+  .quiz-opt.wrong { background: rgba(239, 68, 68, 0.15); border-color: var(--error); color: var(--error); }
+  .quiz-feedback { margin-top: 10px; font-size: 13px; color: var(--text-dim); display: none; }
+
+  .next-module {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(0, 212, 255, 0.08));
+    border: 1px solid var(--success);
+    border-radius: 14px;
+    padding: 22px 26px;
+    margin: 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .next-module .nm-icon { font-size: 48px; }
+  .next-module .nm-content { flex: 1; min-width: 240px; }
+  .next-module .nm-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 1px;
+    color: var(--success); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .next-module .nm-title {
+    font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 4px;
+  }
+  .next-module .nm-desc { font-size: 14px; color: var(--text-dim); }
+
+  footer {
+    text-align: center; padding: 40px 24px;
+    border-top: 1px solid var(--border); color: var(--text-dim);
+    font-size: 13px;
+  }
+  footer strong { color: var(--accent-2); }
+
+  html { scroll-behavior: smooth; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><span style="display:inline-flex; align-items:center; gap:8px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00d4ff" /><stop offset="100%" stop-color="#7c5cff" /></linearGradient></defs><path d="M12 2L2 7l10 5 10-5-10-5z" /><path d="M2 17l10 5 10-5" /><path d="M2 12l10 5 10-5" /></svg>IA do Zero</span></div>
+  <div class="menu">
+    <a href="#">Módulo 0-9</a>
+    <a href="#">Módulo 10 · Fine-Tuning</a>
+    <a href="#" class="current">Módulo 11 · MLOps</a>
+    <a href="#">Módulo 12 · Ética</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="breadcrumb">Curso Completo de IA · <span>Fase 4: Produção</span> · Módulo 11 de 12</div>
+  <div class="tag">Módulo 11 · Guia Interativo · 2026</div>
+  <h1>MLOps e Produção</h1>
+  <p>Colocar IA no mundo real. Observabilidade, versionamento, monitoramento de drift, CI/CD para IA, custos e escalabilidade. Como manter sistemas funcionando 24/7.</p>
+  <div class="chips">
+    <span class="chip">📊 Observabilidade</span>
+    <span class="chip">🔀 Versionamento</span>
+    <span class="chip">📉 Drift Detection</span>
+    <span class="chip">🚀 CI/CD</span>
+    <span class="chip">💰 Custos</span>
+  </div>
+</header>
+
+<main>
+
+<!-- MÓDULO 1: O QUE É MLOPS -->
+<section class="module" id="m1">
+  <h2><span class="num">1</span> O que é MLOps?</h2>
+  <p class="subtitle">A ponte entre protótipo e produção — por que 87% dos projetos de IA nunca chegam lá.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">🏭</span>MLOps é como o <strong>controle de qualidade de uma fábrica</strong>. Não basta criar um produto (modelo) — você precisa garantir que ele funcione sempre, em escala, com monitoramento, manutenção e melhoria contínua.</div>
+    <div class="explanation">
+      MLOps (Machine Learning Operations) é o conjunto de práticas que coloca modelos de IA em produção de forma robusta. Envolve versionamento, monitoramento, automação de deploy, detecção de degradação e muito mais. É o que separa um projeto acadêmico de um produto real.
+    </div>
+  </div>
+
+  <h3>Por que projetos de IA falham em produção?</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">📉</div>
+      <h4>Modelo degrada</h4>
+      <p>Dados mudam com o tempo, modelo fica obsoleto. Sem monitoramento, você não percebe.</p>
+    </div>
+    <div class="card">
+      <div class="icon">💸</div>
+      <h4>Custos explosivos</h4>
+      <p>LLMs cobram por token. Sem otimização, a conta chega inesperada.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🐛</div>
+      <h4>Bugs silenciosos</h4>
+      <p>Modelo responde errado, mas ninguém percebe sem métricas claras.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔄</div>
+      <h4>Deploy manual</h4>
+      <p>Atualizar modelo vira um processo lento e arriscado, feito manualmente.</p>
+    </div>
+  </div>
+
+  <h3>Os 6 pilares do MLOps</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">📊</div>
+      <h4>1. Observabilidade</h4>
+      <p>Rastrear cada etapa do pipeline: input, chunks, prompt, output, latência, tokens.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔀</div>
+      <h4>2. Versionamento</h4>
+      <p>Versionar modelos, datasets, prompts e código. Saber exatamente o que está em produção.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📉</div>
+      <h4>3. Monitoramento</h4>
+      <p>Detectar drift (degradação) automaticamente. Alertas antes que usuários percebam.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🚀</div>
+      <h4>4. CI/CD</h4>
+      <p>Automatizar testes e deploy. Novo modelo vai para produção com um commit.</p>
+    </div>
+    <div class="card">
+      <div class="icon">💰</div>
+      <h4>5. Otimização de custos</h4>
+      <p>Cache, modelos menores, quantização. Reduzir custos sem perder qualidade.</p>
+    </div>
+    <div class="card">
+      <div class="icon">⚖️</div>
+      <h4>6. Avaliação contínua</h4>
+      <p>Testar modelo regularmente com golden dataset. Garantir que qualidade se mantém.</p>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 Regra de ouro:</strong> se você não pode monitorar, não pode melhorar. Se não pode versionar, não pode rollback. Se não pode automatizar, não escala. MLOps resolve esses 3 problemas.
+  </div>
+</section>
+
+<!-- MÓDULO 2: OBSERVABILIDADE -->
+<section class="module" id="m2">
+  <h2><span class="num">2</span> Observabilidade — rastreando tudo</h2>
+  <p class="subtitle">Se você não pode ver, não pode debugar. Logging detalhado de cada etapa do pipeline.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">📹</span>Observabilidade é como ter <strong>câmeras de segurança em cada etapa da fábrica</strong>. Se algo deu errado, você volta o vídeo e vê exatamente onde, quando e por quê.</div>
+    <div class="explanation">
+      Em sistemas de IA, cada requisição passa por múltiplas etapas: embedding, busca vetorial, reranking, montagem de prompt, geração pelo LLM. Sem observabilidade, quando algo falha, você não sabe onde. Com tracing, você vê cada etapa com timings, inputs e outputs.
+    </div>
+  </div>
+
+  <h3>🎮 Dashboard de observabilidade em tempo real</h3>
+  <p style="font-size:13px; color:var(--text-dim); margin-bottom:14px;">Veja métricas do sistema RAG da Nimbus Cloud sendo atualizadas em tempo real.</p>
+
+  <div class="dashboard">
+    <div class="dashboard-header">
+      <div class="dashboard-title">🔍 Nimbus RAG — Production Dashboard</div>
+      <div class="dashboard-status healthy" id="dashStatus"><div class="dot"></div> Healthy</div>
+    </div>
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-label">Requests/min</div>
+        <div class="metric-value" style="color:var(--accent-2);" id="rpm">42</div>
+        <div class="metric-trend up">↑ 12% vs ontem</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Latência média</div>
+        <div class="metric-value" style="color:var(--success);" id="latency">1.8s</div>
+        <div class="metric-trend stable">→ estável</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Faithfulness</div>
+        <div class="metric-value" style="color:var(--success);" id="faith">0.92</div>
+        <div class="metric-trend up">↑ 0.03</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Tokens/dia</div>
+        <div class="metric-value" style="color:var(--warn);" id="tokens">124K</div>
+        <div class="metric-trend down">↓ 8% (cache)</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Custo/dia</div>
+        <div class="metric-value" style="color:var(--accent);" id="cost">$47</div>
+        <div class="metric-trend down">↓ 15%</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Cache hit rate</div>
+        <div class="metric-value" style="color:var(--success);" id="cache">34%</div>
+        <div class="metric-trend up">↑ 5%</div>
+      </div>
+    </div>
+
+    <h4 style="color:var(--accent-2); margin-bottom:10px; font-size:14px;">📍 Últimas requisições (tracing)</h4>
+    <div class="trace-timeline" id="traceTimeline">
+      <!-- Renderizado via JS -->
+    </div>
+  </div>
+
+  <h3>Ferramentas de observabilidade</h3>
+  <table>
+    <tr>
+      <th>Ferramenta</th>
+      <th>Tipo</th>
+      <th>Destaque</th>
+      <th>Preço</th>
+    </tr>
+    <tr>
+      <td><strong>Langfuse</strong></td>
+      <td>Open-source</td>
+      <td>Self-hosted, tracing completo, avaliação</td>
+      <td>Grátis (self) / $59/mês (cloud)</td>
+    </tr>
+    <tr>
+      <td><strong>Arize Phoenix</strong></td>
+      <td>Open-source</td>
+      <td>LLM-specific, visualizações avançadas</td>
+      <td>Grátis</td>
+    </tr>
+    <tr>
+      <td><strong>LangSmith</strong></td>
+      <td>Comercial</td>
+      <td>Integração nativa com LangChain</td>
+      <td>Desde $39/mês</td>
+    </tr>
+    <tr>
+      <td><strong>Helicone</strong></td>
+      <td>Comercial</td>
+      <td>Proxy para APIs de LLM, caching</td>
+      <td>Desde $20/mês</td>
+    </tr>
+    <tr>
+      <td><strong>Weights & Biases</strong></td>
+      <td>Comercial</td>
+      <td>Experiment tracking, MLOps completo</td>
+      <td>Desde $50/mês</td>
+    </tr>
+  </table>
+
+  <h3>Exemplo: Tracing com Langfuse</h3>
+  <pre><span class="kw">from</span> langfuse <span class="kw">import</span> Langfuse
+<span class="kw">import</span> time
+
+langfuse = <span class="fn">Langfuse</span>(
+    public_key=<span class="str">"pk-..."</span>,
+    secret_key=<span class="str">"sk-..."</span>,
+    host=<span class="str">"https://cloud.langfuse.com"</span>
+)
+
+<span class="kw">def</span> <span class="fn">rag_pipeline</span>(question):
+    <span class="com"># Cria trace principal</span>
+    trace = langfuse.<span class="fn">trace</span>(
+        name=<span class="str">"rag-query"</span>,
+        input=question,
+        metadata={<span class="str">"user_id"</span>: <span class="str">"user_123"</span>}
+    )
+    
+    <span class="com"># 1. Embedding da pergunta</span>
+    <span class="kw">with</span> langfuse.<span class="fn">span</span>(name=<span class="str">"embed-question"</span>, trace_id=trace.id) <span class="kw">as</span> span:
+        start = time.<span class="fn">time</span>()
+        q_embedding = <span class="fn">embed</span>(question)
+        span.<span class="fn">end</span>(output={<span class="str">"dim"</span>: <span class="fn">len</span>(q_embedding), <span class="str">"latency_ms"</span>: (time.<span class="fn">time</span>()-start)*<span class="num">1000</span>})
+    
+    <span class="com"># 2. Busca vetorial</span>
+    <span class="kw">with</span> langfuse.<span class="fn">span</span>(name=<span class="str">"vector-search"</span>, trace_id=trace.id) <span class="kw">as</span> span:
+        start = time.<span class="fn">time</span>()
+        chunks = vector_db.<span class="fn">search</span>(q_embedding, top_k=<span class="num">5</span>)
+        span.<span class="fn">end</span>(output={<span class="str">"chunks"</span>: <span class="fn">len</span>(chunks), <span class="str">"latency_ms"</span>: (time.<span class="fn">time</span>()-start)*<span class="num">1000</span>})
+    
+    <span class="com"># 3. Reranking</span>
+    <span class="kw">with</span> langfuse.<span class="fn">span</span>(name=<span class="str">"rerank"</span>, trace_id=trace.id) <span class="kw">as</span> span:
+        start = time.<span class="fn">time</span>()
+        chunks = <span class="fn">rerank</span>(question, chunks, top_k=<span class="num">3</span>)
+        span.<span class="fn">end</span>(output={<span class="str">"reranked"</span>: <span class="fn">len</span>(chunks), <span class="str">"latency_ms"</span>: (time.<span class="fn">time</span>()-start)*<span class="num">1000</span>})
+    
+    <span class="com"># 4. Geração pelo LLM</span>
+    <span class="kw">with</span> langfuse.<span class="fn">span</span>(name=<span class="str">"llm-generation"</span>, trace_id=trace.id) <span class="kw">as</span> span:
+        start = time.<span class="fn">time</span>()
+        prompt = <span class="fn">build_prompt</span>(chunks, question)
+        response = ollama.<span class="fn">chat</span>(model=<span class="str">"llama3.1:8b"</span>, messages=[...])
+        span.<span class="fn">end</span>(
+            output=response,
+            metadata={<span class="str">"tokens"</span>: response.usage.total_tokens, <span class="str">"latency_ms"</span>: (time.<span class="fn">time</span>()-start)*<span class="num">1000</span>}
+        )
+    
+    <span class="com"># 5. Avaliação automática</span>
+    faithfulness = <span class="fn">evaluate_faithfulness</span>(response, chunks)
+    trace.<span class="fn">score</span>(name=<span class="str">"faithfulness"</span>, value=faithfulness)
+    
+    trace.<span class="fn">end</span>(output=response)
+    <span class="kw">return</span> response
+
+<span class="com"># Cada requisição gera um trace completo no Langfuse</span>
+<span class="com"># Você pode ver: input, chunks recuperados, prompt, output, latências, scores</span></pre>
+
+  <div class="tip-box">
+    <strong>💡 Dica:</strong> comece com Langfuse (open-source, self-hosted). É grátis e poderoso o suficiente para 90% dos casos. Só migre para soluções pagas se precisar de features enterprise.
+  </div>
+</section>
+
+<!-- MÓDULO 3: VERSIONAMENTO -->
+<section class="module" id="m3">
+  <h2><span class="num">3</span> Versionamento — saber o que está em produção</h2>
+  <p class="subtitle">Versionar modelos, datasets, prompts e código. Rollback em 1 clique.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">🔀</span>Versionamento é como o <strong>Git, mas para tudo que envolve IA</strong>. Se algo der errado, você volta para a versão anterior em segundos. Sem versionamento, você não sabe o que mudou nem como reverter.</div>
+  </div>
+
+  <h3>O que versionar?</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">🧠</div>
+      <h4>Modelos</h4>
+      <p>Qual versão do LLM está em produção? Qual adapter LoRA? Qual modelo de embedding?</p>
+    </div>
+    <div class="card">
+      <div class="icon">📊</div>
+      <h4>Datasets</h4>
+      <p>Qual versão do golden dataset foi usada na última avaliação? Quais documentos estão indexados?</p>
+    </div>
+    <div class="card">
+      <div class="icon">📝</div>
+      <h4>Prompts</h4>
+      <p>Qual template de prompt está ativo? Mudanças no prompt podem quebrar tudo.</p>
+    </div>
+    <div class="card">
+      <div class="icon">💻</div>
+      <h4>Código</h4>
+      <p>Qual versão do pipeline RAG está rodando? Git básico para código.</p>
+    </div>
+  </div>
+
+  <h3>Ferramentas de versionamento</h3>
+  <table>
+    <tr>
+      <th>Ferramenta</th>
+      <th>O que versiona</th>
+      <th>Destaque</th>
+    </tr>
+    <tr>
+      <td><strong>MLflow</strong></td>
+      <td>Modelos, experimentos, métricas</td>
+      <td>Padrão da indústria, open-source</td>
+    </tr>
+    <tr>
+      <td><strong>DVC</strong></td>
+      <td>Datasets, modelos grandes</td>
+      <td>Git-like para arquivos grandes</td>
+    </tr>
+    <tr>
+      <td><strong>Promptflow</strong></td>
+      <td>Prompts, flows</td>
+      <td>Microsoft, integração com Azure</td>
+    </tr>
+    <tr>
+      <td><strong>Git</strong></td>
+      <td>Código, prompts em texto</td>
+      <td>Básico mas essencial</td>
+    </tr>
+    <tr>
+      <td><strong>ChromaDB snapshots</strong></td>
+      <td>Vector DB</td>
+      <td>Backup do índice vetorial</td>
+    </tr>
+  </table>
+
+  <h3>Exemplo: Versionamento com MLflow</h3>
+  <pre><span class="kw">import</span> mlflow
+
+mlflow.<span class="fn">set_tracking_uri</span>(<span class="str">"http://localhost:5000"</span>)
+mlflow.<span class="fn">set_experiment</span>(<span class="str">"nimbus-rag"</span>)
+
+<span class="kw">with</span> mlflow.<span class="fn">start_run</span>(run_name=<span class="str">"v2.3-reranker-bge"</span>):
+    <span class="com"># Log de parâmetros</span>
+    mlflow.<span class="fn">log_param</span>(<span class="str">"embedding_model"</span>, <span class="str">"nomic-embed-text"</span>)
+    mlflow.<span class="fn">log_param</span>(<span class="str">"reranker"</span>, <span class="str">"bge-reranker-v2-m3"</span>)
+    mlflow.<span class="fn">log_param</span>(<span class="str">"llm"</span>, <span class="str">"llama3.1:8b"</span>)
+    mlflow.<span class="fn">log_param</span>(<span class="str">"chunk_size"</span>, <span class="num">400</span>)
+    mlflow.<span class="fn">log_param</span>(<span class="str">"top_k"</span>, <span class="num">5</span>)
+    
+    <span class="com"># Log de métricas</span>
+    mlflow.<span class="fn">log_metric</span>(<span class="str">"faithfulness"</span>, <span class="num">0.92</span>)
+    mlflow.<span class="fn">log_metric</span>(<span class="str">"answer_relevancy"</span>, <span class="num">0.88</span>)
+    mlflow.<span class="fn">log_metric</span>(<span class="str">"context_precision"</span>, <span class="num">0.85</span>)
+    mlflow.<span class="fn">log_metric</span>(<span class="str">"latency_p95"</span>, <span class="num">2.3</span>)
+    
+    <span class="com"># Log do modelo</span>
+    mlflow.<span class="fn">sklearn</span>.<span class="fn">log_model</span>(reranker, <span class="str">"reranker"</span>)
+    
+    <span class="com"># Log do prompt template</span>
+    <span class="kw">with</span> <span class="fn">open</span>(<span class="str">"prompt_template.txt"</span>) <span class="kw">as</span> f:
+        mlflow.<span class="fn">log_text</span>(f.<span class="fn">read</span>(), <span class="str">"prompt_template.txt"</span>)
+    
+    <span class="com"># Log do dataset de avaliação</span>
+    mlflow.<span class="fn">log_artifact</span>(<span class="str">"golden_dataset_v2.json"</span>)
+
+<span class="com"># Registrar modelo como "production"</span>
+mlflow.<span class="fn">register_model</span>(<span class="str">"runs:/abc123/reranker"</span>, <span class="str">"nimbus-reranker"</span>)
+
+<span class="com"># Agora você pode:</span>
+<span class="com"># - Ver histórico de experimentos</span>
+<span class="com"># - Comparar métricas entre versões</span>
+<span class="com"># - Fazer rollback para versão anterior</span>
+<span class="com"># - Saber exatamente o que está em produção</span></pre>
+
+  <h3>Prompts como código</h3>
+  <pre><span class="com"># Trate prompts como código — versionados no Git</span>
+
+<span class="com"># prompts/rag_template_v2.txt</span>
+SYSTEM_PROMPT = <span class="str">"""Você é o Nimbus Assistant.
+REGRAS:
+1. Responda APENAS com base no CONTEXTO.
+2. Cite fontes no formato [Fonte: XXX].
+3. Se não souber, diga "Não encontrei".
+
+CONTEXTO:
+{context}
+
+PERGUNTA: {question}"""</span>
+
+<span class="com"># No código Python:</span>
+<span class="kw">with</span> <span class="fn">open</span>(<span class="str">"prompts/rag_template_v2.txt"</span>) <span class="kw">as</span> f:
+    template = f.<span class="fn">read</span>()
+
+<span class="com"># Mudanças no prompt vão para o Git:</span>
+<span class="com"># git add prompts/</span>
+<span class="com"># git commit -m "feat: add citation requirement to RAG prompt"</span>
+<span class="com"># git push</span>
+
+<span class="com"># Se algo quebrar:</span>
+<span class="com"># git revert HEAD</span>
+<span class="com"># → prompt volta para versão anterior em segundos</span></pre>
+
+  <div class="tip-box warn">
+    <strong>⚠️ Erro comum:</strong> mudar prompts "no susto" em produção, sem versionar. Uma semana depois, ninguém sabe qual prompt está ativo nem como voltar. Trate prompts como código!
+  </div>
+</section>
+
+<!-- MÓDULO 4: DRIFT DETECTION -->
+<section class="module" id="m4">
+  <h2><span class="num">4</span> Detecção de Drift — quando o modelo degrada</h2>
+  <p class="subtitle">Modelos não são "treine uma vez, esqueça para sempre". Eles degradam com o tempo.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">📉</span>Drift é como um <strong>carro perdendo alinhamento</strong>. No início, você não percebe. Depois de milhas, o carro puxa para um lado. Sem monitoramento, você só descobre quando bate. Com monitoramento, você corrige antes.</div>
+    <div class="explanation">
+      Modelos de IA são treinados em dados de um momento específico. Com o tempo, o mundo muda: novos produtos, novos termos, novos padrões. O modelo fica desalinhado com a realidade. Isso é drift — e precisa ser detectado automaticamente.
+    </div>
+  </div>
+
+  <h3>🎮 Simulador: Monitoramento de drift em tempo real</h3>
+  <p style="font-size:13px; color:var(--text-dim); margin-bottom:14px;">Veja a métrica de faithfulness do RAG ao longo do tempo. Quando cai abaixo do threshold, um alerta é disparado.</p>
+
+  <div class="simulator">
+    <h4>Métrica: Faithfulness (resposta fiel ao contexto)</h4>
+    <div class="slider-row">
+      <label>Simular dia:</label>
+      <input type="range" id="driftDay" min="1" max="30" value="15" step="1">
+      <span class="value" id="dayVal">Dia 15</span>
+    </div>
+    <div class="drift-chart" id="driftChart">
+      <!-- Renderizado via JS -->
+    </div>
+    <div style="margin-top:14px; padding:12px; background:var(--bg-3); border-radius:8px; font-size:13px;">
+      <strong>Status:</strong> <span id="driftStatus" style="color:var(--success);">✅ Dentro do esperado</span><br>
+      <strong>Ação recomendada:</strong> <span id="driftAction">Nenhuma — modelo operando normalmente</span>
+    </div>
+  </div>
+
+  <h3>Tipos de drift</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">📊</div>
+      <h4>Data Drift</h4>
+      <p>Distribuição dos inputs muda. Ex: novos tipos de perguntas que o modelo não viu no treino.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎯</div>
+      <h4>Concept Drift</h4>
+      <p>Relação entre input e output muda. Ex: "timeout" antes significava erro, agora significa configuração.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📝</div>
+      <h4>Prompt Drift</h4>
+      <p>LLMs podem mudar comportamento entre versões. Atualizar modelo = risco de drift.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🗄️</div>
+      <h4>Upstream Drift</h4>
+      <p>Documentos fonte mudam. Ex: nova versão da API, novos processos internos.</p>
+    </div>
+  </div>
+
+  <h3>Como detectar drift automaticamente</h3>
+  <pre><span class="kw">from</span> ragas <span class="kw">import</span> evaluate
+<span class="kw">from</span> ragas.metrics <span class="kw">import</span> faithfulness, answer_relevancy
+<span class="kw">import</span> pandas <span class="kw">as</span> pd
+
+<span class="com"># Golden dataset: 100 perguntas com respostas ideais</span>
+golden_dataset = pd.<span class="fn">read_json</span>(<span class="str">"golden_dataset_v2.json"</span>)
+
+<span class="kw">def</span> <span class="fn">check_drift</span>():
+    <span class="com"># Roda avaliação no dataset</span>
+    results = <span class="fn">evaluate</span>(
+        dataset=golden_dataset,
+        metrics=[faithfulness, answer_relevancy]
+    )
+    
+    current_faithfulness = results[<span class="str">"faithfulness"</span>]
+    current_relevancy = results[<span class="str">"answer_relevancy"</span>]
+    
+    <span class="com"># Compara com baseline (versão anterior)</span>
+    baseline = <span class="fn">load_baseline</span>()  <span class="com"># do MLflow</span>
+    
+    <span class="com"># Calcula degradação</span>
+    faithfulness_drop = baseline.faithfulness - current_faithfulness
+    relevancy_drop = baseline.relevancy - current_relevancy
+    
+    <span class="com"># Alertas</span>
+    <span class="kw">if</span> faithfulness_drop > <span class="num">0.05</span>:
+        <span class="fn">send_alert</span>(<span class="str">f"⚠️ Faithfulness caiu {faithfulness_drop:.2f}!"</span>)
+    
+    <span class="kw">if</span> relevancy_drop > <span class="num">0.05</span>:
+        <span class="fn">send_alert</span>(<span class="str">f"⚠️ Answer relevancy caiu {relevancy_drop:.2f}!"</span>)
+    
+    <span class="com"># Log no MLflow</span>
+    mlflow.<span class="fn">log_metric</span>(<span class="str">"faithfulness"</span>, current_faithfulness)
+    mlflow.<span class="fn">log_metric</span>(<span class="str">"answer_relevancy"</span>, current_relevancy)
+    
+    <span class="kw">return</span> results
+
+<span class="com"># Roda diariamente (cron job)</span>
+<span class="com"># 0 2 * * * python check_drift.py</span></pre>
+
+  <h3>O que fazer quando detectar drift?</h3>
+  <table>
+    <tr>
+      <th>Causa</th>
+      <th>Sintoma</th>
+      <th>Ação</th>
+    </tr>
+    <tr>
+      <td>Novos tipos de perguntas</td>
+      <td>Faithfulness cai</td>
+      <td>Adicionar exemplos ao dataset de treino, fine-tuning</td>
+    </tr>
+    <tr>
+      <td>Documentos desatualizados</td>
+      <td>Context precision cai</td>
+      <td>Reindexar documentos, remover obsoletos</td>
+    </tr>
+    <tr>
+      <td>Mudança no LLM</td>
+      <td>Todas as métricas caem</td>
+      <td>Rollback para versão anterior do modelo</td>
+    </tr>
+    <tr>
+      <td>Prompt ruim</td>
+      <td>Answer relevancy cai</td>
+      <td>Revisar prompt template, A/B testing</td>
+    </tr>
+    <tr>
+      <td>Embedding desatualizado</td>
+      <td>Context recall cai</td>
+      <td>Reindexar com novo modelo de embedding</td>
+    </tr>
+  </table>
+
+  <div class="tip-box">
+    <strong>💡 Regra prática:</strong> rode avaliação completa (RAGAS) semanalmente. Monitore métricas operacionais (latência, tokens, custo) em tempo real. Alertas automáticos quando métricas caem >5%.
+  </div>
+</section>
+
+<!-- MÓDULO 5: AVALIAÇÃO CONTÍNUA -->
+<section class="module" id="m5">
+  <h2><span class="num">5</span> Avaliação contínua — RAGAS em produção</h2>
+  <p class="subtitle">Provar que seu RAG funciona — não só no demo, mas todo dia.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">📝</span>Avaliação contínua é como um <strong>exame médico periódico</strong>. Você não faz só quando está doente — faz regularmente para pegar problemas cedo. Com RAG, é a mesma coisa: avalie antes que usuários reclamem.</div>
+  </div>
+
+  <h3>Métricas do RAGAS</h3>
+  <table>
+    <tr>
+      <th>Métrica</th>
+      <th>O que mede</th>
+      <th>Ideal</th>
+      <th>Como melhorar</th>
+    </tr>
+    <tr>
+      <td><strong>Faithfulness</strong></td>
+      <td>Resposta é fiel ao contexto? (sem alucinação)</td>
+      <td>> 0.90</td>
+      <td>Prompt mais restritivo, temperature baixa</td>
+    </tr>
+    <tr>
+      <td><strong>Answer Relevancy</strong></td>
+      <td>Resposta responde a pergunta?</td>
+      <td>> 0.85</td>
+      <td>Melhorar prompt, reranking</td>
+    </tr>
+    <tr>
+      <td><strong>Context Precision</strong></td>
+      <td>Chunks certos foram recuperados?</td>
+      <td>> 0.80</td>
+      <td>Busca híbrida, melhor chunking</td>
+    </tr>
+    <tr>
+      <td><strong>Context Recall</strong></td>
+      <td>Toda informação necessária foi recuperada?</td>
+      <td>> 0.80</td>
+      <td>Aumentar top-K, melhorar embeddings</td>
+    </tr>
+  </table>
+
+  <h3>Golden dataset — sua "prova" do RAG</h3>
+  <pre><span class="com"># golden_dataset.json</span>
+[
+  {
+    <span class="str">"question"</span>: <span class="str">"Qual o timeout padrão do endpoint /v2/sync?"</span>,
+    <span class="str">"ground_truth"</span>: <span class="str">"O timeout padrão é 30 segundos."</span>,
+    <span class="str">"contexts"</span>: [<span class="str">"Docs API v3.2: timeout default 30s"</span>],
+    <span class="str">"category"</span>: <span class="str">"technical"</span>
+  },
+  {
+    <span class="str">"question"</span>: <span class="str">"Quais NFs de equipamentos chegaram em junho?"</span>,
+    <span class="str">"ground_truth"</span>: <span class="str">"NF 12345 da Tech Ltda, R$ 48.500, recebida em 03/06."</span>,
+    <span class="str">"contexts"</span>: [<span class="str">"NF 12345 | Tech Ltda | 03/06/2025 | R$48.500"</span>],
+    <span class="str">"category"</span>: <span class="str">"financial"</span>
+  },
+  {
+    <span class="str">"question"</span>: <span class="str">"Como aumentar o timeout?"</span>,
+    <span class="str">"ground_truth"</span>: <span class="str">"Edite config.yaml, adicione NIMBUS_TIMEOUT: 120 e reinicie."</span>,
+    <span class="str">"contexts"</span>: [<span class="str">"Runbook RB-018: editar config.yaml..."</span>],
+    <span class="str">"category"</span>: <span class="str">"how-to"</span>
+  }
+  <span class="com">// ... 100+ exemplos cobrindo todas as categorias</span>
+]
+
+<span class="com"># Como construir o golden dataset:</span>
+<span class="com"># 1. Colete perguntas reais de usuários</span>
+<span class="com"># 2. Respostas ideais escritas por especialistas</span>
+<span class="com"># 3. Contextos relevantes (chunks que deveriam ser recuperados)</span>
+<span class="com"># 4. Categorize por tipo (técnica, financeira, como-fazer, etc.)</span>
+<span class="com"># 5. Mantenha atualizado — adicione novos casos regularmente</span></pre>
+
+  <h3>🎮 Simulador: Avaliação RAGAS</h3>
+  <div class="simulator">
+    <h4>Execute uma avaliação simulada no golden dataset</h4>
+    <div class="slider-row">
+      <label>Modelo:</label>
+      <select id="evalModel" onchange="runEvaluation()">
+        <option value="baseline">Baseline (v1.0 - Llama 3 8B)</option>
+        <option value="v2" selected>v2.0 (Llama 3 8B + Reranker)</option>
+        <option value="v3">v3.0 (Llama 3 8B + Reranker + Prompt v2)</option>
+      </select>
+    </div>
+    <div class="slider-row">
+      <label>Top-K:</label>
+      <input type="range" id="evalTopK" min="1" max="10" value="5" step="1" onchange="runEvaluation()">
+      <span class="value" id="topkVal">5</span>
+    </div>
+    <div id="evalResults">
+      <!-- Renderizado via JS -->
+    </div>
+  </div>
+
+  <h3>A/B testing de prompts</h3>
+  <pre><span class="com"># Compare dois prompts em produção</span>
+<span class="kw">import</span> random
+
+<span class="kw">def</span> <span class="fn">rag_with_ab_test</span>(question):
+    <span class="com"># 50% prompt A, 50% prompt B</span>
+    variant = <span class="str">"A"</span> <span class="kw">if</span> random.<span class="fn">random</span>() > <span class="num">0.5</span> <span class="kw">else</span> <span class="str">"B"</span>
+    
+    <span class="kw">if</span> variant == <span class="str">"A"</span>:
+        prompt = PROMPT_V1  <span class="com"># versão atual</span>
+    <span class="kw">else</span>:
+        prompt = PROMPT_V2  <span class="com"># nova versão</span>
+    
+    response = <span class="fn">generate</span>(prompt, question)
+    
+    <span class="com"># Log no Langfuse com variant</span>
+    langfuse.<span class="fn">trace</span>(
+        name=<span class="str">"rag-query"</span>,
+        metadata={<span class="str">"variant"</span>: variant},
+        output=response
+    )
+    
+    <span class="com"># Depois de 1000 requisições, compare métricas</span>
+    <span class="com"># Langfuse mostra: faithfulness A vs B, latência A vs B, etc.</span>
+    
+    <span class="kw">return</span> response
+
+<span class="com"># Após 1 semana:</span>
+<span class="com"># - Variant A: faithfulness 0.89, latência 1.8s</span>
+<span class="com"># - Variant B: faithfulness 0.93, latência 1.9s</span>
+<span class="com"># → Promove B para 100% do tráfego</span></pre>
+
+  <div class="tip-box">
+    <strong>💡 Frequência ideal:</strong> rode avaliação completa semanalmente. Faça A/B testing de prompts mensalmente. Atualize golden dataset trimestralmente com novos casos reais.
+  </div>
+</section>
+
+<!-- MÓDULO 6: CI/CD PARA IA -->
+<section class="module" id="m6">
+  <h2><span class="num">6</span> CI/CD para IA — automatizando tudo</h2>
+  <p class="subtitle">Do commit ao deploy em produção — sem intervenção manual.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">🚀</span>CI/CD para IA é como uma <strong>linha de montagem automatizada</strong>. Você joga o código num lado, e do outro sai o modelo em produção, testado e validado. Sem humanos no meio do caminho.</div>
+  </div>
+
+  <h3>🎮 Pipeline CI/CD interativo</h3>
+  <p style="font-size:13px; color:var(--text-dim); margin-bottom:14px;">Veja cada etapa do pipeline sendo executada automaticamente após um commit.</p>
+
+  <div class="simulator">
+    <h4>GitHub Actions → MLflow → Produção</h4>
+    <div class="pipeline-viz" id="pipelineViz">
+      <!-- Renderizado via JS -->
+    </div>
+    <button onclick="runPipeline()" style="margin-top:14px; padding:10px 20px; background:var(--accent); color:#fff; border:none; border-radius:8px; cursor:pointer; font-weight:600;">▶️ Executar pipeline</button>
+  </div>
+
+  <h3>Exemplo: GitHub Actions para RAG</h3>
+  <pre><span class="com"># .github/workflows/rag-ci.yml</span>
+<span class="kw">name</span>: RAG CI/CD
+
+<span class="kw">on</span>:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+<span class="kw">jobs</span>:
+  <span class="var">test</span>:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: <span class="str">'3.11'</span>
+      
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install ragas pytest
+      
+      - name: Run unit tests
+        run: pytest tests/
+      
+      - name: Run RAG evaluation
+        run: |
+          python evaluate_rag.py \
+            --dataset golden_dataset.json \
+            --output results.json
+      
+      - name: Check metrics threshold
+        run: |
+          python check_metrics.py \
+            --results results.json \
+            --min-faithfulness 0.90 \
+            --min-relevancy 0.85
+      
+      - name: Upload to MLflow
+        if: success()
+        run: |
+          python log_to_mlflow.py \
+            --run-name "ci-${{ github.sha }}" \
+            --results results.json
+  
+  <span class="var">deploy</span>:
+    needs: test
+    runs-on: ubuntu-latest
+    <span class="kw">if</span>: github.ref == <span class="str">'refs/heads/main'</span>
+    steps:
+      - name: Deploy to production
+        run: |
+          curl -X POST ${{ secrets.DEPLOY_WEBHOOK }} \
+            -H "Authorization: Bearer ${{ secrets.DEPLOY_TOKEN }}"
+      
+      - name: Smoke test
+        run: |
+          python smoke_test.py \
+            --endpoint ${{ secrets.PROD_URL }} \
+            --question <span class="str">"Qual o timeout do /v2/sync?"</span></pre>
+
+  <h3>Etapas do pipeline</h3>
+  <table>
+    <tr>
+      <th>Etapa</th>
+      <th>O que faz</th>
+      <th>Falha se...</th>
+    </tr>
+    <tr>
+      <td><strong>1. Testes unitários</strong></td>
+      <td>Testa funções individuais do pipeline</td>
+      <td>Algum teste falhar</td>
+    </tr>
+    <tr>
+      <td><strong>2. Avaliação RAG</strong></td>
+      <td>Roda RAGAS no golden dataset</td>
+      <td>Métricas abaixo do threshold</td>
+    </tr>
+    <tr>
+      <td><strong>3. Testes de integração</strong></td>
+      <td>Testa pipeline completo com dados reais</td>
+      <td>Timeout, erro de conexão</td>
+    </tr>
+    <tr>
+      <td><strong>4. Log no MLflow</strong></td>
+      <td>Registra experimento e métricas</td>
+      <td>MLflow indisponível</td>
+    </tr>
+    <tr>
+      <td><strong>5. Deploy</strong></td>
+      <td>Deploy para produção (Docker, K8s)</td>
+      <td>Falha no deploy</td>
+    </tr>
+    <tr>
+      <td><strong>6. Smoke test</strong></td>
+      <td>Testa endpoint em produção</td>
+      <td>Resposta errada ou lenta</td>
+    </tr>
+    <tr>
+      <td><strong>7. Rollback automático</strong></td>
+      <td>Se smoke test falhar, volta versão anterior</td>
+      <td>—</td>
+    </tr>
+  </table>
+
+  <div class="tip-box warn">
+    <strong>⚠️ Nunca pule etapas:</strong> deploy sem avaliação = loteria. Deploy sem smoke test = descobrir problemas com usuários reclamando. CI/CD rigoroso é o que separa amadores de profissionais.
+  </div>
+</section>
+
+<!-- MÓDULO 7: CUSTOS E OTIMIZAÇÃO -->
+<section class="module" id="m7">
+  <h2><span class="num">7</span> Custos e otimização</h2>
+  <p class="subtitle">LLMs cobram por token. Sem otimização, a conta chega inesperada.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">💰</span>Custos de LLM são como <strong>conta de luz</strong>. Você não percebe o consumo até chegar a fatura. Com monitoramento e otimização, você controla o gasto sem perder qualidade.</div>
+  </div>
+
+  <h3>🎮 Calculadora de custos</h3>
+  <p style="font-size:13px; color:var(--text-dim); margin-bottom:14px;">Estime o custo mensal do seu sistema RAG baseado no uso.</p>
+
+  <div class="simulator">
+    <h4>RAG da Nimbus Cloud — Estimativa mensal</h4>
+    <div class="slider-row">
+      <label>Requisições/dia:</label>
+      <input type="range" id="reqPerDay" min="100" max="10000" value="1500" step="100">
+      <span class="value" id="reqVal">1500</span>
+    </div>
+    <div class="slider-row">
+      <label>Modelo:</label>
+      <select id="costModel" onchange="calculateCost()">
+        <option value="gpt4">GPT-4 Turbo ($10/1M input, $30/1M output)</option>
+        <option value="claude">Claude 3 Sonnet ($3/1M input, $15/1M output)</option>
+        <option value="llama" selected>Llama 3 8B local ($0)</option>
+        <option value="mistral">Mistral 7B local ($0)</option>
+      </select>
+    </div>
+    <div class="slider-row">
+      <label>Tokens input/req:</label>
+      <input type="range" id="inputTokens" min="500" max="10000" value="2000" step="100">
+      <span class="value" id="inputVal">2000</span>
+    </div>
+    <div class="slider-row">
+      <label>Tokens output/req:</label>
+      <input type="range" id="outputTokens" min="100" max="2000" value="300" step="50">
+      <span class="value" id="outputVal">300</span>
+    </div>
+    <div class="slider-row">
+      <label>Cache hit rate:</label>
+      <input type="range" id="cacheRate" min="0" max="80" value="30" step="5">
+      <span class="value" id="cacheVal">30%</span>
+    </div>
+    <div class="cost-calc" id="costCalc">
+      <!-- Renderizado via JS -->
+    </div>
+  </div>
+
+  <h3>Estratégias de otimização</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">💾</div>
+      <h4>Semantic Cache</h4>
+      <p>Cacheia respostas semanticamente similares. Reduz 30-60% das chamadas ao LLM.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📏</div>
+      <h4>Chunks menores</h4>
+      <p>Menos tokens no prompt = menos custo. Sweet spot: 300-500 tokens.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎯</div>
+      <h4>Reranking</h4>
+      <p>Recupera top-20, rerankeia, passa top-3 ao LLM. Menos tokens, melhor qualidade.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🤖</div>
+      <h4>Modelos locais</h4>
+      <p>Llama 3 8B, Mistral 7B rodam em GPU local. Custo marginal = energia elétrica.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔢</div>
+      <h4>Quantização</h4>
+      <p>GGUF 4-bit reduz uso de RAM em 4x. Quase sem perda de qualidade.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎭</div>
+      <h4>Modelos menores para tarefas simples</h4>
+      <p>Classificação com Llama 3 8B, geração complexa com Claude 3 Sonnet.</p>
+    </div>
+  </div>
+
+  <h3>Exemplo: Semantic Cache</h3>
+  <pre><span class="kw">import</span> chromadb
+<span class="kw">from</span> sklearn.metrics.pairwise <span class="kw">import</span> cosine_similarity
+
+<span class="kw">class</span> <span class="fn">SemanticCache</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, threshold=<span class="num">0.95</span>):
+        self.db = chromadb.<span class="fn">Client</span>()
+        self.cache = self.db.<span class="fn">get_or_create_collection</span>(<span class="str">"semantic_cache"</span>)
+        self.threshold = threshold
+    
+    <span class="kw">def</span> <span class="fn">get</span>(self, question):
+        <span class="com"># Busca pergunta semanticamente similar no cache</span>
+        q_embedding = <span class="fn">embed</span>(question)
+        results = self.cache.<span class="fn">query</span>(
+            query_embeddings=[q_embedding],
+            n_results=<span class="num">1</span>
+        )
+        
+        <span class="kw">if</span> results[<span class="str">"distances"</span>][<span class="num">0</span>][<span class="num">0</span>] > self.threshold:
+            <span class="kw">return</span> results[<span class="str">"documents"</span>][<span class="num">0</span>][<span class="num">0</span>]  <span class="com"># Cache hit!</span>
+        <span class="kw">return</span> <span class="kw">None</span>  <span class="com"># Cache miss</span>
+    
+    <span class="kw">def</span> <span class="fn">set</span>(self, question, answer):
+        <span class="com"># Adiciona ao cache</span>
+        q_embedding = <span class="fn">embed</span>(question)
+        self.cache.<span class="fn">add</span>(
+            embeddings=[q_embedding],
+            documents=[answer],
+            ids=[<span class="fn">hash</span>(question)]
+        )
+
+<span class="com"># Uso no pipeline RAG</span>
+cache = <span class="fn">SemanticCache</span>(threshold=<span class="num">0.95</span>)
+
+<span class="kw">def</span> <span class="fn">rag_with_cache</span>(question):
+    <span class="com"># 1. Tenta cache</span>
+    cached = cache.<span class="fn">get</span>(question)
+    <span class="kw">if</span> cached:
+        <span class="fn">log_metric</span>(<span class="str">"cache_hit"</span>, <span class="num">1</span>)
+        <span class="kw">return</span> cached  <span class="com"># Economia de $$$!</span>
+    
+    <span class="com"># 2. Cache miss — roda pipeline normal</span>
+    <span class="fn">log_metric</span>(<span class="str">"cache_hit"</span>, <span class="num">0</span>)
+    response = <span class="fn">rag_pipeline</span>(question)
+    
+    <span class="com"># 3. Salva no cache</span>
+    cache.<span class="fn">set</span>(question, response)
+    
+    <span class="kw">return</span> response
+
+<span class="com"># Com 30% de cache hit rate:</span>
+<span class="com"># - 1500 req/dia × 30% = 450 req economizadas</span>
+<span class="com"># - Economia: ~$15/dia = $450/mês</span></pre>
+
+  <h3>Comparação de custos</h3>
+  <table>
+    <tr>
+      <th>Modelo</th>
+      <th>Custo/1K req</th>
+      <th>Qualidade</th>
+      <th>Latência</th>
+    </tr>
+    <tr>
+      <td><strong>GPT-4 Turbo</strong></td>
+      <td>$3.50</td>
+      <td>⭐⭐⭐⭐⭐</td>
+      <td>2-5s</td>
+    </tr>
+    <tr>
+      <td><strong>Claude 3 Sonnet</strong></td>
+      <td>$1.20</td>
+      <td>⭐⭐⭐⭐⭐</td>
+      <td>1-3s</td>
+    </tr>
+    <tr>
+      <td><strong>GPT-3.5 Turbo</strong></td>
+      <td>$0.15</td>
+      <td>⭐⭐⭐</td>
+      <td>0.5-1s</td>
+    </tr>
+    <tr>
+      <td><strong>Llama 3 8B (local)</strong></td>
+      <td>$0.02 (energia)</td>
+      <td>⭐⭐⭐⭐</td>
+      <td>0.5-2s</td>
+    </tr>
+    <tr>
+      <td><strong>Mistral 7B (local)</strong></td>
+      <td>$0.02 (energia)</td>
+      <td>⭐⭐⭐⭐</td>
+      <td>0.5-2s</td>
+    </tr>
+  </table>
+
+  <div class="tip-box">
+    <strong>💡 Recomendação:</strong> para 80% dos casos, Llama 3 8B local + semantic cache resolve. Só use APIs comerciais (Claude, GPT-4) quando precisar de qualidade máxima ou recursos específicos (visão, áudio).
+  </div>
+</section>
+
+<!-- MÓDULO 8: ESCALABILIDADE -->
+<section class="module" id="m8">
+  <h2><span class="num">8</span> Escalabilidade e arquitetura</h2>
+  <p class="subtitle">De 10 para 10.000 requisições por minuto — sem quebrar.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">🏗️</span>Escalabilidade é como <strong>construir um prédio que aguenta mais andares</strong>. Você não constrói um arranha-céu com fundações de casa. Arquitetura certa desde o início evita refazer tudo depois.</div>
+  </div>
+
+  <h3>Arquitetura de produção</h3>
+  <pre><span class="com"># Arquitetura escalável para RAG</span>
+
+<span class="com"># 1. API Gateway (load balancer)</span>
+<span class="com">#    - Rate limiting</span>
+<span class="com">#    - Autenticação</span>
+<span class="com">#    - Roteamento</span>
+
+<span class="com"># 2. Retrieval Service (múltiplas instâncias)</span>
+<span class="com">#    - Embedding da pergunta</span>
+<span class="com">#    - Busca vetorial (ChromaDB/Qdrant)</span>
+<span class="com">#    - Reranking</span>
+<span class="com">#    - Horizontal scaling: Kubernetes replicas</span>
+
+<span class="com"># 3. Generation Service (múltiplas instâncias)</span>
+<span class="com">#    - Montagem de prompt</span>
+<span class="com">#    - Chamada ao LLM</span>
+<span class="com">#    - Streaming de resposta</span>
+<span class="com">#    - GPU nodes: A100/H100 para LLMs grandes</span>
+
+<span class="com"># 4. Cache Layer (Redis)</span>
+<span class="com">#    - Semantic cache</span>
+<span class="com">#    - Cache de respostas frequentes</span>
+<span class="com">#    - TTL configurável</span>
+
+<span class="com"># 5. Vector DB (cluster)</span>
+<span class="com">#    - ChromaDB cluster ou Qdrant cloud</span>
+<span class="com">#    - Sharding por coleção</span>
+<span class="com">#    - Replicas para leitura</span>
+
+<span class="com"># 6. Observability Stack</span>
+<span class="com">#    - Langfuse (tracing)</span>
+<span class="com">#    - Prometheus + Grafana (métricas)</span>
+<span class="com">#    - Loki (logs)</span></pre>
+
+  <h3>🎮 Simulador: Escalabilidade</h3>
+  <div class="simulator">
+    <h4>Como o sistema se comporta sob carga?</h4>
+    <div class="slider-row">
+      <label>Requisições/min:</label>
+      <input type="range" id="loadRPM" min="10" max="1000" value="100" step="10">
+      <span class="value" id="rpmVal">100</span>
+    </div>
+    <div class="slider-row">
+      <label>Instâncias:</label>
+      <input type="range" id="instances" min="1" max="10" value="2" step="1">
+      <span class="value" id="instVal">2</span>
+    </div>
+    <div id="scalingOutput">
+      <!-- Renderizado via JS -->
+    </div>
+  </div>
+
+  <h3>Checklist de produção</h3>
+  <table>
+    <tr>
+      <th>Item</th>
+      <th>Status</th>
+      <th>Por quê?</th>
+    </tr>
+    <tr>
+      <td>Autenticação (JWT/API keys)</td>
+      <td>✅ Obrigatório</td>
+      <td>Protege contra uso não autorizado</td>
+    </tr>
+    <tr>
+      <td>Rate limiting</td>
+      <td>✅ Obrigatório</td>
+      <td>Evita abuso e custos explosivos</td>
+    </tr>
+    <tr>
+      <td>HTTPS/TLS</td>
+      <td>✅ Obrigatório</td>
+      <td>Criptografa dados em trânsito</td>
+    </tr>
+    <tr>
+      <td>Logs estruturados (JSON)</td>
+      <td>✅ Obrigatório</td>
+      <td>Facilita debug e auditoria</td>
+    </tr>
+    <tr>
+      <td>Health checks</td>
+      <td>✅ Obrigatório</td>
+      <td>Kubernetes sabe quando restartar</td>
+    </tr>
+    <tr>
+      <td>Métricas Prometheus</td>
+      <td>✅ Recomendado</td>
+      <td>Grafana dashboards em tempo real</td>
+    </tr>
+    <tr>
+      <td>Backup do Vector DB</td>
+      <td>✅ Recomendado</td>
+      <td>Recuperação em caso de desastre</td>
+    </tr>
+    <tr>
+      <td>Multi-region</td>
+      <td>⚠️ Opcional</td>
+      <td>Só se precisar de alta disponibilidade global</td>
+    </tr>
+  </table>
+
+  <h3>Docker Compose para produção</h3>
+  <pre><span class="com"># docker-compose.prod.yml</span>
+<span class="kw">version</span>: <span class="str">'3.8'</span>
+<span class="kw">services</span>:
+  <span class="var">api</span>:
+    build: .
+    ports: [<span class="str">"8080:8080"</span>]
+    environment:
+      - REDIS_URL=redis://redis:6379
+      - CHROMA_URL=http://chromadb:8000
+      - OLLAMA_URL=http://ollama:11434
+      - LANGFUSE_HOST=http://langfuse:3000
+    depends_on: [redis, chromadb, ollama, langfuse]
+    deploy:
+      replicas: <span class="num">3</span>  <span class="com"># 3 instâncias para load balancing</span>
+      resources:
+        limits:
+          cpus: <span class="str">'2'</span>
+          memory: 4G
+  
+  <span class="var">redis</span>:
+    image: redis:7-alpine
+    ports: [<span class="str">"6379:6379"</span>]
+    volumes: [<span class="str">"redis_data:/data"</span>]
+    command: redis-server --appendonly yes
+  
+  <span class="var">chromadb</span>:
+    image: chromadb/chroma:latest
+    ports: [<span class="str">"8000:8000"</span>]
+    volumes: [<span class="str">"chroma_data:/chroma/chroma"</span>]
+    environment:
+      - ANONYMIZED_TELEMETRY=False
+  
+  <span class="var">ollama</span>:
+    image: ollama/ollama:latest
+    ports: [<span class="str">"11434:11434"</span>]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - capabilities: [gpu]
+    volumes: [<span class="str">"ollama_data:/root/.ollama"</span>]
+  
+  <span class="var">langfuse</span>:
+    image: langfuse/langfuse:2
+    ports: [<span class="str">"3000:3000"</span>]
+    environment:
+      - DATABASE_URL=postgresql://...
+      - NEXTAUTH_SECRET=...
+  
+  <span class="var">nginx</span>:
+    image: nginx:alpine
+    ports: [<span class="str">"80:80"</span>, <span class="str">"443:443"</span>]
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+      - ./certs:/etc/nginx/certs
+    depends_on: [api]
+
+<span class="var">volumes</span>:
+  redis_data:
+  chroma_data:
+  ollama_data:</pre>
+
+  <div class="tip-box">
+    <strong>💡 Regra prática:</strong> comece simples (1 instância de cada). Só adicione complexidade quando precisar. Monitore métricas (CPU, memória, latência) e escale quando atingir 70% de utilização.
+  </div>
+</section>
+
+<!-- MÓDULO 9: CONEXÃO COM RAG -->
+<section class="module" id="m9">
+  <h2><span class="num">9</span> Conexão com RAG e próximos passos</h2>
+  <p class="subtitle">Como MLOps completa o ciclo — do protótipo à produção sustentável.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Conexão</div>
+    <div class="analogy"><span class="emoji">🔗</span>MLOps é o que transforma seu RAG de "funciona no meu laptop" em "funciona 24/7 para milhares de usuários". É a ponte entre protótipo e produto real — com monitoramento, versionamento e automação.</div>
+  </div>
+
+  <h3>O ciclo completo do RAG em produção</h3>
+  <pre><span class="com"># Ciclo MLOps para RAG</span>
+
+<span class="com"># 1. Desenvolvimento (Módulos 0-10)</span>
+<span class="com">#    - Protótipo do RAG</span>
+<span class="com">#    - Fine-tuning do modelo</span>
+<span class="com">#    - Golden dataset criado</span>
+
+<span class="com"># 2. Avaliação (Módulo 11)</span>
+<span class="com">#    - RAGAS no golden dataset</span>
+<span class="com">#    - Métricas baseline estabelecidas</span>
+<span class="com">#    - Log no MLflow</span>
+
+<span class="com"># 3. Deploy (Módulo 11)</span>
+<span class="com">#    - Docker Compose / Kubernetes</span>
+<span class="com">#    - Langfuse para tracing</span>
+<span class="com">#    - Prometheus para métricas</span>
+
+<span class="com"># 4. Monitoramento (Módulo 11)</span>
+<span class="com">#    - Métricas em tempo real</span>
+<span class="com">#    - Detecção de drift</span>
+<span class="com">#    - Alertas automáticos</span>
+
+<span class="com"># 5. Melhoria contínua (Módulo 11)</span>
+<span class="com">#    - A/B testing de prompts</span>
+<span class="com">#    - Atualização do golden dataset</span>
+<span class="com">#    - Re-treinamento quando necessário</span>
+
+<span class="com"># 6. Responsabilidade (Módulo 12)</span>
+<span class="com">#    - Auditoria de viés</span>
+<span class="com">#    - Conformidade LGPD</span>
+<span class="com">#    - Documentação de impactos</span></pre>
+
+  <h3>O sistema final da Nimbus Cloud</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">🔍</div>
+      <h4>RAG + Fine-tuning</h4>
+      <p>Modelo especialista do domínio + documentos atualizados em tempo real.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🤖</div>
+      <h4>Agents autônomos</h4>
+      <p>Agent decide quando buscar, reformular queries, executar ações.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎨</div>
+      <h4>Multimodal</h4>
+      <p>Processa texto, imagens, áudios e vídeos de forma integrada.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📊</div>
+      <h4>Observabilidade completa</h4>
+      <p>Langfuse + Prometheus + Grafana. Cada requisição rastreada.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🚀</div>
+      <h4>CI/CD automatizado</h4>
+      <p>Commit → testes → avaliação → deploy. Sem intervenção manual.</p>
+    </div>
+    <div class="card">
+      <div class="icon">💰</div>
+      <h4>Custos otimizados</h4>
+      <p>Semantic cache + modelos locais + quantização. 80% mais barato.</p>
+    </div>
+  </div>
+
+  <h3>Checklist final de produção</h3>
+  <table>
+    <tr>
+      <th>Categoria</th>
+      <th>Item</th>
+      <th>Status</th>
+    </tr>
+    <tr>
+      <td rowspan="3"><strong>Qualidade</strong></td>
+      <td>Golden dataset atualizado</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Avaliação RAGAS rodando semanalmente</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Detecção de drift automática</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td rowspan="3"><strong>Observabilidade</strong></td>
+      <td>Langfuse configurado</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Métricas Prometheus</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Alertas automáticos</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td rowspan="3"><strong>Versionamento</strong></td>
+      <td>Modelos no MLflow</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Prompts no Git</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Datasets versionados (DVC)</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td rowspan="3"><strong>Automação</strong></td>
+      <td>CI/CD configurado</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Deploy automatizado</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Rollback automático</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td rowspan="3"><strong>Custos</strong></td>
+      <td>Semantic cache ativo</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Modelos locais quando possível</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Monitoramento de custos</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td rowspan="3"><strong>Escalabilidade</strong></td>
+      <td>Load balancing</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Auto-scaling configurado</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Backups automáticos</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td rowspan="3"><strong>Segurança</strong></td>
+      <td>Autenticação (JWT)</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Rate limiting</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>HTTPS/TLS</td>
+      <td>✅</td>
+    </tr>
+  </table>
+
+  <div class="tip-box">
+    <strong>💡 Parabéns!</strong> Se você chegou até aqui e implementou tudo isso, seu sistema RAG está pronto para produção. No próximo módulo (Módulo 12), vamos explorar a ética, privacidade e o futuro da IA — o último passo para se tornar um profissional completo de IA.
+  </div>
+</section>
+
+<!-- MÓDULO 10: QUIZ -->
+<section class="module" id="quiz">
+  <h2><span class="num">🎯</span> Quiz — teste seu conhecimento</h2>
+  <p class="subtitle">Clique em uma alternativa para ver se acertou.</p>
+
+  <div class="quiz-q" data-correct="1">
+    <div class="q-text">1. O que é MLOps?</div>
+    <div class="quiz-opt" data-idx="0">Um tipo de modelo de linguagem</div>
+    <div class="quiz-opt" data-idx="1">Conjunto de práticas para colocar modelos de IA em produção de forma robusta</div>
+    <div class="quiz-opt" data-idx="2">Uma técnica de fine-tuning</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="2">
+    <div class="q-text">2. Qual ferramenta é popular para observabilidade de LLMs?</div>
+    <div class="quiz-opt" data-idx="0">PyTorch</div>
+    <div class="quiz-opt" data-idx="1">ChromaDB</div>
+    <div class="quiz-opt" data-idx="2">Langfuse</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="0">
+    <div class="q-text">3. O que é drift em modelos de IA?</div>
+    <div class="quiz-opt" data-idx="0">Degradação do modelo ao longo do tempo devido a mudanças nos dados ou no ambiente</div>
+    <div class="quiz-opt" data-idx="1">Quando o modelo fica muito lento</div>
+    <div class="quiz-opt" data-idx="2">Quando o modelo gera respostas muito longas</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="1">
+    <div class="q-text">4. Qual a principal vantagem do semantic cache?</div>
+    <div class="quiz-opt" data-idx="0">Melhora a qualidade das respostas</div>
+    <div class="quiz-opt" data-idx="1">Reduz custos ao evitar chamadas repetidas ao LLM para perguntas semanticamente similares</div>
+    <div class="quiz-opt" data-idx="2">Aumenta o context window</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="2">
+    <div class="q-text">5. O que é CI/CD para IA?</div>
+    <div class="quiz-opt" data-idx="0">Um tipo de embedding</div>
+    <div class="quiz-opt" data-idx="1">Uma técnica de chunking</div>
+    <div class="quiz-opt" data-idx="2">Automação do pipeline de testes e deploy de modelos</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="0">
+    <div class="q-text">6. Qual ferramenta é padrão para versionamento de experimentos?</div>
+    <div class="quiz-opt" data-idx="0">MLflow</div>
+    <div class="quiz-opt" data-idx="1">LangChain</div>
+    <div class="quiz-opt" data-idx="2">Ollama</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="1">
+    <div class="q-text">7. O que é RAGAS?</div>
+    <div class="quiz-opt" data-idx="0">Um modelo de linguagem</div>
+    <div class="quiz-opt" data-idx="1">Framework de métricas para avaliar qualidade do RAG (faithfulness, relevancy, precision)</div>
+    <div class="quiz-opt" data-idx="2">Um tipo de vector database</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="2">
+    <div class="q-text">8. Qual a melhor estratégia para reduzir custos em RAG?</div>
+    <div class="quiz-opt" data-idx="0">Usar sempre GPT-4</div>
+    <div class="quiz-opt" data-idx="1">Aumentar o tamanho dos chunks</div>
+    <div class="quiz-opt" data-idx="2">Semantic cache + modelos locais + reranking (top-20 → top-3)</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="0">
+    <div class="q-text">9. Por que versionar prompts?</div>
+    <div class="quiz-opt" data-idx="0">Para saber qual prompt está em produção e poder fazer rollback se algo quebrar</div>
+    <div class="quiz-opt" data-idx="1">Para deixar o código mais bonito</div>
+    <div class="quiz-opt" data-idx="2">Para aumentar a velocidade do modelo</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="1">
+    <div class="q-text">10. Qual a frequência ideal para avaliação RAGAS?</div>
+    <div class="quiz-opt" data-idx="0">Uma vez por ano</div>
+    <div class="quiz-opt" data-idx="1">Semanalmente</div>
+    <div class="quiz-opt" data-idx="2">Nunca — se funciona, não mexe</div>
+    <div class="quiz-feedback"></div>
+  </div>
+</section>
+
+<!-- PRÓXIMO MÓDULO -->
+<section class="module" id="next">
+  <h2><span class="num">→</span> O que vem a seguir?</h2>
+  <p class="subtitle">Agora que você sabe colocar IA em produção, vamos explorar a responsabilidade ética.</p>
+
+  <div class="next-module">
+    <div class="nm-icon">⚖️</div>
+    <div class="nm-content">
+      <div class="nm-label">Próximo módulo</div>
+      <div class="nm-title">Módulo 12 · Ética, Segurança e Futuro</div>
+      <div class="nm-desc">O último módulo do curso. Viés em IA, privacidade, regulamentação, deepfakes, AGI e o futuro do trabalho. Como construir IA de forma responsável — e para onde estamos indo.</div>
+    </div>
+  </div>
+
+  <h3>Conceitos que vamos construir aqui</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">⚖️</div>
+      <h4>Viés em IA</h4>
+      <p>Como modelos podem discriminar e como mitigar.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔒</div>
+      <h4>Privacidade</h4>
+      <p>LGPD, proteção de dados, conformidade.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📜</div>
+      <h4>Regulamentação</h4>
+      <p>EU AI Act, Marco Legal da IA no Brasil.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🌌</div>
+      <h4>AGI e Futuro</h4>
+      <p>Inteligência Artificial Geral, impacto no trabalho.</p>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 Último módulo:</strong> Ética e responsabilidade são o que separam um bom profissional de IA de um excelente. No próximo módulo, vamos explorar como construir IA que beneficia a todos — não apenas alguns. Prepare-se para o módulo final!
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p><strong>Curso Completo de IA</strong> · Módulo 11: MLOps e Produção · 2026</p>
+  <p style="margin-top:8px;">Fase 4: Produção → Módulo 10: Fine-Tuning → Módulo 11: MLOps → Módulo 12: Ética</p>
+</footer>
+
+<script>
+// ===== DASHBOARD =====
+const traces = [
+  { icon: '❓', title: 'rag-query', detail: 'user_123: "Qual o timeout do /v2/sync?"', time: '1.8s' },
+  { icon: '🔢', title: 'embed-question', detail: '768 dimensões, 45ms', time: '45ms' },
+  { icon: '🔍', title: 'vector-search', detail: '5 chunks recuperados, 120ms', time: '120ms' },
+  { icon: '🎯', title: 'rerank', detail: 'Top-3 selecionados, 230ms', time: '230ms' },
+  { icon: '📝', title: 'prompt-build', detail: '1847 tokens, 12ms', time: '12ms' },
+  { icon: '🤖', title: 'llm-generation', detail: 'Llama 3 8B, 342 tokens, 1.4s', time: '1.4s' },
+  { icon: '✅', title: 'response', detail: 'faithfulness: 0.94, relevancy: 0.91', time: '1.8s' }
+];
+
+function renderTraces() {
+  const container = document.getElementById('traceTimeline');
+  let html = '';
+  traces.forEach(trace => {
+    html += `
+      <div class="trace-item">
+        <div class="trace-icon">${trace.icon}</div>
+        <div class="trace-content">
+          <div class="trace-title">${trace.title}</div>
+          <div class="trace-detail">${trace.detail}</div>
+        </div>
+        <div class="trace-time">${trace.time}</div>
+      </div>
+    `;
+  });
+  container.innerHTML = html;
+}
+
+renderTraces();
+
+// Simula atualização do dashboard
+setInterval(() => {
+  const rpm = 40 + Math.floor(Math.random() * 10);
+  document.getElementById('rpm').textContent = rpm;
+}, 3000);
+
+// ===== DRIFT CHART =====
+function renderDriftChart() {
+  const day = parseInt(document.getElementById('driftDay').value);
+  document.getElementById('dayVal').textContent = `Dia ${day}`;
+  
+  const container = document.getElementById('driftChart');
+  const width = container.offsetWidth;
+  const height = container.offsetHeight;
+  const padding = { left: 40, right: 20, top: 20, bottom: 40 };
+  
+  // Gera dados simulados de faithfulness ao longo de 30 dias
+  const data = [];
+  for (let i = 1; i <= 30; i++) {
+    let value;
+    if (i <= 10) {
+      value = 0.92 + (Math.random() - 0.5) * 0.02;
+    } else if (i <= 20) {
+      value = 0.90 - (i - 10) * 0.008 + (Math.random() - 0.5) * 0.02;
+    } else {
+      value = 0.82 - (i - 20) * 0.005 + (Math.random() - 0.5) * 0.02;
+    }
+    data.push({ day: i, value: Math.max(0.75, Math.min(0.95, value)) });
+  }
+  
+  const scaleX = (d) => padding.left + ((d - 1) / 29) * (width - padding.left - padding.right);
+  const scaleY = (v) => padding.top + (1 - (v - 0.75) / 0.20) * (height - padding.top - padding.bottom);
+  
+  let html = '';
+  
+  // Threshold line
+  const thresholdY = scaleY(0.85);
+  html += `<div class="drift-threshold" style="top:${thresholdY}px;"></div>`;
+  html += `<div class="drift-label" style="top:${thresholdY - 15}px; right:20px; color:var(--warn);">Threshold: 0.85</div>`;
+  
+  // Labels dos eixos
+  for (let i = 1; i <= 30; i += 5) {
+    const x = scaleX(i);
+    html += `<div class="drift-label" style="left:${x}px; bottom:10px; transform:translateX(-50%);">Dia ${i}</div>`;
+  }
+  for (let v = 0.75; v <= 0.95; v += 0.05) {
+    const y = scaleY(v);
+    html += `<div class="drift-label" style="left:5px; top:${y}px; transform:translateY(-50%);">${v.toFixed(2)}</div>`;
+  }
+  
+  // Lines connecting points
+  for (let i = 0; i < data.length - 1; i++) {
+    const p1 = data[i];
+    const p2 = data[i + 1];
+    const x1 = scaleX(p1.day);
+    const y1 = scaleY(p1.value);
+    const x2 = scaleX(p2.day);
+    const y2 = scaleY(p2.value);
+    const length = Math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2);
+    const angle = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+    html += `<div class="drift-line" style="left:${x1}px; top:${y1}px; width:${length}px; transform:rotate(${angle}deg);"></div>`;
+  }
+  
+  // Points
+  data.forEach(d => {
+    const x = scaleX(d.day);
+    const y = scaleY(d.value);
+    const isAlert = d.value < 0.85;
+    const isVisible = d.day <= day;
+    if (isVisible) {
+      html += `<div class="drift-point ${isAlert ? 'alert' : ''}" style="left:${x}px; top:${y}px;" title="Dia ${d.day}: ${d.value.toFixed(3)}"></div>`;
+    }
+  });
+  
+  container.innerHTML = html;
+  
+  // Atualiza status
+  const currentValue = data[day - 1].value;
+  const statusEl = document.getElementById('driftStatus');
+  const actionEl = document.getElementById('driftAction');
+  
+  if (currentValue >= 0.90) {
+    statusEl.textContent = '✅ Excelente — modelo operando acima do esperado';
+    statusEl.style.color = 'var(--success)';
+    actionEl.textContent = 'Nenhuma ação necessária';
+  } else if (currentValue >= 0.85) {
+    statusEl.textContent = '⚠️ Atenção — modelo dentro do esperado, mas monitorando';
+    statusEl.style.color = 'var(--warn)';
+    actionEl.textContent = 'Monitorar de perto, avaliar golden dataset';
+  } else {
+    statusEl.textContent = '🚨 Crítico — modelo abaixo do threshold';
+    statusEl.style.color = 'var(--error)';
+    actionEl.textContent = 'Investigar causa, considerar rollback ou re-treinamento';
+  }
+}
+
+document.getElementById('driftDay').addEventListener('input', renderDriftChart);
+renderDriftChart();
+
+// ===== RAGAS EVALUATION =====
+function runEvaluation() {
+  const model = document.getElementById('evalModel').value;
+  const topK = parseInt(document.getElementById('evalTopK').value);
+  document.getElementById('topkVal').textContent = topK;
+  
+  const results = {
+    baseline: { faithfulness: 0.85, relevancy: 0.82, precision: 0.78, recall: 0.75 },
+    v2: { faithfulness: 0.92, relevancy: 0.88, precision: 0.85, recall: 0.83 },
+    v3: { faithfulness: 0.94, relevancy: 0.91, precision: 0.89, recall: 0.87 }
+  };
+  
+  // Ajusta baseado no top-K
+  const topKFactor = topK / 5;
+  const r = results[model];
+  const adjusted = {
+    faithfulness: Math.min(0.98, r.faithfulness * (1 + (topKFactor - 1) * 0.02)),
+    relevancy: Math.min(0.98, r.relevancy * (1 + (topKFactor - 1) * 0.03)),
+    precision: Math.min(0.98, r.precision * (1 - (topKFactor - 1) * 0.05)),
+    recall: Math.min(0.98, r.recall * (1 + (topKFactor - 1) * 0.08))
+  };
+  
+  const container = document.getElementById('evalResults');
+  container.innerHTML = `
+    <div style="margin-top:14px; padding:16px; background:var(--bg); border-radius:8px;">
+      <h4 style="color:var(--accent-2); margin-bottom:14px;">Resultados da avaliação</h4>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px;">
+        <div style="padding:12px; background:var(--bg-3); border-radius:6px; text-align:center;">
+          <div style="font-size:11px; color:var(--text-dim); text-transform:uppercase; margin-bottom:6px;">Faithfulness</div>
+          <div style="font-size:24px; font-weight:700; color:${adjusted.faithfulness >= 0.90 ? 'var(--success)' : adjusted.faithfulness >= 0.85 ? 'var(--warn)' : 'var(--error)'};">${adjusted.faithfulness.toFixed(2)}</div>
+        </div>
+        <div style="padding:12px; background:var(--bg-3); border-radius:6px; text-align:center;">
+          <div style="font-size:11px; color:var(--text-dim); text-transform:uppercase; margin-bottom:6px;">Answer Relevancy</div>
+          <div style="font-size:24px; font-weight:700; color:${adjusted.relevancy >= 0.85 ? 'var(--success)' : adjusted.relevancy >= 0.80 ? 'var(--warn)' : 'var(--error)'};">${adjusted.relevancy.toFixed(2)}</div>
+        </div>
+        <div style="padding:12px; background:var(--bg-3); border-radius:6px; text-align:center;">
+          <div style="font-size:11px; color:var(--text-dim); text-transform:uppercase; margin-bottom:6px;">Context Precision</div>
+          <div style="font-size:24px; font-weight:700; color:${adjusted.precision >= 0.80 ? 'var(--success)' : adjusted.precision >= 0.75 ? 'var(--warn)' : 'var(--error)'};">${adjusted.precision.toFixed(2)}</div>
+        </div>
+        <div style="padding:12px; background:var(--bg-3); border-radius:6px; text-align:center;">
+          <div style="font-size:11px; color:var(--text-dim); text-transform:uppercase; margin-bottom:6px;">Context Recall</div>
+          <div style="font-size:24px; font-weight:700; color:${adjusted.recall >= 0.80 ? 'var(--success)' : adjusted.recall >= 0.75 ? 'var(--warn)' : 'var(--error)'};">${adjusted.recall.toFixed(2)}</div>
+        </div>
+      </div>
+      <div style="margin-top:14px; padding:12px; background:var(--bg-3); border-radius:6px; font-size:13px;">
+        <strong>Status:</strong> <span style="color:${adjusted.faithfulness >= 0.90 ? 'var(--success)' : 'var(--warn)'};">${adjusted.faithfulness >= 0.90 ? '✅ Aprovado para produção' : '⚠️ Melhorias necessárias'}</span>
+      </div>
+    </div>
+  `;
+}
+
+runEvaluation();
+
+// ===== CI/CD PIPELINE =====
+const pipelineStages = [
+  { icon: '🧪', title: 'Testes unitários', desc: 'pytest tests/', status: 'pending' },
+  { icon: '📊', title: 'Avaliação RAG', desc: 'RAGAS no golden dataset', status: 'pending' },
+  { icon: '✅', title: 'Check metrics', desc: 'faithfulness >= 0.90, relevancy >= 0.85', status: 'pending' },
+  { icon: '📝', title: 'Log no MLflow', desc: 'Registra experimento e métricas', status: 'pending' },
+  { icon: '🚀', title: 'Deploy', desc: 'Docker → Kubernetes', status: 'pending' },
+  { icon: '🔍', title: 'Smoke test', desc: 'Testa endpoint em produção', status: 'pending' },
+  { icon: '✅', title: 'Concluído', desc: 'Pipeline executado com sucesso', status: 'pending' }
+];
+
+function renderPipeline() {
+  const container = document.getElementById('pipelineViz');
+  let html = '';
+  pipelineStages.forEach((stage, i) => {
+    html += `
+      <div class="pipeline-stage ${stage.status}" id="stage-${i}">
+        <div class="stage-icon">${stage.icon}</div>
+        <div class="stage-content">
+          <div class="stage-title">${stage.title}</div>
+          <div class="stage-desc">${stage.desc}</div>
+        </div>
+        <div class="stage-status ${stage.status}">${stage.status === 'pending' ? '⏸ Aguardando' : stage.status === 'running' ? '▶ Executando' : stage.status === 'active' ? '✅ Concluído' : '❌ Falhou'}</div>
+      </div>
+    `;
+  });
+  container.innerHTML = html;
+}
+
+function runPipeline() {
+  renderPipeline();
+  let currentStage = 0;
+  
+  const interval = setInterval(() => {
+    if (currentStage >= pipelineStages.length) {
+      clearInterval(interval);
+      return;
+    }
+    
+    // Atualiza estágio atual
+    pipelineStages[currentStage].status = 'running';
+    renderPipeline();
+    
+    setTimeout(() => {
+      pipelineStages[currentStage].status = 'active';
+      currentStage++;
+      renderPipeline();
+    }, 800);
+  }, 1000);
+}
+
+renderPipeline();
+
+// ===== COST CALCULATOR =====
+function calculateCost() {
+  const reqPerDay = parseInt(document.getElementById('reqPerDay').value);
+  const model = document.getElementById('costModel').value;
+  const inputTokens = parseInt(document.getElementById('inputTokens').value);
+  const outputTokens = parseInt(document.getElementById('outputTokens').value);
+  const cacheRate = parseInt(document.getElementById('cacheRate').value) / 100;
+  
+  document.getElementById('reqVal').textContent = reqPerDay;
+  document.getElementById('inputVal').textContent = inputTokens;
+  document.getElementById('outputVal').textContent = outputTokens;
+  document.getElementById('cacheVal').textContent = `${(cacheRate * 100).toFixed(0)}%`;
+  
+  const prices = {
+    gpt4: { input: 10, output: 30 },
+    claude: { input: 3, output: 15 },
+    llama: { input: 0, output: 0 },
+    mistral: { input: 0, output: 0 }
+  };
+  
+  const price = prices[model];
+  const effectiveReqs = reqPerDay * (1 - cacheRate);
+  const dailyInputCost = (effectiveReqs * inputTokens / 1000000) * price.input;
+  const dailyOutputCost = (effectiveReqs * outputTokens / 1000000) * price.output;
+  const dailyCost = dailyInputCost + dailyOutputCost;
+  const monthlyCost = dailyCost * 30;
+  
+  // Adiciona custo de GPU local para modelos locais
+  const gpuCost = (model === 'llama' || model === 'mistral') ? 0.50 : 0;
+  const totalMonthlyCost = monthlyCost + (gpuCost * 30);
+  
+  const container = document.getElementById('costCalc');
+  container.innerHTML = `
+    <div class="cost-row">
+      <div class="cost-label">Requisições efetivas/dia (após cache)</div>
+      <div class="cost-value">${effectiveReqs.toFixed(0)}</div>
+      <div class="cost-total">-</div>
+    </div>
+    <div class="cost-row">
+      <div class="cost-label">Custo input/dia</div>
+      <div class="cost-value">${inputTokens * effectiveReqs} tokens</div>
+      <div class="cost-total">$${dailyInputCost.toFixed(2)}</div>
+    </div>
+    <div class="cost-row">
+      <div class="cost-label">Custo output/dia</div>
+      <div class="cost-value">${outputTokens * effectiveReqs} tokens</div>
+      <div class="cost-total">$${dailyOutputCost.toFixed(2)}</div>
+    </div>
+    ${gpuCost > 0 ? `
+    <div class="cost-row">
+      <div class="cost-label">Custo GPU local/dia</div>
+      <div class="cost-value">Energia elétrica</div>
+      <div class="cost-total">$${gpuCost.toFixed(2)}</div>
+    </div>
+    ` : ''}
+    <div class="cost-summary">
+      <div class="total-label">Custo mensal estimado</div>
+      <div class="total-value">$${totalMonthlyCost.toFixed(2)}</div>
+      <div class="total-period">${(totalMonthlyCost / reqPerDay / 30 * 1000).toFixed(3)} por 1000 requisições</div>
+    </div>
+  `;
+}
+
+document.getElementById('reqPerDay').addEventListener('input', calculateCost);
+document.getElementById('costModel').addEventListener('change', calculateCost);
+document.getElementById('inputTokens').addEventListener('input', calculateCost);
+document.getElementById('outputTokens').addEventListener('input', calculateCost);
+document.getElementById('cacheRate').addEventListener('input', calculateCost);
+
+calculateCost();
+
+// ===== SCALABILITY =====
+function renderScaling() {
+  const rpm = parseInt(document.getElementById('loadRPM').value);
+  const instances = parseInt(document.getElementById('instances').value);
+  document.getElementById('rpmVal').textContent = rpm;
+  document.getElementById('instVal').textContent = instances;
+  
+  const capacityPerInstance = 150;
+  const totalCapacity = instances * capacityPerInstance;
+  const utilization = (rpm / totalCapacity) * 100;
+  const avgLatency = 1.5 + (utilization / 100) * 2;
+  const errorRate = utilization > 90 ? (utilization - 90) * 0.5 : 0;
+  
+  let status, statusColor;
+  if (utilization < 70) {
+    status = '✅ Saudável';
+    statusColor = 'var(--success)';
+  } else if (utilization < 90) {
+    status = '⚠️ Alta utilização';
+    statusColor = 'var(--warn)';
+  } else {
+    status = '🚨 Sobrecarga';
+    statusColor = 'var(--error)';
+  }
+  
+  const container = document.getElementById('scalingOutput');
+  container.innerHTML = `
+    <div style="margin-top:14px; padding:16px; background:var(--bg); border-radius:8px;">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px; margin-bottom:14px;">
+        <div style="padding:12px; background:var(--bg-3); border-radius:6px; text-align:center;">
+          <div style="font-size:11px; color:var(--text-dim); text-transform:uppercase; margin-bottom:6px;">Capacidade total</div>
+          <div style="font-size:24px; font-weight:700; color:var(--accent-2);">${totalCapacity} RPM</div>
+        </div>
+        <div style="padding:12px; background:var(--bg-3); border-radius:6px; text-align:center;">
+          <div style="font-size:11px; color:var(--text-dim); text-transform:uppercase; margin-bottom:6px;">Utilização</div>
+          <div style="font-size:24px; font-weight:700; color:${statusColor};">${utilization.toFixed(0)}%</div>
+        </div>
+        <div style="padding:12px; background:var(--bg-3); border-radius:6px; text-align:center;">
+          <div style="font-size:11px; color:var(--text-dim); text-transform:uppercase; margin-bottom:6px;">Latência média</div>
+          <div style="font-size:24px; font-weight:700; color:var(--accent-2);">${avgLatency.toFixed(1)}s</div>
+        </div>
+        <div style="padding:12px; background:var(--bg-3); border-radius:6px; text-align:center;">
+          <div style="font-size:11px; color:var(--text-dim); text-transform:uppercase; margin-bottom:6px;">Taxa de erro</div>
+          <div style="font-size:24px; font-weight:700; color:${errorRate > 0 ? 'var(--error)' : 'var(--success)'};">${errorRate.toFixed(1)}%</div>
+        </div>
+      </div>
+      <div style="padding:12px; background:var(--bg-3); border-radius:6px; font-size:13px;">
+        <strong>Status:</strong> <span style="color:${statusColor};">${status}</span><br>
+        <strong>Recomendação:</strong> ${utilization > 90 ? '🚨 Adicionar mais instâncias imediatamente' : utilization > 70 ? '⚠️ Considerar auto-scaling' : '✅ Sistema operando normalmente'}
+      </div>
+    </div>
+  `;
+}
+
+document.getElementById('loadRPM').addEventListener('input', renderScaling);
+document.getElementById('instances').addEventListener('input', renderScaling);
+renderScaling();
+
+// ===== QUIZ =====
+document.querySelectorAll('.quiz-q').forEach(q => {
+  const correct = parseInt(q.dataset.correct);
+  const feedback = q.querySelector('.quiz-feedback');
+  q.querySelectorAll('.quiz-opt').forEach(opt => {
+    opt.addEventListener('click', () => {
+      const idx = parseInt(opt.dataset.idx);
+      q.querySelectorAll('.quiz-opt').forEach(o => o.classList.remove('correct', 'wrong'));
+      if (idx === correct) {
+        opt.classList.add('correct');
+        feedback.textContent = '✅ Correto!';
+        feedback.style.color = 'var(--success)';
+      } else {
+        opt.classList.add('wrong');
+        q.querySelector(`[data-idx="${correct}"]`).classList.add('correct');
+        feedback.textContent = '❌ Não foi dessa vez. A resposta correta está destacada.';
+        feedback.style.color = 'var(--error)';
+      }
+      feedback.style.display = 'block';
+    });
+  });
+});
+</script>
+
+</body>
+</html>

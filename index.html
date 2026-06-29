@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IA do Zero — Hub do Curso Completo de Inteligência Artificial</title>
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --bg-2: #111827;
+    --bg-3: #1a2235;
+    --border: #2a3550;
+    --text: #e4e9f2;
+    --text-dim: #8b95a8;
+    --accent: #7c5cff;
+    --accent-2: #00d4ff;
+    --success: #10b981;
+    --warn: #f59e0b;
+    --error: #ef4444;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ── Background layers ── */
+  .bg-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 0;
+    animation: float 12s ease-in-out infinite;
+  }
+  .orb-1 { width: 500px; height: 500px; background: var(--accent); top: -10%; left: -5%; animation-delay: 0s; }
+  .orb-2 { width: 400px; height: 400px; background: var(--accent-2); top: 40%; right: -8%; animation-delay: -4s; }
+  .orb-3 { width: 350px; height: 350px; background: #10b981; bottom: -5%; left: 30%; animation-delay: -8s; opacity: 0.2; }
+
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -20px) scale(1.05); }
+    66% { transform: translate(-20px, 15px) scale(0.95); }
+  }
+
+  .grid-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(124, 92, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124, 92, 255, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
+  }
+
+  /* ── Nav ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: rgba(10, 14, 26, 0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    z-index: 200;
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  nav .logo {
+    font-weight: 700; font-size: 18px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    text-decoration: none;
+  }
+  nav .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+  nav .nav-links a {
+    color: var(--text-dim); text-decoration: none; font-size: 13px;
+    padding: 6px 12px; border-radius: 6px; transition: all 0.2s;
+  }
+  nav .nav-links a:hover { color: var(--text); background: var(--bg-3); }
+
+  /* ── Hero ── */
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 24px 80px;
+  }
+
+  .hero .tag {
+    display: inline-block;
+    padding: 6px 16px;
+    background: rgba(26, 34, 53, 0.8);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    font-size: 12px;
+    color: var(--accent-2);
+    margin-bottom: 24px;
+    backdrop-filter: blur(8px);
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero h1 {
+    font-size: clamp(40px, 7vw, 72px);
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1.05;
+    margin-bottom: 20px;
+    animation: fadeUp 0.8s ease 0.1s both;
+  }
+  .hero h1 .gradient {
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 40%, var(--accent-2) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    background-size: 200% auto;
+    animation: shimmer 6s linear infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
+  }
+
+  .hero p {
+    color: var(--text-dim);
+    font-size: clamp(16px, 2.5vw, 20px);
+    max-width: 640px;
+    margin-bottom: 36px;
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 0.8s ease 0.3s both;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat .num {
+    font-size: 32px;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .stat .label {
+    font-size: 12px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+
+  .hero-cta {
+    margin-top: 40px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 0.8s ease 0.4s both;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s;
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), #5a3fd4);
+    color: #fff;
+    box-shadow: 0 4px 24px rgba(124, 92, 255, 0.4);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(124, 92, 255, 0.55);
+  }
+  .btn-ghost {
+    background: rgba(26, 34, 53, 0.6);
+    color: var(--text);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(8px);
+  }
+  .btn-ghost:hover {
+    border-color: var(--accent);
+    background: rgba(124, 92, 255, 0.1);
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-dim);
+    font-size: 12px;
+    animation: bounce 2s ease infinite;
+  }
+  .scroll-hint .arrow {
+    width: 24px;
+    height: 24px;
+    border-right: 2px solid var(--accent-2);
+    border-bottom: 2px solid var(--accent-2);
+    transform: rotate(45deg);
+    opacity: 0.6;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Main content ── */
+  main {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px 100px;
+  }
+
+  .phase-section {
+    margin-bottom: 64px;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .phase-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .phase-badge {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .phase-badge.fundamentos { background: linear-gradient(135deg, rgba(124,92,255,0.3), rgba(124,92,255,0.1)); border: 1px solid rgba(124,92,255,0.4); }
+  .phase-badge.linguagem { background: linear-gradient(135deg, rgba(0,212,255,0.3), rgba(0,212,255,0.1)); border: 1px solid rgba(0,212,255,0.4); }
+  .phase-badge.aplicacoes { background: linear-gradient(135deg, rgba(16,185,129,0.3), rgba(16,185,129,0.1)); border: 1px solid rgba(16,185,129,0.4); }
+  .phase-badge.producao { background: linear-gradient(135deg, rgba(245,158,11,0.3), rgba(245,158,11,0.1)); border: 1px solid rgba(245,158,11,0.4); }
+
+  .phase-header h2 {
+    font-size: clamp(22px, 3vw, 28px);
+    font-weight: 700;
+  }
+  .phase-header p {
+    font-size: 14px;
+    color: var(--text-dim);
+    margin-top: 2px;
+  }
+
+  /* ── Module cards ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+  }
+
+  .module-card {
+    position: relative;
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: rgba(17, 24, 39, 0.7);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+    overflow: hidden;
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.1s;
+    backdrop-filter: blur(12px);
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+
+  .module-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(124, 92, 255, 0.08), rgba(0, 212, 255, 0.04));
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+  .module-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--card-accent, var(--accent)), var(--card-accent-2, var(--accent-2)));
+    opacity: 0.6;
+    transition: opacity 0.3s;
+  }
+
+  .module-card:hover {
+    border-color: rgba(124, 92, 255, 0.5);
+    box-shadow:
+      0 0 0 1px rgba(124, 92, 255, 0.15),
+      0 20px 50px rgba(0, 0, 0, 0.4),
+      0 0 40px rgba(124, 92, 255, 0.12);
+  }
+  .module-card:hover::before { opacity: 1; }
+  .module-card:hover::after { opacity: 1; }
+
+  .module-card .glow {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--card-accent, var(--accent)) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    filter: blur(40px);
+  }
+  .module-card:hover .glow { opacity: 0.15; }
+
+  .card-top {
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .module-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 10px;
+    background: linear-gradient(135deg, var(--card-accent, var(--accent)), var(--card-accent-2, var(--accent-2)));
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(124, 92, 255, 0.3);
+  }
+
+  .module-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 1;
+    transition: color 0.2s;
+  }
+  .module-card:hover h3 { color: var(--accent-2); }
+
+  .module-card .desc {
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.55;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    position: relative;
+    z-index: 1;
+  }
+  .card-chips span {
+    font-size: 11px;
+    padding: 4px 10px;
+    background: rgba(26, 34, 53, 0.8);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    color: var(--text-dim);
+  }
+
+  .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(42, 53, 80, 0.6);
+    position: relative;
+    z-index: 1;
+  }
+  .card-footer .enter {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent-2);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: gap 0.2s;
+  }
+  .module-card:hover .enter { gap: 10px; }
+
+  .card-footer .duration {
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+
+  /* Phase accent overrides */
+  .phase-fundamentos .module-card { --card-accent: #7c5cff; --card-accent-2: #9d7fff; }
+  .phase-linguagem .module-card { --card-accent: #00d4ff; --card-accent-2: #7c5cff; }
+  .phase-aplicacoes .module-card { --card-accent: #10b981; --card-accent-2: #00d4ff; }
+  .phase-producao .module-card { --card-accent: #f59e0b; --card-accent-2: #ef4444; }
+
+  /* ── Progress tracker ── */
+  .progress-bar-wrap {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 200;
+    background: rgba(10, 14, 26, 0.9);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transform: translateY(100%);
+    transition: transform 0.4s ease;
+  }
+  .progress-bar-wrap.show { transform: translateY(0); }
+
+  .progress-bar-wrap .label {
+    font-size: 12px;
+    color: var(--text-dim);
+    white-space: nowrap;
+  }
+  .progress-track {
+    flex: 1;
+    height: 6px;
+    background: var(--bg-3);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    border-radius: 3px;
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+  .progress-count {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent-2);
+    white-space: nowrap;
+  }
+
+  /* ── Footer ── */
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 40px 24px 80px;
+    color: var(--text-dim);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  footer strong {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+
+  @media (max-width: 640px) {
+    nav .nav-links { display: none; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 20px; }
+    .stat .num { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<canvas class="bg-canvas" id="particles"></canvas>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+<div class="grid-overlay"></div>
+
+<nav>
+  <a href="index.html" class="logo"><span style="display:inline-flex; align-items:center; gap:8px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00d4ff" /><stop offset="100%" stop-color="#7c5cff" /></linearGradient></defs><path d="M12 2L2 7l10 5 10-5-10-5z" /><path d="M2 17l10 5 10-5" /><path d="M2 12l10 5 10-5" /></svg>IA do Zero</span></a>
+  <div class="nav-links">
+    <a href="#fundamentos">Fundamentos</a>
+    <a href="#linguagem">Linguagem</a>
+    <a href="#aplicacoes">Aplicações</a>
+    <a href="#producao">Produção</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="tag">Curso Interativo · 2026 · Do zero ao RAG</div>
+  <h1><span class="gradient">Inteligência Artificial</span><br>do jeito fácil</h1>
+  <p>12 módulos interativos com analogias, demos ao vivo e exercícios práticos. Do teste de Turing ao fine-tuning — tudo conectado em uma jornada guiada.</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="num">12</div><div class="label">Módulos</div></div>
+    <div class="stat"><div class="num">4</div><div class="label">Fases</div></div>
+    <div class="stat"><div class="num">100%</div><div class="label">Interativo</div></div>
+  </div>
+  <div class="hero-cta">
+    <a href="00- Introdução à IA.html" class="btn btn-primary">▶ Começar do zero</a>
+    <a href="#fundamentos" class="btn btn-ghost">Ver trilha completa</a>
+  </div>
+  <div class="scroll-hint">
+    <span>Explore os módulos</span>
+    <div class="arrow"></div>
+  </div>
+</section>
+
+<main>
+
+  <section class="phase-section phase-fundamentos" id="fundamentos">
+    <div class="phase-header">
+      <div class="phase-badge fundamentos">🧱</div>
+      <div>
+        <h2>Fase 1 — Fundamentos</h2>
+        <p>História, machine learning e redes neurais — a base de tudo</p>
+      </div>
+    </div>
+    <div class="cards-grid">
+
+      <a href="00- Introdução à IA.html" class="module-card" data-module="0">
+        <div class="glow"></div>
+        <div class="card-top">
+          <span class="module-num">M0</span>
+        </div>
+        <h3>Introdução à Inteligência Artificial</h3>
+        <p class="desc">Antes de construir sistemas de IA, precisamos entender o que é — e o que não é. Uma jornada de Turing aos LLMs, com analogias do mundo real.</p>
+        <div class="card-chips">
+          <span>História</span><span>Paradigmas</span><span>ML vs DL</span><span>AGI</span>
+        </div>
+        <div class="card-footer">
+          <span class="enter">Entrar no módulo →</span>
+          <span class="duration">~45 min</span>
+        </div>
+      </a>
+
+      <a href="01 - Machine Learning.html" class="module-card" data-module="1">
+        <div class="glow"></div>
+        <div class="card-top">
+          <span class="module-num">M1</span>
+        </div>
+        <h3>Machine Learning Clássico</h3>
+        <p class="desc">Como máquinas aprendem com dados — antes das redes neurais. Regressão, classificação, clustering e os fundamentos que sustentam todo o resto.</p>
+        <div class="card-chips">
+          <span>Regressão</span><span>Classificação</span><span>Clustering</span><span>Python</span>
+        </div>
+        <div class="card-footer">
+          <span class="enter">Entrar no módulo →</span>
+          <span class="duration">~60 min</span>
+        </div>
+      </a>
+
+      <a href="02 - Redes Neurais.html" class="module-card" data-module="2">
+        <div class="glow"></div>
+        <div class="card-top">
+          <span class="module-num">M2</span>
+        </div>
+        <h3>Redes Neurais</h3>
+        <p class="desc">A arquitetura que tornou possível o Deep Learning. Neurônios artificiais, camadas, backpropagation e como redes aprendem representações complexas.</p>
+        <div class="card-chips">
+          <span>Neurônios</span><span>Camadas</span><span>Backprop</span><span>Deep Learning</span>
+        </div>
+        <div class="card-footer">
+          <span class="enter">Entrar no módulo →</span>
+          <span class="duration">~55 min</span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="phase-section phase-linguagem" id="linguagem">
+    <div class="phase-header">
+      <div class="phase-badge linguagem">💬</div>
+      <div>
+        <h2>Fase 2 — Linguagem</h2>
+        <p>NLP, Transformers, LLMs e a arte de escrever prompts</p>
+      </div>
+    </div>
+    <div class="cards-grid">
+
+      <a href="03 - Processamento de Linguagem Natural.html" class="module-card" data-module="3">
+        <div class="glow"></div>
+        <div class="card-top">
+          <span class="module-num">M3</span>
+        </div>
+        <h3>Processamento de Linguagem Natural</h3>
+        <p class="desc">Como máquinas entendem texto — a base dos LLMs. Tokenização, embeddings de palavras, RNNs e a evolução até os Transformers.</p>
+        <div class="card-chips">
+          <span>Tokenização</span><span>Embeddings</span><span>RNN</span>
+        </div>
+        <div class="card-footer">
+          <span class="enter">Entrar no módulo →</span>
+          <span class="duration">~50 min</span>
+        </div>
+      </a>
+
+      <a href="04 - Transformers.html" class="module-card" data-module="4">
+        <div class="glow"></div>
+        <div class="card-top">
+          <span class="module-num">M4</span>
+        </div>
+        <h3>Transformers — A Revolução</h3>
+        <p class="desc">O paper "Attention is All You Need" (2017) e a arquitetura que mudou tudo. Self-attention, multi-head attention, BERT, GPT.</p>
+        <div class="card-chips">
+          <span>Attention</span><span>BERT</span><span>GPT</span>
+        </div>
+        <div class="card-footer">
+          <span class="enter">Entrar no módulo →</span>
+          <span class="duration">~55 min</span>
+        </div>
+      </a>
+
+      <a href="05 - LLMs (Grandes Modelos de Linguagem).html" class="module-card" data-module="5">
+        <div class="glow"></div>
+        <div class="card-top">
+          <span class="module-num">M5</span>
+        </div>
+        <h3>LLMs — Grandes Modelos de Linguagem</h3>
+        <p class="desc">GPT, Claude, Llama — como funcionam os modelos que geram texto. Pré-treinamento, fine-tuning, RLHF, context window e como escolher o modelo certo.</p>
+        <div class="card-chips">
+          <span>GPT</span><span>RLHF</span><span>Context Window</span>
+        </div>
+        <div class="card-footer">
+          <span class="enter">Entrar no módulo →</span>
+          <span class="duration">~60 min</span>
+        </div>
+      </a>
+
+      <a href="06 - Prompt Engineering.html" class="module-card" data-module="6">
+        <div class="glow"></div>
+        <div class="card-top">
+          <span class="module-num">M6</span>
+        </div>
+        <h3>Prompt Engineering</h3>
+        <p class="desc">A arte de "conversar" com LLMs. Como escrever instruções eficazes para obter respostas precisas, fundamentadas e no formato desejado.</p>
+        <div class="card-chips">
+          <span>Zero-shot</span><span>Few-shot</span><span>Chain-of-Thought</span>
+        </div>
+        <div class="card-footer">
+          <span class="enter">Entrar no módulo →</span>
+          <span class="duration">~45 min</span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="phase-section phase-aplicacoes" id="aplicacoes">
+    <div class="phase-header">
+      <div class="phase-badge aplicacoes">🚀</div>
+      <div>
+        <h2>Fase 3 — Aplicações</h2>
+        <p>RAG na prática e modelos que enxergam, ouvem e falam</p>
+      </div>
+    </div>
+    <div class="cards-grid">
+
+      <a href="07 - RAG (Retrieval-Augmented Generation).html" class="module-card" data-module="7">
+        <div class="glow"></div>
+        <div class="card-top">
+          <span class="module-num">M7</span>
+        </div>
+        <h3>RAG — Retrieval-Augmented Generation</h3>
+        <p class="desc">O clímax do curso! Parsing, chunking, embeddings, busca vetorial, reranking, prompts e deploy. Construa um RAG completo do zero.</p>
+        <div class="card-chips">
+          <span>Embeddings</span><span>Vector DB</span><span>Pipeline</span>
+        </div>
+        <div class="card-footer">
+          <span class="enter">Entrar no módulo →</span>
+          <span class="duration">~70 min</span>
+        </div>
+      </a>
+
+      <a href="08 - Agents e Tool Use.html" class="module-card" data-module="8">
+        <div class="glow"></div>
+        <div class="card-top">
+          <span class="module-num">M8</span>
+        </div>
+        <h3>Agents e Tool Use</h3>
+        <p class="desc">LLMs que agem no mundo real. Function calling, ReAct, multi-agent systems e agentic RAG. O modelo decide quando buscar, o que buscar e se precisa buscar mais.</p>
+        <div class="card-chips">
+          <span>Function Calling</span><span>ReAct</span><span>Multi-Agent</span><span>Agentic RAG</span><span>Tool Use</span>
+        </div>
+        <div class="card-footer">
+          <span class="enter">Entrar no módulo →</span>
+          <span class="duration">~55 min</span>
+        </div>
+      </a>
+
+      <a href="09 - Modelos Multimodais.html" class="module-card" data-module="9">
+        <div class="glow"></div>
+        <div class="card-top">
+          <span class="module-num">M9</span>
+        </div>
+        <h3>Modelos Multimodais</h3>
+        <p class="desc">LLMs que enxergam, ouvem e falam. Vision-Language Models, OCR inteligente, speech-to-text e RAG multimodal.</p>
+        <div class="card-chips">
+          <span>Vision</span><span>OCR</span><span>Speech</span>
+        </div>
+        <div class="card-footer">
+          <span class="enter">Entrar no módulo →</span>
+          <span class="duration">~50 min</span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="phase-section phase-producao" id="producao">
+    <div class="phase-header">
+      <div class="phase-badge producao">🏭</div>
+      <div>
+        <h2>Fase 4 — Produção</h2>
+        <p>Adaptar modelos ao seu domínio e colocar IA em produção</p>
+      </div>
+    </div>
+    <div class="cards-grid">
+
+      <a href="10 - Fine-Tuning e Treinamento Próprio.html" class="module-card" data-module="10">
+        <div class="glow"></div>
+        <div class="card-top">
+          <span class="module-num">M10</span>
+        </div>
+        <h3>Fine-Tuning e Treinamento Próprio</h3>
+        <p class="desc">Quando RAG não basta — adaptar o modelo ao seu domínio. LoRA, QLoRA, datasets de treinamento e o combo RAG + Fine-tuning.</p>
+        <div class="card-chips">
+          <span>LoRA</span><span>QLoRA</span><span>Datasets</span>
+        </div>
+        <div class="card-footer">
+          <span class="enter">Entrar no módulo →</span>
+          <span class="duration">~55 min</span>
+        </div>
+      </a>
+
+      <a href="11 - MLOps e Produção.html" class="module-card" data-module="11">
+        <div class="glow"></div>
+        <div class="card-top">
+          <span class="module-num">M11</span>
+        </div>
+        <h3>MLOps e Produção</h3>
+        <p class="desc">Colocar IA no mundo real. Observabilidade, versionamento, monitoramento de drift, CI/CD para IA, custos e escalabilidade. Como manter sistemas funcionando 24/7.</p>
+        <div class="card-chips">
+          <span>Observabilidade</span><span>Versionamento</span><span>Drift Detection</span><span>CI/CD</span><span>Custos</span>
+        </div>
+        <div class="card-footer">
+          <span class="enter">Entrar no módulo →</span>
+          <span class="duration">~60 min</span>
+        </div>
+      </a>
+
+      <a href="12 - Ética, Segurança e Futuro.html" class="module-card" data-module="12">
+        <div class="glow"></div>
+        <div class="card-top">
+          <span class="module-num">M12</span>
+        </div>
+        <h3>Ética, Segurança e Futuro</h3>
+        <p class="desc">O último módulo do curso. Viés em IA, privacidade, regulamentação, deepfakes, AGI e o futuro do trabalho. Como construir IA de forma responsável — e para onde estamos indo.</p>
+        <div class="card-chips">
+          <span>Viés</span><span>Privacidade</span><span>Regulamentação</span><span>Deepfakes</span><span>AGI</span>
+        </div>
+        <div class="card-footer">
+          <span class="enter">Entrar no módulo →</span>
+          <span class="duration">~60 min</span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p><strong><span style="display:inline-flex; align-items:center; gap:8px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00d4ff" /><stop offset="100%" stop-color="#7c5cff" /></linearGradient></defs><path d="M12 2L2 7l10 5 10-5-10-5z" /><path d="M2 17l10 5 10-5" /><path d="M2 12l10 5 10-5" /></svg>IA do Zero</span></strong> — Curso Completo de Inteligência Artificial · Guias interativos · 2026</p>
+</footer>
+
+<div class="progress-bar-wrap" id="progressBar">
+  <span class="label">Progresso</span>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <span class="progress-count" id="progressCount">0 / 12</span>
+</div>
+
+<script>
+(function () {
+  /* ── Particle network canvas ── */
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  let w, h, mouse = { x: -1000, y: -1000 };
+
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+
+  function initParticles() {
+    const count = Math.min(80, Math.floor(w * h / 18000));
+    particles = Array.from({ length: count }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: (Math.random() - 0.5) * 0.4,
+      r: Math.random() * 2 + 1
+    }));
+  }
+
+  function drawParticles() {
+    ctx.clearRect(0, 0, w, h);
+    const maxDist = 140;
+
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < 0 || p.x > w) p.vx *= -1;
+      if (p.y < 0 || p.y > h) p.vy *= -1;
+
+      const dx = mouse.x - p.x;
+      const dy = mouse.y - p.y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 180) {
+        p.x -= dx * 0.008;
+        p.y -= dy * 0.008;
+      }
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(124, 92, 255, 0.5)';
+      ctx.fill();
+
+      for (let j = i + 1; j < particles.length; j++) {
+        const q = particles[j];
+        const d = Math.hypot(p.x - q.x, p.y - q.y);
+        if (d < maxDist) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(q.x, q.y);
+          ctx.strokeStyle = `rgba(124, 92, 255, ${0.12 * (1 - d / maxDist)})`;
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(drawParticles);
+  }
+
+  resize();
+  initParticles();
+  drawParticles();
+  window.addEventListener('resize', () => { resize(); initParticles(); });
+  window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+
+  /* ── 3D tilt on cards ── */
+  document.querySelectorAll('.module-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const cx = rect.width / 2;
+      const cy = rect.height / 2;
+      const rotateX = ((y - cy) / cy) * -6;
+      const rotateY = ((x - cx) / cx) * 6;
+      card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+
+      const glow = card.querySelector('.glow');
+      if (glow) {
+        glow.style.left = x + 'px';
+        glow.style.top = y + 'px';
+      }
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+
+  /* ── Scroll reveal ── */
+  const sections = document.querySelectorAll('.phase-section');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  sections.forEach(s => observer.observe(s));
+
+  /* ── Progress tracker (localStorage) ── */
+  const TOTAL = 12;
+  const STORAGE_KEY = 'ia-facil-progress';
+  const progressBar = document.getElementById('progressBar');
+  const progressFill = document.getElementById('progressFill');
+  const progressCount = document.getElementById('progressCount');
+
+  function getProgress() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+    catch { return []; }
+  }
+
+  function updateProgressUI() {
+    const done = getProgress();
+    const pct = (done.length / TOTAL) * 100;
+    progressFill.style.width = pct + '%';
+    progressCount.textContent = done.length + ' / ' + TOTAL;
+    if (done.length > 0) progressBar.classList.add('show');
+  }
+
+  document.querySelectorAll('.module-card').forEach(card => {
+    const mod = card.dataset.module;
+    card.addEventListener('click', () => {
+      const list = getProgress();
+      if (!list.includes(mod)) {
+        list.push(mod);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        updateProgressUI();
+      }
+    });
+  });
+
+  updateProgressUI();
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 200) progressBar.classList.add('show');
+  });
+})();
+</script>
+</body>
+</html>

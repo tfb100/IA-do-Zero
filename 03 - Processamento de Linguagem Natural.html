@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Processamento de Linguagem Natural — Módulo 3 | Curso Completo de IA</title>
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --bg-2: #111827;
+    --bg-3: #1a2235;
+    --border: #2a3550;
+    --text: #e4e9f2;
+    --text-dim: #8b95a8;
+    --accent: #7c5cff;
+    --accent-2: #00d4ff;
+    --success: #10b981;
+    --warn: #f59e0b;
+    --error: #ef4444;
+    --code-bg: #0d1424;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: rgba(10, 14, 26, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100; padding: 14px 24px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  nav .logo { font-weight: 700; font-size: 18px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  nav .menu { display: flex; gap: 8px; flex-wrap: wrap; }
+  nav .menu a {
+    color: var(--text-dim); text-decoration: none; font-size: 13px;
+    padding: 6px 12px; border-radius: 6px; transition: all 0.2s;
+  }
+  nav .menu a:hover { color: var(--text); background: var(--bg-3); }
+  nav .menu .current { color: var(--accent-2); background: var(--bg-3); }
+
+  header.hero {
+    padding: 120px 24px 60px;
+    text-align: center;
+    background: radial-gradient(ellipse at top, rgba(124, 92, 255, 0.15), transparent 60%);
+    border-bottom: 1px solid var(--border);
+  }
+  header.hero .tag {
+    display: inline-block; padding: 4px 12px; background: var(--bg-3);
+    border: 1px solid var(--border); border-radius: 20px;
+    font-size: 12px; color: var(--accent-2); margin-bottom: 20px;
+  }
+  header.hero .breadcrumb {
+    font-size: 13px; color: var(--text-dim); margin-bottom: 16px;
+  }
+  header.hero .breadcrumb span { color: var(--accent); }
+  header.hero h1 {
+    font-size: clamp(32px, 5vw, 56px); font-weight: 800;
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 50%, var(--accent-2) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    margin-bottom: 16px; letter-spacing: -1px;
+  }
+  header.hero p { color: var(--text-dim); font-size: 18px; max-width: 700px; margin: 0 auto 24px; }
+  header.hero .chips { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  header.hero .chip {
+    padding: 6px 14px; background: var(--bg-2); border: 1px solid var(--border);
+    border-radius: 20px; font-size: 13px; color: var(--text-dim);
+  }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 40px 24px; }
+  section.module {
+    margin-bottom: 60px; padding: 32px;
+    background: var(--bg-2); border: 1px solid var(--border);
+    border-radius: 16px;
+  }
+  section.module h2 {
+    font-size: 28px; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  section.module h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    border-radius: 8px; font-size: 16px; font-weight: 700; color: #fff;
+  }
+  section.module .subtitle { color: var(--text-dim); margin-bottom: 24px; font-size: 15px; }
+  section.module h3 { font-size: 20px; margin: 28px 0 12px; color: var(--accent-2); }
+  section.module p { margin-bottom: 14px; color: var(--text); }
+  section.module ul { margin: 10px 0 14px 24px; }
+  section.module li { margin-bottom: 6px; color: var(--text); }
+  section.module strong { color: var(--accent-2); }
+
+  .concept-box {
+    background: linear-gradient(135deg, rgba(124, 92, 255, 0.12), rgba(0, 212, 255, 0.08));
+    border: 1px solid var(--accent);
+    border-radius: 14px;
+    padding: 22px 26px;
+    margin: 20px 0 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .concept-box::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  }
+  .concept-box .concept-label {
+    display: inline-block;
+    font-size: 11px; font-weight: 700; letter-spacing: 1px;
+    color: var(--accent-2); text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .concept-box .analogy {
+    font-size: 17px; font-weight: 600; color: var(--text);
+    margin-bottom: 10px; line-height: 1.4;
+  }
+  .concept-box .analogy .emoji { font-size: 22px; margin-right: 8px; }
+  .concept-box .explanation {
+    font-size: 14px; color: var(--text-dim); line-height: 1.6;
+  }
+
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 20px 0; }
+  .card {
+    background: var(--bg-3); border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px; transition: all 0.2s;
+  }
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .card .icon { font-size: 28px; margin-bottom: 8px; }
+  .card h4 { font-size: 16px; margin-bottom: 6px; color: var(--text); }
+  .card p { font-size: 14px; color: var(--text-dim); margin: 0; }
+
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
+  @media (max-width: 700px) { .compare { grid-template-columns: 1fr; } }
+  .compare-box {
+    padding: 16px; border-radius: 10px; border: 1px solid var(--border);
+  }
+  .compare-box.bad { background: rgba(239, 68, 68, 0.08); border-color: rgba(239, 68, 68, 0.3); }
+  .compare-box.good { background: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.3); }
+  .compare-box.neutral { background: rgba(124, 92, 255, 0.08); border-color: rgba(124, 92, 255, 0.3); }
+  .compare-box h5 { margin-bottom: 8px; font-size: 14px; }
+  .compare-box.bad h5 { color: var(--error); }
+  .compare-box.good h5 { color: var(--success); }
+  .compare-box.neutral h5 { color: var(--accent); }
+
+  pre {
+    background: var(--code-bg); border: 1px solid var(--border);
+    border-radius: 10px; padding: 18px; overflow-x: auto;
+    font-family: 'Monaco', 'Consolas', monospace; font-size: 13px;
+    margin: 14px 0; line-height: 1.6;
+  }
+  code { font-family: 'Monaco', 'Consolas', monospace; }
+  .kw { color: #c792ea; }
+  .str { color: #c3e88d; }
+  .num { color: #f78c6c; }
+  .com { color: #546e7a; font-style: italic; }
+  .fn { color: #82aaff; }
+  .var { color: #ffcb6b; }
+
+  table {
+    width: 100%; border-collapse: collapse; margin: 14px 0;
+    background: var(--bg-3); border-radius: 10px; overflow: hidden;
+  }
+  th, td { padding: 12px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px; }
+  th { background: var(--bg); color: var(--accent-2); font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+
+  .tip-box {
+    background: rgba(124, 92, 255, 0.08); border-left: 3px solid var(--accent);
+    padding: 14px 18px; border-radius: 8px; margin: 16px 0;
+    font-size: 14px;
+  }
+  .tip-box.warn { background: rgba(245, 158, 11, 0.08); border-left-color: var(--warn); }
+  .tip-box strong { color: var(--accent); }
+  .tip-box.warn strong { color: var(--warn); }
+
+  /* SIMULATOR */
+  .simulator {
+    background: var(--bg-3); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px; margin: 20px 0;
+  }
+  .simulator h4 { margin-bottom: 14px; color: var(--accent-2); }
+  .slider-row { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; flex-wrap: wrap; }
+  .slider-row label { min-width: 140px; font-size: 14px; }
+  .slider-row input[type="range"] { flex: 1; accent-color: var(--accent); min-width: 150px; }
+  .slider-row input[type="text"] { flex: 1; padding: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; color: var(--text); font-size: 14px; }
+  .slider-row .value {
+    min-width: 80px; text-align: right; font-family: monospace;
+    background: var(--bg); padding: 4px 10px; border-radius: 6px;
+    color: var(--accent-2); font-weight: 600;
+  }
+
+  /* TOKENIZER VIZ */
+  .token-container {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 14px 0;
+    min-height: 120px;
+  }
+  .token {
+    display: inline-block;
+    padding: 6px 10px;
+    margin: 3px;
+    border-radius: 6px;
+    font-family: monospace;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s;
+    cursor: pointer;
+    position: relative;
+  }
+  .token:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+  .token .token-id {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    color: var(--text-dim);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .token:hover .token-id { opacity: 1; }
+
+  /* TF-IDF VIZ */
+  .tfidf-doc {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin: 10px 0;
+  }
+  .tfidf-doc .doc-title {
+    font-weight: 700;
+    color: var(--accent-2);
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+  .word-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+    font-size: 13px;
+  }
+  .word-bar .word {
+    min-width: 100px;
+    font-family: monospace;
+  }
+  .word-bar .bar-container {
+    flex: 1;
+    height: 20px;
+    background: var(--bg-3);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+  }
+  .word-bar .bar-fill {
+    height: 100%;
+    transition: width 0.5s ease;
+  }
+  .word-bar .score {
+    min-width: 50px;
+    text-align: right;
+    font-family: monospace;
+    font-weight: 600;
+    font-size: 12px;
+  }
+
+  /* WORD2VEC MAP */
+  .w2v-container {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    background: var(--bg);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    margin: 14px 0;
+    overflow: hidden;
+  }
+  .w2v-word {
+    position: absolute;
+    padding: 4px 10px;
+    background: var(--bg-3);
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    transition: all 0.2s;
+    z-index: 2;
+  }
+  .w2v-word:hover {
+    transform: translate(-50%, -50%) scale(1.15);
+    background: var(--accent);
+    color: #fff;
+    z-index: 10;
+  }
+  .w2v-word.highlight {
+    background: var(--accent-2);
+    color: #fff;
+    border-color: var(--accent-2);
+    box-shadow: 0 0 12px var(--accent-2);
+  }
+  .w2v-line {
+    position: absolute;
+    height: 1px;
+    background: var(--border);
+    transform-origin: left center;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* RNN VIZ */
+  .rnn-container {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 14px 0;
+    overflow-x: auto;
+  }
+  .rnn-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: var(--bg-3);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    transition: all 0.3s;
+  }
+  .rnn-step.active {
+    background: rgba(124, 92, 255, 0.15);
+    border-left: 3px solid var(--accent);
+  }
+  .rnn-step .step-token {
+    padding: 4px 10px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 12px;
+    font-weight: 600;
+    min-width: 80px;
+    text-align: center;
+  }
+  .rnn-step .step-hidden {
+    flex: 1;
+    padding: 8px;
+    background: var(--bg-2);
+    border-radius: 6px;
+    font-family: monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+  .rnn-step .step-arrow {
+    color: var(--accent-2);
+    font-size: 18px;
+  }
+
+  /* QUIZ */
+  .quiz-q {
+    background: var(--bg-3); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px; margin-bottom: 16px;
+  }
+  .quiz-q .q-text { font-weight: 600; margin-bottom: 12px; font-size: 15px; }
+  .quiz-opt {
+    display: block; padding: 10px 14px; margin-bottom: 6px;
+    background: var(--bg-2); border: 1px solid var(--border);
+    border-radius: 8px; cursor: pointer; transition: all 0.2s;
+    font-size: 14px;
+  }
+  .quiz-opt:hover { border-color: var(--accent); }
+  .quiz-opt.correct { background: rgba(16, 185, 129, 0.15); border-color: var(--success); color: var(--success); }
+  .quiz-opt.wrong { background: rgba(239, 68, 68, 0.15); border-color: var(--error); color: var(--error); }
+  .quiz-feedback { margin-top: 10px; font-size: 13px; color: var(--text-dim); display: none; }
+
+  /* NEXT MODULE */
+  .next-module {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(0, 212, 255, 0.08));
+    border: 1px solid var(--success);
+    border-radius: 14px;
+    padding: 22px 26px;
+    margin: 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .next-module .nm-icon { font-size: 48px; }
+  .next-module .nm-content { flex: 1; min-width: 240px; }
+  .next-module .nm-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 1px;
+    color: var(--success); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .next-module .nm-title {
+    font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 4px;
+  }
+  .next-module .nm-desc { font-size: 14px; color: var(--text-dim); }
+
+  /* TABS */
+  .tabs {
+    display: flex; gap: 4px; margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .tab {
+    padding: 10px 16px; background: transparent; border: none;
+    color: var(--text-dim); cursor: pointer; font-size: 14px;
+    border-bottom: 2px solid transparent; transition: all 0.2s;
+    font-weight: 600;
+  }
+  .tab:hover { color: var(--text); }
+  .tab.active { color: var(--accent-2); border-bottom-color: var(--accent-2); }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; animation: fadeIn 0.3s; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  footer {
+    text-align: center; padding: 40px 24px;
+    border-top: 1px solid var(--border); color: var(--text-dim);
+    font-size: 13px;
+  }
+  footer strong { color: var(--accent-2); }
+
+  html { scroll-behavior: smooth; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><span style="display:inline-flex; align-items:center; gap:8px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00d4ff" /><stop offset="100%" stop-color="#7c5cff" /></linearGradient></defs><path d="M12 2L2 7l10 5 10-5-10-5z" /><path d="M2 17l10 5 10-5" /><path d="M2 12l10 5 10-5" /></svg>IA do Zero</span></div>
+  <div class="menu">
+    <a href="#">Módulo 0 · Introdução</a>
+    <a href="#">Módulo 1 · ML Clássico</a>
+    <a href="#">Módulo 2 · Redes Neurais</a>
+    <a href="#" class="current">Módulo 3 · NLP</a>
+    <a href="#">→ RAG</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="breadcrumb">Curso Completo de IA · <span>Fase 2: Linguagem</span> · Módulo 3 de 12</div>
+  <div class="tag">Módulo 3 · Guia Interativo · 2026</div>
+  <h1>Processamento de Linguagem Natural</h1>
+  <p>Como máquinas entendem texto — a base dos LLMs. Tokenização, embeddings de palavras, RNNs e a evolução até os Transformers.</p>
+  <div class="chips">
+    <span class="chip">🔤 Tokenização</span>
+    <span class="chip">📊 TF-IDF</span>
+    <span class="chip">🎯 Word2Vec</span>
+    <span class="chip">🔄 RNN/LSTM</span>
+    <span class="chip">💬 Linguagem</span>
+  </div>
+</header>
+
+<main>
+
+<!-- MÓDULO 1: O QUE É NLP -->
+<section class="module" id="m1">
+  <h2><span class="num">1</span> O que é NLP?</h2>
+  <p class="subtitle">Ensinar máquinas a entender a linguagem humana — um dos problemas mais difíceis da IA.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">🌍</span>NLP é como <strong>ensinar um alienígena a entender português</strong>. Ele não sabe o que é "amor", "prazo" ou "sarcasmo" — precisa aprender do zero, observando como as palavras se combinam em contextos.</div>
+    <div class="explanation">
+      A linguagem humana é incrivelmente complexa: ambígua, contextual, cheia de gírias, ironia e exceções. NLP (Natural Language Processing) é o campo da IA que tenta fazer máquinas processarem, entenderem e gerarem linguagem humana.
+    </div>
+  </div>
+
+  <h3>Por que NLP é difícil?</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">🎭</div>
+      <h4>Ambiguidade</h4>
+      <p>"Vi o homem com o telescópio" — quem tinha o telescópio?</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎨</div>
+      <h4>Contexto</h4>
+      <p>"Banco" pode ser instituição financeira, assento ou de dados.</p>
+    </div>
+    <div class="card">
+      <div class="icon">😏</div>
+      <h4>Ironia/Sarcasmo</h4>
+      <p>"Que dia lindo!" dito numa tempestade significa o oposto.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🌐</div>
+      <h4>Variação linguística</h4>
+      <p>"Tá", "tá bom", "está bem", "ok" — tudo significa a mesma coisa.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📏</div>
+      <h4>Dependência de longo alcance</h4>
+      <p>"O livro que comprei ontem e li durante a viagem era..." — "era" se refere a "livro".</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔤</div>
+      <h4>Morfologia</h4>
+      <p>"correr", "corri", "correndo", "corredor" — mesma raiz, formas diferentes.</p>
+    </div>
+  </div>
+
+  <h3>O que NLP resolve?</h3>
+  <table>
+    <tr>
+      <th>Tarefa</th>
+      <th>Exemplo</th>
+      <th>Aplicação real</th>
+    </tr>
+    <tr>
+      <td><strong>Classificação de texto</strong></td>
+      <td>"Este produto é ruim" → negativo</td>
+      <td>Análise de sentimentos</td>
+    </tr>
+    <tr>
+      <td><strong>NER</strong></td>
+      <td>"João foi à São Paulo" → [Pessoa: João] [Local: São Paulo]</td>
+      <td>Extração de informações</td>
+    </tr>
+    <tr>
+      <td><strong>Tradução</strong></td>
+      <td>"Hello" → "Olá"</td>
+      <td>Google Translate</td>
+    </tr>
+    <tr>
+      <td><strong>Sumarização</strong></td>
+      <td>Texto de 10 páginas → resumo de 1 parágrafo</td>
+      <td>News summarization</td>
+    </tr>
+    <tr>
+      <td><strong>QA (Pergunta-Resposta)</strong></td>
+      <td>"Quando o contrato vence?" → "Março/2026"</td>
+      <td>Chatbots, RAG</td>
+    </tr>
+    <tr>
+      <td><strong>Geração de texto</strong></td>
+      <td>Prompt → texto coerente</td>
+      <td>ChatGPT, Claude</td>
+    </tr>
+  </table>
+
+  <div class="tip-box">
+    <strong>💡 No nosso curso:</strong> NLP é a ponte entre Redes Neurais (Módulo 2) e Transformers (Módulo 4). Tudo que veremos aqui é a base dos LLMs que usaremos em RAG (Módulo 7).
+  </div>
+</section>
+
+<!-- MÓDULO 2: TOKENIZAÇÃO -->
+<section class="module" id="m2">
+  <h2><span class="num">2</span> Tokenização — texto vira números</h2>
+  <p class="subtitle">O primeiro passo de qualquer modelo de linguagem: transformar texto em unidades processáveis.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">🔤</span>Tokenização é como <strong>dividir uma frase em palavras (ou pedaços de palavras)</strong> antes de contar. É o primeiro passo para transformar texto em algo que a máquina possa processar.</div>
+    <div class="explanation">
+      Modelos de linguagem não entendem texto — entendem números. Tokenização é o processo de quebrar texto em unidades menores (tokens) e atribuir um ID numérico a cada uma. Esses IDs viram a entrada da rede neural.
+    </div>
+  </div>
+
+  <h3>Abordagens de tokenização</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">📝</div>
+      <h4>Por caractere</h4>
+      <p>Cada caractere é um token. Vocabulário pequeno (~100), mas sequências muito longas.</p>
+      <p style="font-size:12px; color:var(--text-dim); margin-top:8px;">Ex: "casa" → ['c', 'a', 's', 'a']</p>
+    </div>
+    <div class="card">
+      <div class="icon">📖</div>
+      <h4>Por palavra</h4>
+      <p>Cada palavra é um token. Intuitivo, mas vocabulário enorme e não lida com palavras desconhecidas (OOV).</p>
+      <p style="font-size:12px; color:var(--text-dim); margin-top:8px;">Ex: "casa azul" → ['casa', 'azul']</p>
+    </div>
+    <div class="card">
+      <div class="icon">🧩</div>
+      <h4>Subword (BPE, WordPiece)</h4>
+      <p>Mistura: palavras frequentes são tokens únicos, palavras raras são divididas em subpalavras. <strong>É o padrão moderno.</strong></p>
+      <p style="font-size:12px; color:var(--text-dim); margin-top:8px;">Ex: "tokenização" → ['token', 'iza', 'ção']</p>
+    </div>
+  </div>
+
+  <h3>🎮 Simulador de Tokenização BPE</h3>
+  <div class="simulator">
+    <h4>Digite um texto e veja como ele é tokenizado</h4>
+    <div class="slider-row">
+      <label>Texto:</label>
+      <input type="text" id="tokenInput" value="A tokenização é fundamental para LLMs" placeholder="Digite um texto...">
+    </div>
+    <div class="token-container" id="tokenOutput">
+      <!-- Tokens são renderizados via JS -->
+    </div>
+    <p style="font-size:12px; color:var(--text-dim); margin-top:10px;">
+      <strong>Como funciona:</strong> o BPE começa com caracteres e iterativamente junta os pares mais frequentes. Palavras comuns viram tokens únicos; palavras raras são divididas. Cada token tem um ID numérico (passe o mouse para ver).
+    </p>
+    <div style="margin-top:14px; padding:12px; background:var(--bg); border-radius:8px; font-family:monospace; font-size:13px;">
+      <strong>Tokens:</strong> <span id="tokenCount">0</span> | <strong>IDs:</strong> <span id="tokenIds">[]</span>
+    </div>
+  </div>
+
+  <h3>Por que subword é o padrão?</h3>
+  <div class="compare">
+    <div class="compare-box bad">
+      <h5>❌ Tokenização por palavra</h5>
+      <p style="font-size:13px;"><strong>Problema:</strong> palavras desconhecidas (OOV)</p>
+      <p style="font-size:13px;">"NimbusCloud" não está no vocabulário → token &lt;UNK&gt;</p>
+      <p style="font-size:12px; color:var(--error); margin-top:8px;">O modelo perde informação!</p>
+    </div>
+    <div class="compare-box good">
+      <h5>✅ Tokenização subword (BPE)</h5>
+      <p style="font-size:13px;"><strong>Solução:</strong> divide em subpalavras conhecidas</p>
+      <p style="font-size:13px;">"NimbusCloud" → ["Nimbus", "Cloud"]</p>
+      <p style="font-size:12px; color:var(--success); margin-top:8px;">O modelo ainda entende!</p>
+    </div>
+  </div>
+
+  <h3>Código Python: tokenização com Hugging Face</h3>
+  <pre><span class="kw">from</span> transformers <span class="kw">import</span> AutoTokenizer
+
+<span class="com"># Carrega tokenizador do GPT-2 (BPE)</span>
+tokenizer = <span class="fn">AutoTokenizer</span>.<span class="fn">from_pretrained</span>(<span class="str">"gpt2"</span>)
+
+<span class="com"># Tokeniza um texto</span>
+text = <span class="str">"A tokenização é fundamental para LLMs"</span>
+tokens = <span class="fn">tokenizer</span>(text)
+
+<span class="fn">print</span>(<span class="str">f"Tokens: {tokens.tokens()}"</span>)
+<span class="com"># ['A', ' token', 'ização', ' é', ' fundamental', ' para', ' L', 'LM', 's']</span>
+
+<span class="fn">print</span>(<span class="str">f"IDs: {tokens['input_ids']}"</span>)
+<span class="com"># [32, 3797, 4672, 318, 16385, 3518, 40, 1842, 2]</span>
+
+<span class="com"># Cada token tem um ID numérico único</span>
+<span class="com"># Esses IDs viram a entrada da rede neural</span></pre>
+
+  <div class="tip-box">
+    <strong>💡 No RAG:</strong> os chunks que criamos são tokenizados antes de virarem embeddings. O tamanho do chunk é medido em tokens, não em palavras — por isso precisamos entender tokenização!
+  </div>
+</section>
+
+<!-- MÓDULO 3: BAG OF WORDS E TF-IDF -->
+<section class="module" id="m3">
+  <h2><span class="num">3</span> Bag of Words e TF-IDF</h2>
+  <p class="subtitle">As primeiras formas de transformar texto em números — simples, mas limitadas.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">👜</span>Bag of Words é como <strong>colocar todas as palavras de um texto num saco</strong> e contar quantas vezes cada uma aparece. A ordem das palavras é ignorada — só importa a frequência.</div>
+  </div>
+
+  <h3>Bag of Words (BoW)</h3>
+  <p>Cada documento vira um vetor onde cada posição representa uma palavra do vocabulário, e o valor é a contagem dessa palavra no documento.</p>
+
+  <pre><span class="com"># Exemplo: 3 documentos</span>
+doc1 = <span class="str">"o gato comeu o rato"</span>
+doc2 = <span class="str">"o rato fugiu do gato"</span>
+doc3 = <span class="str">"o gato dormiu"</span>
+
+<span class="com"># Vocabulário: [o, gato, comeu, rato, fugiu, do, dormiu]</span>
+
+<span class="com"># Representação BoW:</span>
+doc1_vec = [<span class="num">2</span>, <span class="num">1</span>, <span class="num">1</span>, <span class="num">1</span>, <span class="num">0</span>, <span class="num">0</span>, <span class="num">0</span>]  <span class="com"># "o" aparece 2x, "gato" 1x, etc.</span>
+doc2_vec = [<span class="num">1</span>, <span class="num">1</span>, <span class="num">0</span>, <span class="num">1</span>, <span class="num">1</span>, <span class="num">1</span>, <span class="num">0</span>]
+doc3_vec = [<span class="num">1</span>, <span class="num">1</span>, <span class="num">0</span>, <span class="num">0</span>, <span class="num">0</span>, <span class="num">0</span>, <span class="num">1</span>]</pre>
+
+  <h3>O problema: palavras comuns dominam</h3>
+  <p>"o", "de", "para" aparecem em quase todos os documentos — não carregam informação útil. TF-IDF resolve isso.</p>
+
+  <h3>TF-IDF (Term Frequency - Inverse Document Frequency)</h3>
+  <p>Pesa cada palavra por:</p>
+  <ul>
+    <li><strong>TF:</strong> frequência da palavra no documento (quanto mais, mais importante)</li>
+    <li><strong>IDF:</strong> inverso da frequência nos documentos (quanto mais rara, mais importante)</li>
+  </ul>
+  <pre>TF-IDF = TF(t,d) × IDF(t)
+
+<span class="com"># Onde:</span>
+TF(t,d) = contagem de t em d / total de palavras em d
+IDF(t) = log(total de docs / docs que contêm t)</pre>
+
+  <h3>🎮 Simulador de TF-IDF</h3>
+  <div class="simulator">
+    <h4>Veja como TF-IDF pesa palavras em diferentes documentos</h4>
+    <p style="font-size:13px; color:var(--text-dim); margin-bottom:14px;">3 documentos da Nimbus Cloud. Palavras raras ganham peso alto; palavras comuns (como "o", "de") ganham peso baixo.</p>
+
+    <div class="tfidf-doc">
+      <div class="doc-title">📄 Doc 1: Ticket #4521</div>
+      <div id="tfidf-doc1"></div>
+    </div>
+
+    <div class="tfidf-doc">
+      <div class="doc-title">📄 Doc 2: Documentação API</div>
+      <div id="tfidf-doc2"></div>
+    </div>
+
+    <div class="tfidf-doc">
+      <div class="doc-title">📄 Doc 3: Runbook</div>
+      <div id="tfidf-doc3"></div>
+    </div>
+
+    <p style="font-size:12px; color:var(--text-dim); margin-top:10px;">
+      <strong>Interpretação:</strong> palavras com barras maiores são mais "importantes" para aquele documento específico. Note como "timeout" é importante no Doc 1 e 3, mas não no Doc 2.
+    </p>
+  </div>
+
+  <h3>Código Python: TF-IDF com scikit-learn</h3>
+  <pre><span class="kw">from</span> sklearn.feature_extraction.text <span class="kw">import</span> TfidfVectorizer
+
+<span class="com"># Documentos da Nimbus Cloud</span>
+docs = [
+    <span class="str">"timeout no endpoint /v2/sync após 30 segundos"</span>,
+    <span class="str">"API v3.2 documentação autenticação JWT"</span>,
+    <span class="str">"runbook aumentar NIMBUS_TIMEOUT para 120 segundos"</span>
+]
+
+<span class="com"># Cria vetorizador TF-IDF</span>
+vectorizer = <span class="fn">TfidfVectorizer</span>()
+tfidf_matrix = vectorizer.<span class="fn">fit_transform</span>(docs)
+
+<span class="com"># Mostra palavras e seus pesos</span>
+feature_names = vectorizer.<span class="fn">get_feature_names_out</span>()
+<span class="kw">for</span> i, doc <span class="kw">in</span> <span class="fn">enumerate</span>(docs):
+    <span class="fn">print</span>(<span class="str">f"\nDoc {i+1}: {doc}"</span>)
+    <span class="kw">for</span> j <span class="kw">in</span> tfidf_matrix[i].nonzero()[<span class="num">1</span>]:
+        <span class="fn">print</span>(<span class="str">f"  {feature_names[j]}: {tfidf_matrix[i, j]:.3f}"</span>)</pre>
+
+  <h3>Limitações de BoW e TF-IDF</h3>
+  <div class="compare">
+    <div class="compare-box good">
+      <h5>✅ Vantagens</h5>
+      <p style="font-size:13px;">• Simples e rápido</p>
+      <p style="font-size:13px;">• Funciona bem para classificação básica</p>
+      <p style="font-size:13px;">• Baseline sólido</p>
+    </div>
+    <div class="compare-box bad">
+      <h5>❌ Limitações</h5>
+      <p style="font-size:13px;">• Ignora ordem das palavras</p>
+      <p style="font-size:13px;">• Não captura semântica ("gato" e "felino" são diferentes)</p>
+      <p style="font-size:13px;">• Vetores esparsos (muitos zeros)</p>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 Conexão com RAG:</strong> a busca lexical (BM25) que usamos em RAG é "prima" do TF-IDF — ambas pesam palavras por frequência. Mas para busca semântica, precisamos de embeddings (próxima seção).
+  </div>
+</section>
+
+<!-- MÓDULO 4: WORD2VEC -->
+<section class="module" id="m4">
+  <h2><span class="num">4</span> Word2Vec — os primeiros embeddings</h2>
+  <p class="subtitle">A revolução de 2013: palavras viram vetores densos que capturam significado.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">🗺️</span>Word2Vec é como <strong>criar um mapa de palavras</strong> onde palavras com significados similares ficam próximas. "Rei" e "rainha" ficam pertinho; "rei" e "maçã" ficam em continentes diferentes.</div>
+    <div class="explanation">
+      Em 2013, Tomas Mikolov (Google) mostrou que redes neurais podem aprender vetores densos (300-500 dimensões) para cada palavra, capturando relações semânticas. O famoso exemplo: <code>vetor("rei") - vetor("homem") + vetor("mulher") ≈ vetor("rainha")</code>.
+    </div>
+  </div>
+
+  <h3>Como funciona o Word2Vec</h3>
+  <p>Dois algoritmos principais:</p>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">🎯</div>
+      <h4>CBOW (Continuous Bag of Words)</h4>
+      <p><strong>Prediz a palavra central</strong> a partir das palavras ao redor.</p>
+      <p style="font-size:12px; color:var(--text-dim); margin-top:8px;">Ex: "o gato [?] no sofá" → prediz "dormiu"</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔄</div>
+      <h4>Skip-gram</h4>
+      <p><strong>Prediz as palavras ao redor</strong> a partir da palavra central.</p>
+      <p style="font-size:12px; color:var(--text-dim); margin-top:8px;">Ex: "gato" → prediz "o", "dormiu", "no", "sofá"</p>
+    </div>
+  </div>
+
+  <h3>🎮 Mapa 2D de palavras (Word2Vec)</h3>
+  <div class="simulator">
+    <h4>Clique em uma palavra para ver as mais similares</h4>
+    <div class="w2v-container" id="w2vMap">
+      <!-- Palavras são posicionadas via JS -->
+    </div>
+    <p style="font-size:12px; color:var(--text-dim); margin-top:10px;">
+      <strong>Interpretação:</strong> palavras semanticamente similares estão próximas no espaço. Note como "timeout", "expiração" e "falha" formam um cluster; "contrato", "prazo" e "cláusula" formam outro.
+    </p>
+    <div style="margin-top:14px; padding:12px; background:var(--bg); border-radius:8px; font-size:13px;">
+      <strong>Palavra selecionada:</strong> <span id="selectedWord" style="color:var(--accent-2);">clique em uma palavra</span><br>
+      <strong>Mais similares:</strong> <span id="similarWords">-</span>
+    </div>
+  </div>
+
+  <h3>O famoso exemplo: rei - homem + mulher = rainha</h3>
+  <pre><span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">from</span> gensim.models <span class="kw">import</span> KeyedVectors
+
+<span class="com"># Carrega modelo Word2Vec pré-treinado</span>
+model = KeyedVectors.<span class="fn">load_word2vec_format</span>(<span class="str">'word2vec-google-news-300.gz'</span>)
+
+<span class="com"># Analogia: rei - homem + mulher = ?</span>
+result = model.<span class="fn">most_similar</span>(
+    positive=[<span class="str">'rei'</span>, <span class="str">'mulher'</span>],
+    negative=[<span class="str">'homem'</span>]
+)
+
+<span class="fn">print</span>(result[<span class="num">0</span>])
+<span class="com"># ('rainha', 0.71) ← a palavra mais próxima é "rainha"!</span>
+
+<span class="com"># Outras analogias funcionam:</span>
+<span class="com"># Paris - França + Itália = Roma</span>
+<span class="com"># Tóquio - Japão + China = Pequim</span></pre>
+
+  <h3>Por que Word2Vec foi revolucionário?</h3>
+  <div class="compare">
+    <div class="compare-box bad">
+      <h5>❌ Antes (TF-IDF)</h5>
+      <p style="font-size:13px;">• Vetores esparsos (milhares de dimensões, maioria zero)</p>
+      <p style="font-size:13px;">• "Gato" e "felino" = completamente diferentes</p>
+      <p style="font-size:13px;">• Sem noção de semântica</p>
+    </div>
+    <div class="compare-box good">
+      <h5>✅ Depois (Word2Vec)</h5>
+      <p style="font-size:13px;">• Vetores densos (300 dimensões, todas preenchidas)</p>
+      <p style="font-size:13px;">• "Gato" e "felino" = vetores muito próximos</p>
+      <p style="font-size:13px;">• Captura semântica e relações</p>
+    </div>
+  </div>
+
+  <h3>Limitações do Word2Vec</h3>
+  <div class="compare">
+    <div class="compare-box bad">
+      <h5>❌ Um vetor por palavra</h5>
+      <p style="font-size:13px;">"Banco" (instituição) e "banco" (assento) têm o <strong>mesmo vetor</strong>!</p>
+      <p style="font-size:13px;">Não lida com polissemia (múltiplos significados).</p>
+    </div>
+    <div class="compare-box bad">
+      <h5>❌ Ignora contexto da frase</h5>
+      <p style="font-size:13px;">"O banco faliu" e "sentei no banco" → mesma representação.</p>
+      <p style="font-size:13px;">Perde informação contextual crucial.</p>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 Evolução:</strong> Word2Vec (2013) → GloVe (2014) → FastText (2016) → <strong>ELMo (2018)</strong> → BERT (2018). Cada um resolve uma limitação do anterior. ELMo e BERT geram vetores <em>contextuais</em> — a mesma palavra tem vetores diferentes em contextos diferentes.
+  </div>
+</section>
+
+<!-- MÓDULO 5: RNNs e LSTMs -->
+<section class="module" id="m5">
+  <h2><span class="num">5</span> RNNs e LSTMs — processando sequências</h2>
+  <p class="subtitle">Redes neurais que lembram do passado — a base do NLP moderno antes dos Transformers.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">📖</span>RNN é como <strong>ler um livro palavra por palavra</strong>, mantendo um "resumo mental" do que já leu. A cada nova palavra, você atualiza o resumo com a nova informação.</div>
+    <div class="explanation">
+      Diferente de redes feedforward (que processam cada entrada independentemente), RNNs têm "memória" — um estado oculto que é atualizado a cada passo da sequência. Isso é essencial para linguagem, onde a ordem das palavras importa.
+    </div>
+  </div>
+
+  <h3>Como funciona uma RNN</h3>
+  <p>A cada passo <code>t</code>, a RNN:</p>
+  <ol style="margin-left:24px;">
+    <li>Recebe o input atual <code>x[t]</code> (token atual)</li>
+    <li>Recebe o estado oculto anterior <code>h[t-1]</code> (memória)</li>
+    <li>Calcula o novo estado oculto <code>h[t] = f(W*x[t] + U*h[t-1] + b)</code></li>
+    <li>Usa <code>h[t]</code> para fazer previsão ou passar para o próximo passo</li>
+  </ol>
+
+  <h3>🎮 Visualização: RNN processando uma frase</h3>
+  <div class="simulator">
+    <h4>Veja como o estado oculto evolui a cada token</h4>
+    <div class="rnn-container" id="rnnViz">
+      <!-- RNN steps são renderizados via JS -->
+    </div>
+    <p style="font-size:12px; color:var(--text-dim); margin-top:10px;">
+      <strong>Interpretação:</strong> a cada token, o estado oculto (memória) é atualizado. No final, o estado oculto contém uma "representação" de toda a frase.
+    </p>
+  </div>
+
+  <h3>O problema das RNNs: dependências de longo alcance</h3>
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">📚</span>Imagine tentar lembrar o início de um capítulo depois de ler 50 páginas. A memória vai "desbotando" — é o <strong>vanishing gradient</strong> das RNNs.</div>
+  </div>
+
+  <div class="compare">
+    <div class="compare-box bad">
+      <h5>❌ RNN simples</h5>
+      <p style="font-size:13px;"><strong>Frase:</strong> "O livro que comprei ontem e li durante a viagem era..."</p>
+      <p style="font-size:13px;">Quando chega em "era", a RNN já "esqueceu" que o sujeito é "livro".</p>
+      <p style="font-size:12px; color:var(--error); margin-top:8px;">Vanishing gradient: informação se perde ao longo do tempo.</p>
+    </div>
+    <div class="compare-box good">
+      <h5>✅ LSTM (Long Short-Term Memory)</h5>
+      <p style="font-size:13px;"><strong>Solução:</strong> portas (gates) que decidem o que lembrar e o que esquecer.</p>
+      <p style="font-size:13px;">Consegue manter informação por centenas de passos.</p>
+      <p style="font-size:12px; color:var(--success); margin-top:8px;">Resolve (parcialmente) o vanishing gradient.</p>
+    </div>
+  </div>
+
+  <h3>LSTM: as 3 portas mágicas</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">🚪</div>
+      <h4>Forget Gate</h4>
+      <p>Decide o que <strong>esquecer</strong> da memória anterior. Ex: "o sujeito mudou, posso esquecer o anterior".</p>
+    </div>
+    <div class="card">
+      <div class="icon">💾</div>
+      <h4>Input Gate</h4>
+      <p>Decide o que <strong>armazenar</strong> na memória. Ex: "essa informação é importante, vou guardar".</p>
+    </div>
+    <div class="card">
+      <div class="icon">📤</div>
+      <h4>Output Gate</h4>
+      <p>Decide o que <strong>usar</strong> da memória agora. Ex: "vou usar essa informação para a previsão atual".</p>
+    </div>
+  </div>
+
+  <h3>Código Python: LSTM com PyTorch</h3>
+  <pre><span class="kw">import</span> torch
+<span class="kw">import</span> torch.nn <span class="kw">as</span> nn
+
+<span class="kw">class</span> <span class="fn">SentimentLSTM</span>(nn.Module):
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, vocab_size, embed_dim=<span class="num">100</span>, hidden_dim=<span class="num">128</span>):
+        <span class="fn">super</span>().__init__()
+        self.embedding = nn.<span class="fn">Embedding</span>(vocab_size, embed_dim)
+        self.lstm = nn.<span class="fn">LSTM</span>(embed_dim, hidden_dim, batch_first=<span class="kw">True</span>)
+        self.fc = nn.<span class="fn">Linear</span>(hidden_dim, <span class="num">1</span>)  <span class="com"># binary classification</span>
+
+    <span class="kw">def</span> <span class="fn">forward</span>(self, x):
+        <span class="com"># x shape: (batch, seq_len)</span>
+        embedded = self.<span class="fn">embedding</span>(x)  <span class="com"># (batch, seq_len, embed_dim)</span>
+
+        <span class="com"># LSTM processa a sequência</span>
+        output, (hidden, cell) = self.<span class="fn">lstm</span>(embedded)
+
+        <span class="com"># Usa o último estado oculto para classificação</span>
+        out = self.<span class="fn">fc</span>(hidden.squeeze(<span class="num">0</span>))
+        <span class="kw">return</span> torch.<span class="fn">sigmoid</span>(out)
+
+<span class="com"># Uso</span>
+model = <span class="fn">SentimentLSTM</span>(vocab_size=<span class="num">10000</span>)
+tokens = torch.<span class="fn">tensor</span>([[<span class="num">5</span>, <span class="num">23</span>, <span class="num">142</span>, <span class="num">87</span>, <span class="num">3</span>]])  <span class="com"># sequência de tokens</span>
+output = <span class="fn">model</span>(tokens)
+<span class="fn">print</span>(<span class="str">f"Sentimento: {output.item():.2f}"</span>)  <span class="com"># 0.82 → positivo</span></pre>
+
+  <h3>RNNs vs LSTMs vs GRUs</h3>
+  <table>
+    <tr>
+      <th>Arquitetura</th>
+      <th>Memória</th>
+      <th>Complexidade</th>
+      <th>Uso típico</th>
+    </tr>
+    <tr>
+      <td><strong>RNN simples</strong></td>
+      <td>Curto prazo (vanishing gradient)</td>
+      <td>Baixa</td>
+      <td>Raramente usada hoje</td>
+    </tr>
+    <tr>
+      <td><strong>LSTM</strong></td>
+      <td>Longo prazo (3 portas)</td>
+      <td>Alta</td>
+      <td>NLP clássico (2015-2018)</td>
+    </tr>
+    <tr>
+      <td><strong>GRU</strong></td>
+      <td>Longo prazo (2 portas)</td>
+      <td>Média</td>
+      <td>Alternativa mais leve ao LSTM</td>
+    </tr>
+  </table>
+
+  <div class="tip-box warn">
+    <strong>⚠️ Limitação fundamental:</strong> mesmo LSTMs têm dificuldade com sequências muito longas (>1000 tokens). E processam tokens <em>sequencialmente</em>, o que impede paralelização. Em 2017, os Transformers resolveram esses dois problemas.
+  </div>
+</section>
+
+<!-- MÓDULO 6: O PROBLEMA DE DEPENDÊNCIAS -->
+<section class="module" id="m6">
+  <h2><span class="num">6</span> O problema das dependências de longo alcance</h2>
+  <p class="subtitle">Por que RNNs falham em frases longas — e como isso motivou os Transformers.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">🔗</span>Imagine tentar entender uma frase onde a informação crucial está no início, mas a frase tem 100 palavras. RNNs "esquecem" o início; Transformers conseguem "olhar" diretamente para qualquer posição.</div>
+  </div>
+
+  <h3>Exemplo prático</h3>
+  <pre><span class="com"># Frase longa com dependência distante</span>
+<span class="str">"O contrato que assinamos em janeiro após meses de negociação
+com o fornecedor e revisão jurídica finalmente foi aprovado
+pelo conselho e publicado no diário oficial em março e agora
+precisamos saber quando ele vence."</span>
+
+<span class="com"># Pergunta: "quando o contrato vence?"</span>
+<span class="com"># Resposta está em "março" — mas está a 50+ palavras de distância!</span>
+
+<span class="com"># RNN/LSTM:</span>
+<span class="com"># - Processa palavra por palavra</span>
+<span class="com"># - Quando chega em "vence", já "esqueceu" parcialmente "março"</span>
+<span class="com"># - Mesmo LSTM tem dificuldade com 50+ palavras</span>
+
+<span class="com"># Transformer (próximo módulo):</span>
+<span class="com"># - Conecta TODAS as palavras diretamente (self-attention)</span>
+<span class="com"># - "vence" pode "olhar" diretamente para "março"</span>
+<span class="com"># - Não importa a distância</span></pre>
+
+  <h3>Por que isso importa para RAG?</h3>
+  <p>Em RAG, os chunks podem ter 300-500 tokens. Se o modelo não consegue capturar dependências de longo alcance, vai perder informação importante dentro do próprio chunk.</p>
+
+  <div class="tip-box">
+    <strong>💡 A solução:</strong> em 2017, o paper "Attention is All You Need" propôs os <strong>Transformers</strong> — arquitetura que resolve completamente esse problema com self-attention. É o que veremos no próximo módulo e a base de BERT, GPT, Claude, Llama.
+  </div>
+</section>
+
+<!-- MÓDULO 7: CONEXÃO COM RAG -->
+<section class="module" id="m7">
+  <h2><span class="num">7</span> Conexão com RAG</h2>
+  <p class="subtitle">Como tudo que você aprendeu aqui se aplica ao Módulo 7 (RAG).</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Conexão</div>
+    <div class="analogy"><span class="emoji">🔗</span>Tokenização é a primeira etapa de qualquer LLM. Os chunks que criamos em RAG precisam ser tokenizados antes de virarem embeddings. E os modelos de embedding (como nomic-embed-text) são baseados em arquiteturas que evoluíram de Word2Vec → RNNs → Transformers.</div>
+  </div>
+
+  <h3>Conceitos que se conectam</h3>
+  <table>
+    <tr>
+      <th>Conceito de NLP</th>
+      <th>Aplicação em RAG</th>
+    </tr>
+    <tr>
+      <td><strong>Tokenização</strong></td>
+      <td>Chunks são medidos em tokens, não palavras. Tokenizadores como BPE são usados por todos os LLMs modernos.</td>
+    </tr>
+    <tr>
+      <td><strong>TF-IDF / BM25</strong></td>
+      <td>Busca lexical em RAG usa BM25 (evolução do TF-IDF) para match exato de códigos, datas, IDs.</td>
+    </tr>
+    <tr>
+      <td><strong>Word Embeddings</strong></td>
+      <td>Evoluíram para sentence embeddings (vetores de chunks inteiros). Base da busca vetorial.</td>
+    </tr>
+    <tr>
+      <td><strong>RNNs/LSTMs</strong></td>
+      <td>Foram substituídas por Transformers, mas o conceito de "estado oculto" inspirou arquiteturas modernas.</td>
+    </tr>
+    <tr>
+      <td><strong>Dependências de longo alcance</strong></td>
+      <td>Transformers resolvem isso com self-attention, permitindo chunks maiores sem perder informação.</td>
+    </tr>
+  </table>
+
+  <h3>Evolução do NLP até os LLMs</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">📊</div>
+      <h4>1990-2010</h4>
+      <p>BoW, TF-IDF, SVM. Estatística clássica.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎯</div>
+      <h4>2013</h4>
+      <p>Word2Vec. Palavras viram vetores densos.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔄</div>
+      <h4>2014-2017</h4>
+      <p>RNNs, LSTMs, GRUs. Sequências com memória.</p>
+    </div>
+    <div class="card">
+      <div class="icon">⚡</div>
+      <h4>2017</h4>
+      <p>Transformers. "Attention is All You Need".</p>
+    </div>
+    <div class="card">
+      <div class="icon">🚀</div>
+      <h4>2018</h4>
+      <p>BERT, GPT. Modelos pré-treinados em larga escala.</p>
+    </div>
+    <div class="card">
+      <div class="icon">💥</div>
+      <h4>2020-2026</h4>
+      <p>GPT-3/4, Claude, Llama. LLMs que geram texto.</p>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 No Módulo 7 (RAG):</strong> você vai usar tokenizadores (BPE), modelos de embedding (baseados em Transformers) e busca híbrida (BM25 + vetorial). Tudo que aprendemos aqui é a base!
+  </div>
+</section>
+
+<!-- MÓDULO 8: QUIZ -->
+<section class="module" id="quiz">
+  <h2><span class="num">🎯</span> Quiz — teste seu conhecimento</h2>
+  <p class="subtitle">Clique em uma alternativa para ver se acertou.</p>
+
+  <div class="quiz-q" data-correct="2">
+    <div class="q-text">1. O que é tokenização?</div>
+    <div class="quiz-opt" data-idx="0">Traduzir texto para outro idioma</div>
+    <div class="quiz-opt" data-idx="1">Contar palavras em um documento</div>
+    <div class="quiz-opt" data-idx="2">Dividir texto em unidades menores (tokens) e converter em IDs numéricos</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="1">
+    <div class="q-text">2. Qual a principal vantagem da tokenização subword (BPE) sobre tokenização por palavra?</div>
+    <div class="quiz-opt" data-idx="0">É mais rápida</div>
+    <div class="quiz-opt" data-idx="1">Lida com palavras desconhecidas (OOV) dividindo em subpalavras conhecidas</div>
+    <div class="quiz-opt" data-idx="2">Gera vetores menores</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="0">
+    <div class="q-text">3. O que TF-IDF mede?</div>
+    <div class="quiz-opt" data-idx="0">Importância de uma palavra em um documento relativo a uma coleção de documentos</div>
+    <div class="quiz-opt" data-idx="1">Similaridade semântica entre duas palavras</div>
+    <div class="quiz-opt" data-idx="2">Frequência de palavras em um texto</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="2">
+    <div class="q-text">4. O que Word2Vec revolucionou?</div>
+    <div class="quiz-opt" data-idx="0">Tradução automática</div>
+    <div class="quiz-opt" data-idx="1">Correção gramatical</div>
+    <div class="quiz-opt" data-idx="2">Representação de palavras como vetores densos que capturam semântica</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="1">
+    <div class="q-text">5. Qual o famoso exemplo de analogia com Word2Vec?</div>
+    <div class="quiz-opt" data-idx="0">gato - felino + cachorro = cão</div>
+    <div class="quiz-opt" data-idx="1">rei - homem + mulher = rainha</div>
+    <div class="quiz-opt" data-idx="2">amor - ódio + paz = guerra</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="0">
+    <div class="q-text">6. Qual o principal problema das RNNs simples?</div>
+    <div class="quiz-opt" data-idx="0">Vanishing gradient — dificuldade com dependências de longo alcance</div>
+    <div class="quiz-opt" data-idx="1">Não conseguem processar texto</div>
+    <div class="quiz-opt" data-idx="2">São muito lentas para treinar</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="2">
+    <div class="q-text">7. Como LSTMs resolvem (parcialmente) o vanishing gradient?</div>
+    <div class="quiz-opt" data-idx="0">Usando mais camadas</div>
+    <div class="quiz-opt" data-idx="1">Processando tokens em paralelo</div>
+    <div class="quiz-opt" data-idx="2">Com portas (gates) que decidem o que lembrar e o que esquecer</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="1">
+    <div class="q-text">8. Qual a principal limitação de Word2Vec?</div>
+    <div class="quiz-opt" data-idx="0">Não consegue processar texto em português</div>
+    <div class="quiz-opt" data-idx="1">Gera um único vetor por palavra, independente do contexto (polissemia)</div>
+    <div class="quiz-opt" data-idx="2">É muito lento para treinar</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="0">
+    <div class="q-text">9. Por que a busca BM25 (lexical) é importante em RAG?</div>
+    <div class="quiz-opt" data-idx="0">Para match exato de códigos, datas, IDs que embeddings vetoriais não capturam bem</div>
+    <div class="quiz-opt" data-idx="1">Porque é mais rápida que busca vetorial</div>
+    <div class="quiz-opt" data-idx="2">Porque captura semântica melhor que embeddings</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="2">
+    <div class="q-text">10. O que veio depois das RNNs/LSTMs para resolver dependências de longo alcance?</div>
+    <div class="quiz-opt" data-idx="0">Mais camadas LSTM</div>
+    <div class="quiz-opt" data-idx="1">Word2Vec</div>
+    <div class="quiz-opt" data-idx="2">Transformers com self-attention</div>
+    <div class="quiz-feedback"></div>
+  </div>
+</section>
+
+<!-- PRÓXIMO MÓDULO -->
+<section class="module" id="next">
+  <h2><span class="num">→</span> O que vem a seguir?</h2>
+  <p class="subtitle">Agora que você entende NLP clássico, vamos mergulhar na arquitetura que mudou tudo.</p>
+
+  <div class="next-module">
+    <div class="nm-icon">⚡</div>
+    <div class="nm-content">
+      <div class="nm-label">Próximo módulo</div>
+      <div class="nm-title">Módulo 4 · Transformers — A Revolução</div>
+      <div class="nm-desc">O paper "Attention is All You Need" (2017) e a arquitetura que substituiu RNNs/LSTMs. Self-attention, multi-head attention, BERT, GPT — a base dos LLMs modernos.</div>
+    </div>
+  </div>
+
+  <h3>Conceitos que vamos construir aqui</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">🎯</div>
+      <h4>Self-Attention</h4>
+      <p>Cada token "olha" para todos os outros diretamente.</p>
+    </div>
+    <div class="card">
+      <div class="icon">👁️</div>
+      <h4>Multi-Head Attention</h4>
+      <p>Múltiplas "atenções" capturando diferentes relações.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📍</div>
+      <h4>Positional Encoding</h4>
+      <p>Como a ordem das palavras é preservada.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🏗️</div>
+      <h4>Encoder vs Decoder</h4>
+      <p>BERT (encoder) vs GPT (decoder).</p>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 Conexão com RAG:</strong> os modelos de embedding que usamos em RAG (nomic-embed-text, BERT) são baseados em Transformers. E os LLMs que geram as respostas (GPT, Llama, Claude) também são Transformers. Entender essa arquitetura é essencial para o Módulo 7!
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p><strong>Curso Completo de IA</strong> · Módulo 3: Processamento de Linguagem Natural · 2026</p>
+  <p style="margin-top:8px;">Fase 2: Linguagem → Módulo 3: NLP → Módulo 4: Transformers → ... → Módulo 7: RAG</p>
+</footer>
+
+<script>
+// ===== TOKENIZER SIMULATOR =====
+// Simulação simples de BPE (subword tokenization)
+const vocab = {
+  'a': 1, 'o': 2, 'e': 3, 'de': 4, 'para': 5, 'com': 6,
+  'tokenização': 7, 'é': 8, 'fundamental': 9, 'llm': 10, 's': 11,
+  'o': 12, 'gato': 13, 'comeu': 14, 'rato': 15,
+  'timeout': 16, 'no': 17, 'endpoint': 18, 'após': 19, 'segundos': 20,
+  'contrato': 21, 'vence': 22, 'em': 23, 'março': 24,
+  'nota': 25, 'fiscal': 26, 'tech': 27, 'ltda': 28,
+  'nimbus': 29, 'cloud': 30, 'api': 31, 'v': 32, '2': 33,
+  'runbook': 34, 'aumentar': 35, 'para': 36
+};
+
+function tokenize(text) {
+  const words = text.toLowerCase().split(/\s+/);
+  const tokens = [];
+  const ids = [];
+
+  words.forEach(word => {
+    if (vocab[word] !== undefined) {
+      tokens.push(word);
+      ids.push(vocab[word]);
+    } else {
+      // Subword: divide em pedaços menores
+      let remaining = word;
+      while (remaining.length > 0) {
+        let found = false;
+        for (let len = remaining.length; len > 0; len--) {
+          const sub = remaining.substring(0, len);
+          if (vocab[sub] !== undefined) {
+            tokens.push(sub);
+            ids.push(vocab[sub]);
+            remaining = remaining.substring(len);
+            found = true;
+            break;
+          }
+        }
+        if (!found) {
+          // Caractere desconhecido
+          tokens.push(remaining[0]);
+          ids.push(99);
+          remaining = remaining.substring(1);
+        }
+      }
+    }
+  });
+
+  return { tokens, ids };
+}
+
+function renderTokens() {
+  const text = document.getElementById('tokenInput').value;
+  const { tokens, ids } = tokenize(text);
+
+  const colors = ['#7c5cff', '#00d4ff', '#10b981', '#f59e0b', '#ef4444', '#ec4899'];
+  let html = '';
+  tokens.forEach((token, i) => {
+    const color = colors[i % colors.length];
+    html += `<div class="token" style="background:${color}22; border:1px solid ${color}; color:${color};">
+      <span class="token-id">#${ids[i]}</span>
+      ${token}
+    </div>`;
+  });
+
+  document.getElementById('tokenOutput').innerHTML = html;
+  document.getElementById('tokenCount').textContent = tokens.length;
+  document.getElementById('tokenIds').textContent = '[' + ids.join(', ') + ']';
+}
+
+document.getElementById('tokenInput').addEventListener('input', renderTokens);
+renderTokens();
+
+// ===== TF-IDF VISUALIZATION =====
+const tfidfDocs = [
+  {
+    title: 'Ticket #4521',
+    words: { 'timeout': 0.85, 'endpoint': 0.72, 'sync': 0.68, '30': 0.55, 'segundos': 0.48, 'falha': 0.42 }
+  },
+  {
+    title: 'Documentação API',
+    words: { 'api': 0.92, 'v3.2': 0.78, 'autenticação': 0.65, 'jwt': 0.58, 'endpoint': 0.35, 'documentação': 0.88 }
+  },
+  {
+    title: 'Runbook',
+    words: { 'nimbus_timeout': 0.88, 'aumentar': 0.75, '120': 0.62, 'segundos': 0.58, 'timeout': 0.82, 'runbook': 0.90 }
+  }
+];
+
+function renderTfIdf() {
+  tfidfDocs.forEach((doc, docIdx) => {
+    const container = document.getElementById(`tfidf-doc${docIdx + 1}`);
+    const maxScore = Math.max(...Object.values(doc.words));
+    let html = '';
+
+    Object.entries(doc.words)
+      .sort((a, b) => b[1] - a[1])
+      .forEach(([word, score]) => {
+        const width = (score / maxScore) * 100;
+        const hue = score > 0.7 ? '160' : score > 0.5 ? '45' : '0';
+        const color = `hsl(${hue}, 70%, 50%)`;
+        html += `<div class="word-bar">
+          <span class="word">${word}</span>
+          <div class="bar-container">
+            <div class="bar-fill" style="width:${width}%; background:${color};"></div>
+          </div>
+          <span class="score" style="color:${color};">${score.toFixed(2)}</span>
+        </div>`;
+      });
+
+    container.innerHTML = html;
+  });
+}
+
+renderTfIdf();
+
+// ===== WORD2VEC MAP =====
+const w2vWords = [
+  // Cluster: timeout/falha
+  { word: 'timeout', x: 25, y: 30, cluster: 0 },
+  { word: 'expiração', x: 30, y: 35, cluster: 0 },
+  { word: 'falha', x: 22, y: 38, cluster: 0 },
+  { word: 'erro', x: 28, y: 28, cluster: 0 },
+  { word: 'sync', x: 32, y: 32, cluster: 0 },
+  // Cluster: contrato/prazo
+  { word: 'contrato', x: 70, y: 25, cluster: 1 },
+  { word: 'prazo', x: 75, y: 30, cluster: 1 },
+  { word: 'cláusula', x: 72, y: 35, cluster: 1 },
+  { word: 'vigência', x: 68, y: 28, cluster: 1 },
+  // Cluster: nota fiscal
+  { word: 'nota', x: 50, y: 70, cluster: 2 },
+  { word: 'fiscal', x: 55, y: 75, cluster: 2 },
+  { word: 'fornecedor', x: 48, y: 78, cluster: 2 },
+  { word: 'valor', x: 52, y: 72, cluster: 2 },
+  // Outliers
+  { word: 'gato', x: 85, y: 80, cluster: 3 },
+  { word: 'pizza', x: 90, y: 85, cluster: 3 },
+];
+
+const clusterColors = ['#7c5cff', '#00d4ff', '#10b981', '#ef4444'];
+
+function renderW2V() {
+  const container = document.getElementById('w2vMap');
+  let html = '';
+
+  // Desenha linhas conectando palavras do mesmo cluster
+  for (let i = 0; i < w2vWords.length; i++) {
+    for (let j = i + 1; j < w2vWords.length; j++) {
+      if (w2vWords[i].cluster === w2vWords[j].cluster) {
+        const w1 = w2vWords[i];
+        const w2 = w2vWords[j];
+        const dx = w2.x - w1.x;
+        const dy = w2.y - w1.y;
+        const length = Math.sqrt(dx * dx + dy * dy);
+        const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+        html += `<div class="w2v-line" style="left:${w1.x}%; top:${w1.y}%; width:${length}%; transform:rotate(${angle}deg); background:${clusterColors[w1.cluster]}44;"></div>`;
+      }
+    }
+  }
+
+  // Desenha palavras
+  w2vWords.forEach((w, i) => {
+    const color = clusterColors[w.cluster];
+    html += `<div class="w2v-word" style="left:${w.x}%; top:${w.y}%; border-color:${color};" onclick="selectWord(${i})" data-idx="${i}">${w.word}</div>`;
+  });
+
+  container.innerHTML = html;
+}
+
+function selectWord(idx) {
+  const word = w2vWords[idx];
+  document.querySelectorAll('.w2v-word').forEach(w => w.classList.remove('highlight'));
+  document.querySelector(`[data-idx="${idx}"]`).classList.add('highlight');
+
+  // Encontra palavras mais similares (mesmo cluster)
+  const similar = w2vWords
+    .filter((w, i) => i !== idx && w.cluster === word.cluster)
+    .map(w => w.word);
+
+  document.getElementById('selectedWord').textContent = word.word;
+  document.getElementById('similarWords').textContent = similar.join(', ') || 'nenhuma (outlier)';
+}
+
+renderW2V();
+
+// ===== RNN VISUALIZATION =====
+const rnnSentence = ['O', 'contrato', 'que', 'assinamos', 'vence', 'em', 'março'];
+const hiddenStates = [
+  '[0.2, -0.5, 0.8, ...]',
+  '[0.3, -0.4, 0.7, ...]',
+  '[0.4, -0.3, 0.6, ...]',
+  '[0.5, -0.2, 0.5, ...]',
+  '[0.6, -0.1, 0.4, ...]',
+  '[0.7, 0.0, 0.3, ...]',
+  '[0.8, 0.1, 0.2, ...]'
+];
+
+function renderRNN() {
+  const container = document.getElementById('rnnViz');
+  let html = '';
+
+  rnnSentence.forEach((token, i) => {
+    const isActive = i === 0; // Primeiro passo ativo por padrão
+    html += `<div class="rnn-step ${isActive ? 'active' : ''}" data-step="${i}">
+      <div class="step-token">${token}</div>
+      <div class="step-arrow">→</div>
+      <div class="step-hidden">h[${i}] = ${hiddenStates[i]}</div>
+    </div>`;
+  });
+
+  container.innerHTML = html;
+
+  // Animação: ativa cada passo sequencialmente
+  let currentStep = 0;
+  setInterval(() => {
+    document.querySelectorAll('.rnn-step').forEach(s => s.classList.remove('active'));
+    document.querySelector(`[data-step="${currentStep}"]`).classList.add('active');
+    currentStep = (currentStep + 1) % rnnSentence.length;
+  }, 1500);
+}
+
+renderRNN();
+
+// ===== QUIZ =====
+document.querySelectorAll('.quiz-q').forEach(q => {
+  const correct = parseInt(q.dataset.correct);
+  const feedback = q.querySelector('.quiz-feedback');
+  q.querySelectorAll('.quiz-opt').forEach(opt => {
+    opt.addEventListener('click', () => {
+      const idx = parseInt(opt.dataset.idx);
+      q.querySelectorAll('.quiz-opt').forEach(o => o.classList.remove('correct', 'wrong'));
+      if (idx === correct) {
+        opt.classList.add('correct');
+        feedback.textContent = '✅ Correto!';
+        feedback.style.color = 'var(--success)';
+      } else {
+        opt.classList.add('wrong');
+        q.querySelector(`[data-idx="${correct}"]`).classList.add('correct');
+        feedback.textContent = '❌ Não foi dessa vez. A resposta correta está destacada.';
+        feedback.style.color = 'var(--error)';
+      }
+      feedback.style.display = 'block';
+    });
+  });
+});
+</script>
+
+</body>
+</html>

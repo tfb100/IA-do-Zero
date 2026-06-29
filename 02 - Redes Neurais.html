@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Redes Neurais — Módulo 2 | Curso Completo de IA</title>
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --bg-2: #111827;
+    --bg-3: #1a2235;
+    --border: #2a3550;
+    --text: #e4e9f2;
+    --text-dim: #8b95a8;
+    --accent: #7c5cff;
+    --accent-2: #00d4ff;
+    --success: #10b981;
+    --warn: #f59e0b;
+    --error: #ef4444;
+    --code-bg: #0d1424;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: rgba(10, 14, 26, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100; padding: 14px 24px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  nav .logo { font-weight: 700; font-size: 18px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  nav .menu { display: flex; gap: 8px; flex-wrap: wrap; }
+  nav .menu a {
+    color: var(--text-dim); text-decoration: none; font-size: 13px;
+    padding: 6px 12px; border-radius: 6px; transition: all 0.2s;
+  }
+  nav .menu a:hover { color: var(--text); background: var(--bg-3); }
+  nav .menu .current { color: var(--accent-2); background: var(--bg-3); }
+
+  header.hero {
+    padding: 120px 24px 60px;
+    text-align: center;
+    background: radial-gradient(ellipse at top, rgba(124, 92, 255, 0.15), transparent 60%);
+    border-bottom: 1px solid var(--border);
+  }
+  header.hero .tag {
+    display: inline-block; padding: 4px 12px; background: var(--bg-3);
+    border: 1px solid var(--border); border-radius: 20px;
+    font-size: 12px; color: var(--accent-2); margin-bottom: 20px;
+  }
+  header.hero .breadcrumb {
+    font-size: 13px; color: var(--text-dim); margin-bottom: 16px;
+  }
+  header.hero .breadcrumb span { color: var(--accent); }
+  header.hero h1 {
+    font-size: clamp(32px, 5vw, 56px); font-weight: 800;
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 50%, var(--accent-2) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    margin-bottom: 16px; letter-spacing: -1px;
+  }
+  header.hero p { color: var(--text-dim); font-size: 18px; max-width: 700px; margin: 0 auto 24px; }
+  header.hero .chips { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  header.hero .chip {
+    padding: 6px 14px; background: var(--bg-2); border: 1px solid var(--border);
+    border-radius: 20px; font-size: 13px; color: var(--text-dim);
+  }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 40px 24px; }
+  section.module {
+    margin-bottom: 60px; padding: 32px;
+    background: var(--bg-2); border: 1px solid var(--border);
+    border-radius: 16px;
+  }
+  section.module h2 {
+    font-size: 28px; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  section.module h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    border-radius: 8px; font-size: 16px; font-weight: 700; color: #fff;
+  }
+  section.module .subtitle { color: var(--text-dim); margin-bottom: 24px; font-size: 15px; }
+  section.module h3 { font-size: 20px; margin: 28px 0 12px; color: var(--accent-2); }
+  section.module p { margin-bottom: 14px; color: var(--text); }
+  section.module ul { margin: 10px 0 14px 24px; }
+  section.module li { margin-bottom: 6px; color: var(--text); }
+  section.module strong { color: var(--accent-2); }
+
+  .concept-box {
+    background: linear-gradient(135deg, rgba(124, 92, 255, 0.12), rgba(0, 212, 255, 0.08));
+    border: 1px solid var(--accent);
+    border-radius: 14px;
+    padding: 22px 26px;
+    margin: 20px 0 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .concept-box::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  }
+  .concept-box .concept-label {
+    display: inline-block;
+    font-size: 11px; font-weight: 700; letter-spacing: 1px;
+    color: var(--accent-2); text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .concept-box .analogy {
+    font-size: 17px; font-weight: 600; color: var(--text);
+    margin-bottom: 10px; line-height: 1.4;
+  }
+  .concept-box .analogy .emoji { font-size: 22px; margin-right: 8px; }
+  .concept-box .explanation {
+    font-size: 14px; color: var(--text-dim); line-height: 1.6;
+  }
+
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 20px 0; }
+  .card {
+    background: var(--bg-3); border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px; transition: all 0.2s;
+  }
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .card .icon { font-size: 28px; margin-bottom: 8px; }
+  .card h4 { font-size: 16px; margin-bottom: 6px; color: var(--text); }
+  .card p { font-size: 14px; color: var(--text-dim); margin: 0; }
+
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
+  @media (max-width: 700px) { .compare { grid-template-columns: 1fr; } }
+  .compare-box {
+    padding: 16px; border-radius: 10px; border: 1px solid var(--border);
+  }
+  .compare-box.bad { background: rgba(239, 68, 68, 0.08); border-color: rgba(239, 68, 68, 0.3); }
+  .compare-box.good { background: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.3); }
+  .compare-box.neutral { background: rgba(124, 92, 255, 0.08); border-color: rgba(124, 92, 255, 0.3); }
+  .compare-box h5 { margin-bottom: 8px; font-size: 14px; }
+  .compare-box.bad h5 { color: var(--error); }
+  .compare-box.good h5 { color: var(--success); }
+  .compare-box.neutral h5 { color: var(--accent); }
+
+  pre {
+    background: var(--code-bg); border: 1px solid var(--border);
+    border-radius: 10px; padding: 18px; overflow-x: auto;
+    font-family: 'Monaco', 'Consolas', monospace; font-size: 13px;
+    margin: 14px 0; line-height: 1.6;
+  }
+  code { font-family: 'Monaco', 'Consolas', monospace; }
+  .kw { color: #c792ea; }
+  .str { color: #c3e88d; }
+  .num { color: #f78c6c; }
+  .com { color: #546e7a; font-style: italic; }
+  .fn { color: #82aaff; }
+  .var { color: #ffcb6b; }
+
+  table {
+    width: 100%; border-collapse: collapse; margin: 14px 0;
+    background: var(--bg-3); border-radius: 10px; overflow: hidden;
+  }
+  th, td { padding: 12px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px; }
+  th { background: var(--bg); color: var(--accent-2); font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+
+  .tip-box {
+    background: rgba(124, 92, 255, 0.08); border-left: 3px solid var(--accent);
+    padding: 14px 18px; border-radius: 8px; margin: 16px 0;
+    font-size: 14px;
+  }
+  .tip-box.warn { background: rgba(245, 158, 11, 0.08); border-left-color: var(--warn); }
+  .tip-box strong { color: var(--accent); }
+  .tip-box.warn strong { color: var(--warn); }
+
+  /* SIMULATOR */
+  .simulator {
+    background: var(--bg-3); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px; margin: 20px 0;
+  }
+  .simulator h4 { margin-bottom: 14px; color: var(--accent-2); }
+  .slider-row { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; flex-wrap: wrap; }
+  .slider-row label { min-width: 140px; font-size: 14px; }
+  .slider-row input[type="range"] { flex: 1; accent-color: var(--accent); min-width: 150px; }
+  .slider-row .value {
+    min-width: 80px; text-align: right; font-family: monospace;
+    background: var(--bg); padding: 4px 10px; border-radius: 6px;
+    color: var(--accent-2); font-weight: 600;
+  }
+
+  /* NEURAL NETWORK VIZ */
+  .nn-container {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    background: var(--bg);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    margin: 14px 0;
+    overflow: hidden;
+  }
+  .nn-neuron {
+    position: absolute;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--bg-3);
+    border: 2px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text);
+    transform: translate(-50%, -50%);
+    transition: all 0.3s;
+    cursor: pointer;
+    z-index: 2;
+  }
+  .nn-neuron:hover {
+    transform: translate(-50%, -50%) scale(1.2);
+    box-shadow: 0 0 20px var(--accent);
+    z-index: 10;
+  }
+  .nn-neuron.active {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 0 15px var(--accent);
+  }
+  .nn-connection {
+    position: absolute;
+    height: 2px;
+    background: var(--border);
+    transform-origin: left center;
+    pointer-events: none;
+    transition: all 0.3s;
+    z-index: 1;
+  }
+  .nn-connection.active {
+    background: var(--accent-2);
+    box-shadow: 0 0 8px var(--accent-2);
+  }
+  .nn-layer-label {
+    position: absolute;
+    top: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* ACTIVATION VIZ */
+  .activation-container {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    background: var(--bg);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    margin: 14px 0;
+    overflow: hidden;
+  }
+  .activation-axis {
+    position: absolute;
+    background: var(--border);
+  }
+  .activation-axis.x { left: 40px; right: 20px; bottom: 40px; height: 1px; }
+  .activation-axis.y { left: 40px; top: 20px; bottom: 40px; width: 1px; }
+  .activation-label {
+    position: absolute;
+    font-size: 11px;
+    color: var(--text-dim);
+    font-family: monospace;
+  }
+
+  /* QUIZ */
+  .quiz-q {
+    background: var(--bg-3); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px; margin-bottom: 16px;
+  }
+  .quiz-q .q-text { font-weight: 600; margin-bottom: 12px; font-size: 15px; }
+  .quiz-opt {
+    display: block; padding: 10px 14px; margin-bottom: 6px;
+    background: var(--bg-2); border: 1px solid var(--border);
+    border-radius: 8px; cursor: pointer; transition: all 0.2s;
+    font-size: 14px;
+  }
+  .quiz-opt:hover { border-color: var(--accent); }
+  .quiz-opt.correct { background: rgba(16, 185, 129, 0.15); border-color: var(--success); color: var(--success); }
+  .quiz-opt.wrong { background: rgba(239, 68, 68, 0.15); border-color: var(--error); color: var(--error); }
+  .quiz-feedback { margin-top: 10px; font-size: 13px; color: var(--text-dim); display: none; }
+
+  /* NEXT MODULE */
+  .next-module {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(0, 212, 255, 0.08));
+    border: 1px solid var(--success);
+    border-radius: 14px;
+    padding: 22px 26px;
+    margin: 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .next-module .nm-icon { font-size: 48px; }
+  .next-module .nm-content { flex: 1; min-width: 240px; }
+  .next-module .nm-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 1px;
+    color: var(--success); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .next-module .nm-title {
+    font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 4px;
+  }
+  .next-module .nm-desc { font-size: 14px; color: var(--text-dim); }
+
+  footer {
+    text-align: center; padding: 40px 24px;
+    border-top: 1px solid var(--border); color: var(--text-dim);
+    font-size: 13px;
+  }
+  footer strong { color: var(--accent-2); }
+
+  html { scroll-behavior: smooth; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><span style="display:inline-flex; align-items:center; gap:8px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00d4ff" /><stop offset="100%" stop-color="#7c5cff" /></linearGradient></defs><path d="M12 2L2 7l10 5 10-5-10-5z" /><path d="M2 17l10 5 10-5" /><path d="M2 12l10 5 10-5" /></svg>IA do Zero</span></div>
+  <div class="menu">
+    <a href="#">Módulo 0 · Introdução</a>
+    <a href="#">Módulo 1 · ML Clássico</a>
+    <a href="#" class="current">Módulo 2 · Redes Neurais</a>
+    <a href="#">→ RAG</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="breadcrumb">Curso Completo de IA · <span>Fase 1: Fundamentos</span> · Módulo 2 de 12</div>
+  <div class="tag">Módulo 2 · Guia Interativo · 2026</div>
+  <h1>Redes Neurais</h1>
+  <p>A arquitetura que tornou possível o Deep Learning. Neurônios artificiais, camadas, backpropagation e como redes aprendem representações complexas.</p>
+  <div class="chips">
+    <span class="chip">🔵 Neurônios</span>
+    <span class="chip">📚 Camadas</span>
+    <span class="chip">⚡ Ativação</span>
+    <span class="chip">🔄 Backpropagation</span>
+    <span class="chip">🧠 Deep Learning</span>
+  </div>
+</header>
+
+<main>
+
+<!-- MÓDULO 1: O QUE É REDE NEURAL -->
+<section class="module" id="m1">
+  <h2><span class="num">1</span> O que é uma Rede Neural?</h2>
+  <p class="subtitle">Inspirada no cérebro, mas muito mais simples — e muito mais poderosa.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">👥</span>Uma rede neural é como um <strong>comitê de especialistas em camadas</strong>. Cada especialista (neurônio) recebe opiniões de outros, processa e passa adiante. No final, o comitê toma uma decisão coletiva.</div>
+    <div class="explanation">
+      Assim como no cérebro humano, onde neurônios se conectam e transmitem sinais, uma rede neural artificial é composta por unidades simples (neurônios artificiais) conectadas entre si. Cada conexão tem um <strong>peso</strong> que indica sua importância. A rede "aprende" ajustando esses pesos com base nos erros que comete.
+    </div>
+  </div>
+
+  <h3>Por que redes neurais?</h3>
+  <p>No Módulo 1, vimos que ML clássico precisa que você defina manualmente as <strong>features</strong> (características) dos dados. Por exemplo, para classificar e-mails como spam, você precisa decidir: "vou usar frequência de palavras, presença de links, etc."</p>
+  <p>Redes neurais eliminam essa necessidade. Elas <strong>aprendem sozinhas</strong> quais features são importantes — e até criam features abstratas que você nunca imaginaria.</p>
+
+  <div class="compare">
+    <div class="compare-box neutral">
+      <h5>📊 ML Clássico</h5>
+      <p style="font-size:13px;"><strong>Você define:</strong> features manualmente</p>
+      <p style="font-size:13px;"><strong>Modelo aprende:</strong> como combinar essas features</p>
+      <p style="font-size:12px; color:var(--text-dim); margin-top:8px;">Ex: "use frequência de 'GRÁTIS' e presença de links"</p>
+    </div>
+    <div class="compare-box good">
+      <h5>🧠 Rede Neural</h5>
+      <p style="font-size:13px;"><strong>Você fornece:</strong> dados brutos (texto, pixels)</p>
+      <p style="font-size:13px;"><strong>Modelo aprende:</strong> features E como combiná-las</p>
+      <p style="font-size:12px; color:var(--text-dim); margin-top:8px;">Ex: rede descobre sozinha que "GRÁTIS" + "clique" + "agora" = spam</p>
+    </div>
+  </div>
+
+  <h3>🎮 Visualização de uma rede neural</h3>
+  <p style="font-size:13px; color:var(--text-dim); margin-bottom:14px;">Clique nos neurônios para ver como a informação flui. A rede abaixo tem 3 camadas: input (azul), hidden (roxo) e output (verde).</p>
+
+  <div class="nn-container" id="nnViz">
+    <!-- Rede neural é desenhada via JS -->
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 Por que "camadas"?</strong> Cada camada extrai features de complexidade crescente. A primeira camada detecta padrões simples (bordas em imagens, palavras-chave em texto). Camadas intermediárias combinam esses padrões. A última camada toma a decisão final.
+  </div>
+</section>
+
+<!-- MÓDULO 2: O NEURÔNIO ARTIFICIAL -->
+<section class="module" id="m2">
+  <h2><span class="num">2</span> O neurônio artificial (Perceptron)</h2>
+  <p class="subtitle">A unidade básica de uma rede neural — inspirada no neurônio biológico.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">🔵</span>Um neurônio artificial é como um <strong>especialista que recebe opiniões, dá pesos a cada uma, soma tudo e decide se "dispara" ou não</strong>. Se a soma ultrapassar um limiar, ele ativa; senão, fica quieto.</div>
+  </div>
+
+  <h3>Como funciona um neurônio</h3>
+  <p>Um neurônio artificial faz 3 coisas:</p>
+  <ol style="margin-left:24px;">
+    <li><strong>Recebe inputs</strong> (sinais de outros neurônios ou dados brutos)</li>
+    <li><strong>Multiplica cada input por um peso</strong> (importância daquele sinal)</li>
+    <li><strong>Soma tudo + bias</strong> e passa por uma <strong>função de ativação</strong></li>
+  </ol>
+
+  <h3>Fórmula do neurônio</h3>
+  <pre><span class="com"># Neurônio artificial</span>
+output = <span class="fn">activation</span>(w1*x1 + w2*x2 + w3*x3 + ... + bias)
+
+<span class="com"># Onde:</span>
+<span class="com"># x1, x2, x3 = inputs (sinais de entrada)</span>
+<span class="com"># w1, w2, w3 = pesos (importância de cada input)</span>
+<span class="com"># bias = limiar ajustável (threshold)</span>
+<span class="com"># activation = função não-linear (ReLU, sigmoid, etc.)</span></pre>
+
+  <h3>Exemplo prático: decidir se vai chover</h3>
+  <p>Vamos criar um neurônio que decide se vai chover com base em 3 features:</p>
+  <ul>
+    <li>x1: umidade do ar (0-100%)</li>
+    <li>x2: pressão atmosférica (normalizada)</li>
+    <li>x3: presença de nuvens escuras (0 ou 1)</li>
+  </ul>
+
+  <pre><span class="kw">import</span> numpy <span class="kw">as</span> np
+
+<span class="kw">def</span> <span class="fn">neuronio_chuva</span>(x1, x2, x3):
+    <span class="com"># Pesos aprendidos (exemplo)</span>
+    w1 = <span class="num">0.6</span>   <span class="com"># umidade é importante</span>
+    w2 = -<span class="num">0.4</span>  <span class="com"># pressão baixa indica chuva</span>
+    w3 = <span class="num">0.8</span>   <span class="com"># nuvens escuras são forte indicador</span>
+    bias = -<span class="num">0.5</span>
+
+    <span class="com"># Soma ponderada</span>
+    soma = w1*x1 + w2*x2 + w3*x3 + bias
+
+    <span class="com"># Função de ativação: sigmoid (0 a 1)</span>
+    output = <span class="num">1</span> / (<span class="num">1</span> + np.<span class="fn">exp</span>(-soma))
+
+    <span class="kw">return</span> output
+
+<span class="com"># Exemplos</span>
+<span class="fn">print</span>(<span class="fn">neuronio_chuva</span>(<span class="num">80</span>, <span class="num">0.3</span>, <span class="num">1</span>))  <span class="com"># 0.92 → alta probabilidade de chuva</span>
+<span class="fn">print</span>(<span class="fn">neuronio_chuva</span>(<span class="num">30</span>, <span class="num">0.8</span>, <span class="num">0</span>))  <span class="com"># 0.15 → baixa probabilidade</span></pre>
+
+  <div class="tip-box">
+    <strong>💡 O que são os pesos?</strong> Os pesos (w1, w2, w3) são os "conhecimentos" do neurônio. Durante o treinamento, a rede ajusta esses pesos para minimizar o erro. É assim que a rede "aprende".
+  </div>
+</section>
+
+<!-- MÓDULO 3: FUNÇÕES DE ATIVAÇÃO -->
+<section class="module" id="m3">
+  <h2><span class="num">3</span> Funções de ativação</h2>
+  <p class="subtitle">O que dá "poder" à rede neural — sem elas, seria só regressão linear.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">⚡</span>Funções de ativação são como <strong>interruptores que decidem se um neurônio "dispara" ou não</strong>. Sem elas, a rede seria apenas uma combinação linear — incapaz de aprender padrões complexos.</div>
+  </div>
+
+  <h3>Por que precisamos de não-linearidade?</h3>
+  <p>Se todas as camadas fossem lineares, uma rede com 100 camadas seria equivalente a uma única camada (porque combinações lineares de lineares ainda são lineares). As funções de ativação introduzem <strong>não-linearidade</strong>, permitindo que a rede aprenda padrões complexos.</p>
+
+  <h3>🎮 Simulador de funções de ativação</h3>
+  <div class="simulator">
+    <h4>Veja como diferentes funções transformam o input</h4>
+    <div class="slider-row">
+      <label>Função:</label>
+      <select id="activationFunc" style="flex:1; padding:8px; background:var(--bg); border:1px solid var(--border); border-radius:6px; color:var(--text); font-size:14px;">
+        <option value="relu">ReLU (Rectified Linear Unit)</option>
+        <option value="sigmoid">Sigmoid</option>
+        <option value="tanh">Tanh (Hyperbolic Tangent)</option>
+        <option value="leaky_relu">Leaky ReLU</option>
+      </select>
+    </div>
+    <div class="activation-container" id="activationViz">
+      <!-- Gráfico é desenhado via JS -->
+    </div>
+    <p style="font-size:12px; color:var(--text-dim); margin-top:10px;">
+      <strong>Eixo X:</strong> input do neurônio (soma ponderada)<br>
+      <strong>Eixo Y:</strong> output após função de ativação<br>
+      <strong>🟢 Linha ciano:</strong> função de ativação selecionada
+    </p>
+    <div style="margin-top:14px; padding:12px; background:var(--bg); border-radius:8px; font-size:13px;">
+      <strong id="funcName">ReLU</strong>: <span id="funcDesc">f(x) = max(0, x). Retorna 0 para inputs negativos, mantém o valor para positivos. Simples e eficiente.</span>
+    </div>
+  </div>
+
+  <h3>Comparação das funções</h3>
+  <table>
+    <tr>
+      <th>Função</th>
+      <th>Fórmula</th>
+      <th>Range</th>
+      <th>Uso típico</th>
+    </tr>
+    <tr>
+      <td><strong>ReLU</strong></td>
+      <td>max(0, x)</td>
+      <td>[0, ∞)</td>
+      <td>Camadas ocultas (mais popular)</td>
+    </tr>
+    <tr>
+      <td><strong>Sigmoid</strong></td>
+      <td>1 / (1 + e^-x)</td>
+      <td>(0, 1)</td>
+      <td>Camada de saída (classificação binária)</td>
+    </tr>
+    <tr>
+      <td><strong>Tanh</strong></td>
+      <td>(e^x - e^-x) / (e^x + e^-x)</td>
+      <td>(-1, 1)</td>
+      <td>Camadas ocultas (RNNs)</td>
+    </tr>
+    <tr>
+      <td><strong>Softmax</strong></td>
+      <td>e^xi / Σe^xj</td>
+      <td>(0, 1), soma = 1</td>
+      <td>Camada de saída (classificação multiclasse)</td>
+    </tr>
+  </table>
+
+  <div class="tip-box">
+    <strong>💡 Regra prática:</strong> use <strong>ReLU</strong> nas camadas ocultas (é rápida e funciona bem). Use <strong>Sigmoid</strong> ou <strong>Softmax</strong> na camada de saída para classificação.
+  </div>
+</section>
+
+<!-- MÓDULO 4: ARQUITETURA DA REDE -->
+<section class="module" id="m4">
+  <h2><span class="num">4</span> Arquitetura: camadas e conexões</h2>
+  <p class="subtitle">Como organizar neurônios em camadas para resolver problemas complexos.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">🏢</span>Uma rede neural é como uma <strong>empresa com departamentos em camadas</strong>. O departamento de entrada (input) recebe dados brutos. Departamentos intermediários (hidden) processam e refinam. O departamento de saída (output) entrega o resultado final.</div>
+  </div>
+
+  <h3>Tipos de camadas</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">📥</div>
+      <h4>Camada de Input</h4>
+      <p>Recebe os dados brutos. Cada neurônio representa uma feature. Ex: para uma imagem 28x28, são 784 neurônios (um por pixel).</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔄</div>
+      <h4>Camadas Ocultas (Hidden)</h4>
+      <p>Processam a informação. Quanto mais camadas, mais "profunda" é a rede (Deep Learning). Cada camada extrai features de complexidade crescente.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📤</div>
+      <h4>Camada de Output</h4>
+      <p>Produz a previsão final. Para classificação binária: 1 neurônio (sigmoid). Para multiclasse: N neurônios (softmax).</p>
+    </div>
+  </div>
+
+  <h3>Exemplo: rede para classificar tickets da Nimbus Cloud</h3>
+  <p>Vamos criar uma rede para classificar tickets como "alta", "média" ou "baixa" prioridade:</p>
+  <ul>
+    <li><strong>Input:</strong> 5 features (complexidade, cliente enterprise, fora do ar, hora do dia, histórico)</li>
+    <li><strong>Hidden:</strong> 2 camadas com 16 neurônios cada (ReLU)</li>
+    <li><strong>Output:</strong> 3 neurônios (softmax) → probabilidade de cada classe</li>
+  </ul>
+
+  <pre><span class="kw">import</span> torch
+<span class="kw">import</span> torch.nn <span class="kw">as</span> nn
+
+<span class="kw">class</span> <span class="fn">TicketClassifier</span>(nn.Module):
+    <span class="kw">def</span> <span class="fn">__init__</span>(self):
+        <span class="fn">super</span>().__init__()
+        <span class="com"># Camadas</span>
+        self.fc1 = nn.<span class="fn">Linear</span>(<span class="num">5</span>, <span class="num">16</span>)   <span class="com"># Input: 5 features → 16 neurônios</span>
+        self.fc2 = nn.<span class="fn">Linear</span>(<span class="num">16</span>, <span class="num">16</span>)  <span class="com"># Hidden: 16 → 16</span>
+        self.fc3 = nn.<span class="fn">Linear</span>(<span class="num">16</span>, <span class="num">3</span>)   <span class="com"># Output: 16 → 3 classes</span>
+
+        self.relu = nn.<span class="fn">ReLU</span>()
+        self.softmax = nn.<span class="fn">Softmax</span>(dim=<span class="num">1</span>)
+
+    <span class="kw">def</span> <span class="fn">forward</span>(self, x):
+        <span class="com"># Forward pass</span>
+        x = self.<span class="fn">relu</span>(self.<span class="fn">fc1</span>(x))  <span class="com"># Camada 1 + ReLU</span>
+        x = self.<span class="fn">relu</span>(self.<span class="fn">fc2</span>(x))  <span class="com"># Camada 2 + ReLU</span>
+        x = self.<span class="fn">softmax</span>(self.<span class="fn">fc3</span>(x))  <span class="com"># Output + Softmax</span>
+        <span class="kw">return</span> x
+
+<span class="com"># Cria a rede</span>
+model = <span class="fn">TicketClassifier</span>()
+<span class="fn">print</span>(model)
+
+<span class="com"># Exemplo de uso</span>
+ticket = torch.<span class="fn">tensor</span>([[<span class="num">8.0</span>, <span class="num">1.0</span>, <span class="num">1.0</span>, <span class="num">14.0</span>, <span class="num">5.0</span>]])  <span class="com"># 5 features</span>
+output = <span class="fn">model</span>(ticket)
+<span class="fn">print</span>(<span class="str">f"Probabilidades: {output}"</span>)
+<span class="com"># [0.75, 0.20, 0.05] → 75% alta, 20% média, 5% baixa</span></pre>
+
+  <h3>Quantos neurônios e camadas usar?</h3>
+  <table>
+    <tr>
+      <th>Tipo de problema</th>
+      <th>Camadas ocultas</th>
+      <th>Neurônios por camada</th>
+    </tr>
+    <tr>
+      <td>Simples (regressão, classificação básica)</td>
+      <td>1-2</td>
+      <td>16-64</td>
+    </tr>
+    <tr>
+      <td>Médio (imagens pequenas, texto curto)</td>
+      <td>3-5</td>
+      <td>64-256</td>
+    </tr>
+    <tr>
+      <td>Complexo (imagens grandes, NLP)</td>
+      <td>10-100+</td>
+      <td>256-2048+</td>
+    </tr>
+  </table>
+
+  <div class="tip-box">
+    <strong>💡 Regra prática:</strong> comece com uma rede pequena (1-2 camadas ocultas, 32-64 neurônios). Se não funcionar, aumente gradualmente. Redes muito grandes overfitam fácil.
+  </div>
+</section>
+
+<!-- MÓDULO 5: FORWARD PASS -->
+<section class="module" id="m5">
+  <h2><span class="num">5</span> Forward Pass — como a rede "pensa"</h2>
+  <p class="subtitle">O fluxo de informação da entrada até a saída.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">🔄</span>Forward pass é como uma <strong>reunião onde cada especialista opina, passa para o próximo, e no final o CEO toma a decisão</strong>. A informação flui em uma direção: input → hidden → output.</div>
+  </div>
+
+  <h3>Passo a passo do forward pass</h3>
+  <ol style="margin-left:24px;">
+    <li><strong>Input layer:</strong> dados brutos entram na rede</li>
+    <li><strong>Hidden layer 1:</strong> cada neurônio calcula soma ponderada + bias, aplica ativação</li>
+    <li><strong>Hidden layer 2:</strong> repete o processo com os outputs da camada anterior</li>
+    <li><strong>Output layer:</strong> última camada produz a previsão final</li>
+  </ol>
+
+  <h3>Exemplo numérico</h3>
+  <pre><span class="com"># Rede simples: 2 inputs → 2 hidden → 1 output</span>
+
+<span class="com"># Inputs</span>
+x1 = <span class="num">0.5</span>
+x2 = <span class="num">0.8</span>
+
+<span class="com"># Pesos da camada 1 (input → hidden)</span>
+w11 = <span class="num">0.4</span>  <span class="com"># x1 → h1</span>
+w12 = <span class="num">0.6</span>  <span class="com"># x2 → h1</span>
+w21 = <span class="num">0.3</span>  <span class="com"># x1 → h2</span>
+w22 = -<span class="num">0.2</span> <span class="com"># x2 → h2</span>
+
+<span class="com"># Bias da camada 1</span>
+b1 = <span class="num">0.1</span>
+b2 = -<span class="num">0.1</span>
+
+<span class="com"># Camada hidden (com ReLU)</span>
+h1 = <span class="fn">max</span>(<span class="num">0</span>, w11*x1 + w12*x2 + b1)  <span class="com"># max(0, 0.4*0.5 + 0.6*0.8 + 0.1) = 0.78</span>
+h2 = <span class="fn">max</span>(<span class="num">0</span>, w21*x1 + w22*x2 + b2)  <span class="com"># max(0, 0.3*0.5 + -0.2*0.8 + -0.1) = 0</span>
+
+<span class="com"># Pesos da camada 2 (hidden → output)</span>
+w31 = <span class="num">0.7</span>  <span class="com"># h1 → output</span>
+w32 = <span class="num">0.5</span>  <span class="com"># h2 → output</span>
+b3 = <span class="num">0.2</span>
+
+<span class="com"># Output (com sigmoid)</span>
+output = <span class="num">1</span> / (<span class="num">1</span> + np.<span class="fn">exp</span>(-(w31*h1 + w32*h2 + b3)))
+<span class="com"># 1 / (1 + exp(-(0.7*0.78 + 0.5*0 + 0.2))) = 0.76</span>
+
+<span class="fn">print</span>(<span class="str">f"Output: {output:.2f}"</span>)  <span class="com"># 0.76 → 76% de probabilidade</span></pre>
+
+  <div class="tip-box">
+    <strong>💡 Forward pass = previsão:</strong> depois que a rede está treinada, o forward pass é tudo que você precisa para fazer previsões. É rápido e determinístico.
+  </div>
+</section>
+
+<!-- MÓDULO 6: BACKPROPAGATION -->
+<section class="module" id="m6">
+  <h2><span class="num">6</span> Backpropagation — como a rede "aprende"</h2>
+  <p class="subtitle">O algoritmo que ajusta os pesos para minimizar o erro.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">🔄</span>Backpropagation é como um <strong>professor que corrige uma prova e mostra onde cada aluno errou</strong>. O erro é propagado de volta pela rede, e cada neurônio ajusta seus pesos para cometer menos erros no futuro.</div>
+  </div>
+
+  <h3>O ciclo de aprendizado</h3>
+  <ol style="margin-left:24px;">
+    <li><strong>Forward pass:</strong> rede faz uma previsão</li>
+    <li><strong>Calcula o erro:</strong> compara previsão com resposta correta (loss function)</li>
+    <li><strong>Backward pass:</strong> calcula quanto cada peso contribuiu para o erro (gradiente)</li>
+    <li><strong>Atualiza pesos:</strong> ajusta pesos na direção que reduz o erro (gradient descent)</li>
+    <li><strong>Repete:</strong> faz isso para todos os exemplos de treinamento (epochs)</li>
+  </ol>
+
+  <h3>Loss Function — medindo o erro</h3>
+  <p>A <strong>loss function</strong> (função de perda) mede quão errada foi a previsão:</p>
+  <ul>
+    <li><strong>MSE (Mean Squared Error):</strong> para regressão → (previsto - real)²</li>
+    <li><strong>Cross-Entropy:</strong> para classificação → mede diferença entre distribuições de probabilidade</li>
+  </ul>
+
+  <h3>Gradient Descent — ajustando os pesos</h3>
+  <pre><span class="com"># Gradient Descent (simplificado)</span>
+learning_rate = <span class="num">0.01</span>
+
+<span class="kw">for</span> epoch <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1000</span>):
+    <span class="com"># Forward pass</span>
+    output = <span class="fn">forward</span>(X_train)
+
+    <span class="com"># Calcula o erro</span>
+    loss = <span class="fn">mse_loss</span>(output, y_train)
+
+    <span class="com"># Backward pass (calcula gradientes)</span>
+    gradients = <span class="fn">backward</span>(output, y_train)
+
+    <span class="com"># Atualiza pesos</span>
+    <span class="kw">for</span> param <span class="kw">in</span> model.<span class="fn">parameters</span>():
+        param -= learning_rate * param.gradient
+
+    <span class="kw">if</span> epoch % <span class="num">100</span> == <span class="num">0</span>:
+        <span class="fn">print</span>(<span class="str">f"Epoch {epoch}, Loss: {loss:.4f}"</span>)</pre>
+
+  <h3>🎮 Simulador de backpropagation</h3>
+  <div class="simulator">
+    <h4>Veja os pesos sendo ajustados para minimizar o erro</h4>
+    <div class="slider-row">
+      <label>Learning rate:</label>
+      <input type="range" id="learningRate" min="0.001" max="0.1" value="0.01" step="0.001">
+      <span class="value" id="learningRateVal">0.010</span>
+    </div>
+    <div class="slider-row">
+      <label>Epoch:</label>
+      <input type="range" id="epoch" min="0" max="100" value="0" step="1">
+      <span class="value" id="epochVal">0</span>
+    </div>
+    <div style="margin-top:14px; padding:12px; background:var(--bg); border-radius:8px; font-family:monospace; font-size:13px;">
+      <strong>Pesos atuais:</strong><br>
+      w1 = <span id="w1Val">0.40</span><br>
+      w2 = <span id="w2Val">0.60</span><br>
+      <strong>Loss:</strong> <span id="lossVal">0.2500</span>
+    </div>
+    <p style="font-size:12px; color:var(--text-dim); margin-top:10px;">
+      <strong>Observação:</strong> quanto maior o learning rate, mais rápido os pesos mudam — mas pode "pular" o mínimo. Learning rate muito pequeno = aprendizado lento.
+    </p>
+  </div>
+
+  <div class="tip-box warn">
+    <strong>⚠️ Problemas comuns:</strong>
+    <ul style="margin-top:8px;">
+      <li><strong>Vanishing gradient:</strong> em redes muito profundas, os gradientes ficam tão pequenos que a rede para de aprender</li>
+      <li><strong>Exploding gradient:</strong> gradientes muito grandes fazem os pesos "explodirem"</li>
+      <li><strong>Solução:</strong> ReLU (evita vanishing), gradient clipping, batch normalization</li>
+    </ul>
+  </div>
+</section>
+
+<!-- MÓDULO 7: DEEP LEARNING -->
+<section class="module" id="m7">
+  <h2><span class="num">7</span> Deep Learning — por que "deep"?</h2>
+  <p class="subtitle">Redes neurais com muitas camadas — e por que isso importa.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">🏢</span>Deep Learning é como uma <strong>empresa com muitos departamentos hierárquicos</strong>. Cada camada extrai features de complexidade crescente. Quanto mais camadas, mais abstratas as features — e mais poderosa a rede.</div>
+  </div>
+
+  <h3>O que torna uma rede "profunda"?</h3>
+  <p>Uma rede é considerada "profunda" quando tem <strong>muitas camadas ocultas</strong> (tipicamente >3). Exemplos:</p>
+  <ul>
+    <li><strong>Shallow:</strong> 1-2 camadas ocultas (ML clássico)</li>
+    <li><strong>Deep:</strong> 10-100 camadas (CNNs, Transformers)</li>
+    <li><strong>Very Deep:</strong> 100+ camadas (GPT, BERT, ResNet)</li>
+  </ul>
+
+  <h3>Por que profundidade ajuda?</h3>
+  <p>Cada camada aprende features de complexidade crescente:</p>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">🔍</div>
+      <h4>Camada 1</h4>
+      <p>Features simples: bordas, cores, palavras-chave</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔬</div>
+      <h4>Camada 2-3</h4>
+      <p>Features intermediárias: formas, padrões, frases</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎯</div>
+      <h4>Camada 4+</h4>
+      <p>Features abstratas: objetos, conceitos, intenção</p>
+    </div>
+  </div>
+
+  <h3>Exemplo: reconhecimento de imagem</h3>
+  <p>Uma CNN (Convolutional Neural Network) para reconhecer gatos:</p>
+  <ul>
+    <li><strong>Camada 1:</strong> detecta bordas e cores</li>
+    <li><strong>Camada 2:</strong> combina bordas em formas (orelhas, olhos)</li>
+    <li><strong>Camada 3:</strong> combina formas em partes de gato</li>
+    <li><strong>Camada 4:</strong> combina partes em "gato completo"</li>
+  </ul>
+
+  <h3>Arquiteturas famosas</h3>
+  <table>
+    <tr>
+      <th>Arquitetura</th>
+      <th>Camadas</th>
+      <th>Uso</th>
+      <th>Ano</th>
+    </tr>
+    <tr>
+      <td><strong>LeNet</strong></td>
+      <td>7</td>
+      <td>Reconhecimento de dígitos</td>
+      <td>1998</td>
+    </tr>
+    <tr>
+      <td><strong>AlexNet</strong></td>
+      <td>8</td>
+      <td>Classificação de imagens</td>
+      <td>2012</td>
+    </tr>
+    <tr>
+      <td><strong>VGG</strong></td>
+      <td>16-19</td>
+      <td>Visão computacional</td>
+      <td>2014</td>
+    </tr>
+    <tr>
+      <td><strong>ResNet</strong></td>
+      <td>152</td>
+      <td>Visão computacional (skip connections)</td>
+      <td>2015</td>
+    </tr>
+    <tr>
+      <td><strong>BERT</strong></td>
+      <td>12-24</td>
+      <td>NLP (Encoder Transformer)</td>
+      <td>2018</td>
+    </tr>
+    <tr>
+      <td><strong>GPT-3</strong></td>
+      <td>96</td>
+      <td>Generação de texto (Decoder Transformer)</td>
+      <td>2020</td>
+    </tr>
+  </table>
+
+  <div class="tip-box">
+    <strong>💡 Por que Deep Learning explodiu em 2012?</strong> Três fatores convergiram: (1) GPUs poderosas, (2) grandes datasets (ImageNet), (3) melhorias algorítmicas (ReLU, dropout, batch norm). Sem esses 3, redes profundas não funcionavam.
+  </div>
+</section>
+
+<!-- MÓDULO 8: CONEXÃO COM RAG -->
+<section class="module" id="m8">
+  <h2><span class="num">8</span> Conexão com Embeddings e RAG</h2>
+  <p class="subtitle">Como redes neurais são a base dos embeddings que usaremos em RAG.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Conexão</div>
+    <div class="analogy"><span class="emoji">🔗</span>Os embeddings que usamos em RAG são gerados por redes neurais treinadas. Quando você entende como redes aprendem representações, entende por que embeddings capturam significado.</div>
+  </div>
+
+  <h3>Como embeddings são gerados</h3>
+  <p>Um modelo de embedding é uma rede neural treinada para transformar texto em vetores. A arquitetura típica:</p>
+  <ol style="margin-left:24px;">
+    <li><strong>Input:</strong> texto tokenizado (ex: "O contrato vence em março")</li>
+    <li><strong>Camadas Transformer:</strong> processam o texto e capturam contexto</li>
+    <li><strong>Pooling:</strong> combina os vetores de todos os tokens em um único vetor</li>
+    <li><strong>Output:</strong> vetor de 768-3072 dimensões representando o significado</li>
+  </ol>
+
+  <h3>Por que embeddings funcionam?</h3>
+  <p>Durante o treinamento, a rede aprende a mapear textos semanticamente similares para vetores próximos no espaço. Isso acontece porque:</p>
+  <ul>
+    <li>A rede é treinada com milhões de pares de textos</li>
+    <li>A loss function força a rede a aproximar vetores de textos similares</li>
+    <li>As camadas Transformer capturam contexto e relações entre palavras</li>
+  </ul>
+
+  <h3>Exemplo: embedding com rede neural</h3>
+  <pre><span class="com"># Modelo de embedding (simplificado)</span>
+<span class="kw">class</span> <span class="fn">EmbeddingModel</span>(nn.Module):
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, vocab_size, embed_dim=<span class="num">768</span>):
+        <span class="fn">super</span>().__init__()
+        self.embedding = nn.<span class="fn">Embedding</span>(vocab_size, embed_dim)
+        self.transformer = nn.<span class="fn">TransformerEncoder</span>(
+            nn.<span class="fn">TransformerEncoderLayer</span>(d_model=embed_dim, nhead=<span class="num">12</span>),
+            num_layers=<span class="num">6</span>
+        )
+
+    <span class="kw">def</span> <span class="fn">forward</span>(self, tokens):
+        <span class="com"># Tokens → vetores</span>
+        x = self.<span class="fn">embedding</span>(tokens)
+
+        <span class="com"># Transformer processa contexto</span>
+        x = self.<span class="fn">transformer</span>(x)
+
+        <span class="com"># Pooling: média dos vetores dos tokens</span>
+        output = x.<span class="fn">mean</span>(dim=<span class="num">1</span>)
+
+        <span class="kw">return</span> output  <span class="com"># vetor de 768 dimensões</span>
+
+<span class="com"># Uso</span>
+model = <span class="fn">EmbeddingModel</span>(vocab_size=<span class="num">50000</span>)
+tokens = <span class="fn">tokenize</span>(<span class="str">"O contrato vence em março"</span>)
+embedding = <span class="fn">model</span>(tokens)
+<span class="fn">print</span>(embedding.shape)  <span class="com"># torch.Size([768])</span></pre>
+
+  <h3>Conceitos que se conectam</h3>
+  <table>
+    <tr>
+      <th>Conceito de Redes Neurais</th>
+      <th>Aplicação em RAG</th>
+    </tr>
+    <tr>
+      <td><strong>Camadas Transformer</strong></td>
+      <td>Modelos de embedding (nomic-embed-text, BERT) usam Transformers para capturar contexto</td>
+    </tr>
+    <tr>
+      <td><strong>Pooling</strong></td>
+      <td>Combina vetores de tokens em um único vetor representando o chunk inteiro</td>
+    </tr>
+    <tr>
+      <td><strong>Similaridade de cosseno</strong></td>
+      <td>Métrica usada para comparar embeddings na busca vetorial</td>
+    </tr>
+    <tr>
+      <td><strong>Transfer learning</strong></td>
+      <td>Modelos de embedding são pré-treinados em grandes corpora e fine-tuned para domínios específicos</td>
+    </tr>
+  </table>
+
+  <div class="tip-box">
+    <strong>💡 No Módulo 7 (RAG):</strong> você vai ver como embeddings são usados na prática. O pipeline de RAG usa modelos de embedding (redes neurais) para transformar chunks em vetores, e busca vetorial (similaridade de cosseno) para encontrar chunks relevantes. Tudo que você aprendeu aqui é a base!
+  </div>
+</section>
+
+<!-- MÓDULO 9: QUIZ -->
+<section class="module" id="quiz">
+  <h2><span class="num">🎯</span> Quiz — teste seu conhecimento</h2>
+  <p class="subtitle">Clique em uma alternativa para ver se acertou.</p>
+
+  <div class="quiz-q" data-correct="1">
+    <div class="q-text">1. O que é um neurônio artificial?</div>
+    <div class="quiz-opt" data-idx="0">Uma cópia exata de um neurônio biológico</div>
+    <div class="quiz-opt" data-idx="1">Uma unidade que recebe inputs, multiplica por pesos, soma e aplica uma função de ativação</div>
+    <div class="quiz-opt" data-idx="2">Um algoritmo de clustering</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="2">
+    <div class="q-text">2. Por que precisamos de funções de ativação não-lineares?</div>
+    <div class="quiz-opt" data-idx="0">Para tornar a rede mais lenta</div>
+    <div class="quiz-opt" data-idx="1">Para reduzir o número de parâmetros</div>
+    <div class="quiz-opt" data-idx="2">Para permitir que a rede aprenda padrões complexos (sem não-linearidade, seria só regressão linear)</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="0">
+    <div class="q-text">3. O que é backpropagation?</div>
+    <div class="quiz-opt" data-idx="0">Algoritmo que calcula gradientes e ajusta pesos para minimizar o erro</div>
+    <div class="quiz-opt" data-idx="1">Técnica de data augmentation</div>
+    <div class="quiz-opt" data-idx="2">Função de ativação</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="1">
+    <div class="q-text">4. Qual função de ativação é mais comum em camadas ocultas?</div>
+    <div class="quiz-opt" data-idx="0">Sigmoid</div>
+    <div class="quiz-opt" data-idx="1">ReLU</div>
+    <div class="quiz-opt" data-idx="2">Softmax</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="2">
+    <div class="q-text">5. O que significa "deep" em Deep Learning?</div>
+    <div class="quiz-opt" data-idx="0">Que a rede usa dados profundos (complexos)</div>
+    <div class="quiz-opt" data-idx="1">Que a rede tem muitos neurônios por camada</div>
+    <div class="quiz-opt" data-idx="2">Que a rede tem muitas camadas ocultas</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="0">
+    <div class="q-text">6. Como embeddings se conectam com redes neurais?</div>
+    <div class="quiz-opt" data-idx="0">Embeddings são gerados por redes neurais treinadas que mapeiam texto para vetores</div>
+    <div class="quiz-opt" data-idx="1">Embeddings são usados apenas em ML clássico, não em redes neurais</div>
+    <div class="quiz-opt" data-idx="2">Embeddings são uma técnica de regularização</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="1">
+    <div class="q-text">7. O que é learning rate?</div>
+    <div class="quiz-opt" data-idx="0">Velocidade com que a rede faz forward pass</div>
+    <div class="quiz-opt" data-idx="1">Hiperparâmetro que controla o tamanho do ajuste dos pesos a cada iteração</div>
+    <div class="quiz-opt" data-idx="2">Número de camadas da rede</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="2">
+    <div class="q-text">8. Qual problema o ReLU ajuda a resolver?</div>
+    <div class="quiz-opt" data-idx="0">Overfitting</div>
+    <div class="quiz-opt" data-idx="1">Exploding gradient</div>
+    <div class="quiz-opt" data-idx="2">Vanishing gradient (em redes profundas)</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="0">
+    <div class="q-text">9. O que é forward pass?</div>
+    <div class="quiz-opt" data-idx="0">O fluxo de informação da entrada até a saída, gerando uma previsão</div>
+    <div class="quiz-opt" data-idx="1">O processo de ajustar os pesos</div>
+    <div class="quiz-opt" data-idx="2">A função de ativação</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="1">
+    <div class="q-text">10. Qual arquitetura é a base dos LLMs modernos (GPT, BERT)?</div>
+    <div class="quiz-opt" data-idx="0">CNN (Convolutional Neural Network)</div>
+    <div class="quiz-opt" data-idx="1">Transformer</div>
+    <div class="quiz-opt" data-idx="2">RNN (Recurrent Neural Network)</div>
+    <div class="quiz-feedback"></div>
+  </div>
+</section>
+
+<!-- PRÓXIMO MÓDULO -->
+<section class="module" id="next">
+  <h2><span class="num">→</span> O que vem a seguir?</h2>
+  <p class="subtitle">Agora que você entende redes neurais, vamos mergulhar em Processamento de Linguagem Natural (NLP).</p>
+
+  <div class="next-module">
+    <div class="nm-icon">💬</div>
+    <div class="nm-content">
+      <div class="nm-label">Próximo módulo</div>
+      <div class="nm-title">Módulo 3 · Processamento de Linguagem Natural (NLP)</div>
+      <div class="nm-desc">Como máquinas entendem texto — a base dos LLMs. Tokenização, Word2Vec, RNNs e a evolução até os Transformers.</div>
+    </div>
+  </div>
+
+  <h3>Conceitos que vamos construir aqui</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">🔤</div>
+      <h4>Tokenização</h4>
+      <p>Como texto vira números (BPE, WordPiece).</p>
+    </div>
+    <div class="card">
+      <div class="icon">📊</div>
+      <h4>Word Embeddings</h4>
+      <p>Word2Vec, GloVe — os primeiros embeddings.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔄</div>
+      <h4>RNNs e LSTMs</h4>
+      <p>Processando sequências de texto.</p>
+    </div>
+    <div class="card">
+      <div class="icon">⚡</div>
+      <h4>Transformers</h4>
+      <p>A arquitetura que mudou tudo (Attention is All You Need).</p>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 Conexão com RAG:</strong> tokenização é a primeira etapa de qualquer LLM. Os chunks que criamos em RAG precisam ser tokenizados antes de virarem embeddings. E os modelos de embedding (como nomic-embed-text) são baseados em Transformers — que veremos no próximo módulo!
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p><strong>Curso Completo de IA</strong> · Módulo 2: Redes Neurais · 2026</p>
+  <p style="margin-top:8px;">Fase 1: Fundamentos → Módulo 0: Introdução → Módulo 1: ML Clássico → Módulo 2: Redes Neurais → ... → Módulo 7: RAG</p>
+</footer>
+
+<script>
+// ===== NEURAL NETWORK VISUALIZATION =====
+function renderNN() {
+  const container = document.getElementById('nnViz');
+  const width = container.offsetWidth;
+  const height = container.offsetHeight;
+
+  const layers = [
+    { name: 'Input', neurons: 4, x: 15 },
+    { name: 'Hidden 1', neurons: 5, x: 40 },
+    { name: 'Hidden 2', neurons: 5, x: 65 },
+    { name: 'Output', neurons: 2, x: 90 }
+  ];
+
+  const neuronPositions = [];
+  let html = '';
+
+  // Labels das camadas
+  layers.forEach(layer => {
+    html += `<div class="nn-layer-label" style="left:${layer.x}%; transform:translateX(-50%);">${layer.name}</div>`;
+  });
+
+  // Neurônios
+  layers.forEach((layer, li) => {
+    const layerNeurons = [];
+    for (let i = 0; i < layer.neurons; i++) {
+      const y = 20 + (i + 1) * (60 / (layer.neurons + 1));
+      const id = `n${li}_${i}`;
+      layerNeurons.push({ id, x: layer.x, y });
+      html += `<div class="nn-neuron" id="${id}" style="left:${layer.x}%; top:${y}%;" onclick="activateNeuron('${id}', ${li})">${i+1}</div>`;
+    }
+    neuronPositions.push(layerNeurons);
+  });
+
+  // Conexões
+  for (let li = 0; li < layers.length - 1; li++) {
+    const currentLayer = neuronPositions[li];
+    const nextLayer = neuronPositions[li + 1];
+    currentLayer.forEach(from => {
+      nextLayer.forEach(to => {
+        const x1 = from.x;
+        const y1 = from.y;
+        const x2 = to.x;
+        const y2 = to.y;
+        const length = Math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2);
+        const angle = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+        html += `<div class="nn-connection" id="c${from.id}_${to.id}" style="left:${x1}%; top:${y1}%; width:${length}%; transform:rotate(${angle}deg);"></div>`;
+      });
+    });
+  }
+
+  container.innerHTML = html;
+}
+
+function activateNeuron(id, layerIdx) {
+  // Reset all
+  document.querySelectorAll('.nn-neuron').forEach(n => n.classList.remove('active'));
+  document.querySelectorAll('.nn-connection').forEach(c => c.classList.remove('active'));
+
+  // Activate clicked neuron
+  document.getElementById(id).classList.add('active');
+
+  // Activate connections to next layer
+  const nextLayerIdx = layerIdx + 1;
+  if (nextLayerIdx < 4) {
+    document.querySelectorAll(`[id^="c${id}_"]`).forEach(c => c.classList.add('active'));
+    // Activate neurons in next layer
+    const nextNeurons = document.querySelectorAll(`[id^="n${nextLayerIdx}_"]`);
+    nextNeurons.forEach(n => n.classList.add('active'));
+  }
+}
+
+renderNN();
+
+// ===== ACTIVATION FUNCTION VISUALIZATION =====
+function activationFunc(x, type) {
+  switch(type) {
+    case 'relu': return Math.max(0, x);
+    case 'sigmoid': return 1 / (1 + Math.exp(-x));
+    case 'tanh': return Math.tanh(x);
+    case 'leaky_relu': return x > 0 ? x : 0.1 * x;
+    default: return x;
+  }
+}
+
+function getFuncDesc(type) {
+  switch(type) {
+    case 'relu': return { name: 'ReLU', desc: 'f(x) = max(0, x). Retorna 0 para inputs negativos, mantém o valor para positivos. Simples e eficiente.' };
+    case 'sigmoid': return { name: 'Sigmoid', desc: 'f(x) = 1 / (1 + e^-x). Comprime output entre 0 e 1. Ideal para probabilidades.' };
+    case 'tanh': return { name: 'Tanh', desc: 'f(x) = (e^x - e^-x) / (e^x + e^-x). Comprime output entre -1 e 1. Centraliza os dados.' };
+    case 'leaky_relu': return { name: 'Leaky ReLU', desc: 'f(x) = x se x > 0, senão 0.1*x. Evita "neurônios mortos" do ReLU.' };
+    default: return { name: '', desc: '' };
+  }
+}
+
+function renderActivation() {
+  const funcType = document.getElementById('activationFunc').value;
+  const container = document.getElementById('activationViz');
+  const width = container.offsetWidth;
+  const height = container.offsetHeight;
+  const padding = { left: 50, right: 30, top: 30, bottom: 50 };
+
+  const xMin = -5, xMax = 5;
+  const yMin = -2, yMax = 2;
+
+  const scaleX = (x) => padding.left + ((x - xMin) / (xMax - xMin)) * (width - padding.left - padding.right);
+  const scaleY = (y) => height - padding.bottom - ((y - yMin) / (yMax - yMin)) * (height - padding.top - padding.bottom);
+
+  let html = '';
+
+  // Eixos
+  html += `<div class="activation-axis x"></div>`;
+  html += `<div class="activation-axis y"></div>`;
+  html += `<div class="activation-label" style="left:50%; bottom:10px; transform:translateX(-50%);">Input (x)</div>`;
+  html += `<div class="activation-label" style="left:10px; top:50%; transform:translateY(-50%) rotate(-90deg);">Output f(x)</div>`;
+
+  // Labels dos eixos
+  for (let i = -5; i <= 5; i++) {
+    const x = scaleX(i);
+    html += `<div class="activation-label" style="left:${x}px; bottom:20px; transform:translateX(-50%);">${i}</div>`;
+  }
+  for (let i = -2; i <= 2; i++) {
+    const y = scaleY(i);
+    html += `<div class="activation-label" style="left:15px; top:${y}px; transform:translateY(-50%);">${i}</div>`;
+  }
+
+  // Curva da função
+  const points = [];
+  for (let x = xMin; x <= xMax; x += 0.1) {
+    const y = activationFunc(x, funcType);
+    points.push({ x: scaleX(x), y: scaleY(y) });
+  }
+
+  for (let i = 0; i < points.length - 1; i++) {
+    const p1 = points[i];
+    const p2 = points[i + 1];
+    const length = Math.sqrt((p2.x - p1.x) ** 2 + (p2.y - p1.y) ** 2);
+    const angle = Math.atan2(p2.y - p1.y, p2.x - p1.x) * 180 / Math.PI;
+    html += `<div style="position:absolute; left:${p1.x}px; top:${p1.y}px; width:${length}px; height:2px; background:var(--accent-2); transform-origin:left center; transform:rotate(${angle}deg); box-shadow:0 0 8px var(--accent-2);"></div>`;
+  }
+
+  container.innerHTML = html;
+
+  // Atualiza descrição
+  const funcInfo = getFuncDesc(funcType);
+  document.getElementById('funcName').textContent = funcInfo.name;
+  document.getElementById('funcDesc').textContent = funcInfo.desc;
+}
+
+document.getElementById('activationFunc').addEventListener('change', renderActivation);
+renderActivation();
+
+// ===== BACKPROPAGATION SIMULATOR =====
+let w1 = 0.4, w2 = 0.6;
+const x1 = 0.5, x2 = 0.8, target = 0.9;
+
+function forward(w1, w2) {
+  const z = w1 * x1 + w2 * x2;
+  return 1 / (1 + Math.exp(-z)); // sigmoid
+}
+
+function computeLoss(output, target) {
+  return 0.5 * (output - target) ** 2;
+}
+
+function updateWeights(learningRate, epochs) {
+  w1 = 0.4; w2 = 0.6; // reset
+  for (let i = 0; i < epochs; i++) {
+    const output = forward(w1, w2);
+    const loss = computeLoss(output, target);
+
+    // Gradientes (simplificado)
+    const dLoss_dOutput = output - target;
+    const dOutput_dZ = output * (1 - output); // derivative of sigmoid
+    const dZ_dW1 = x1;
+    const dZ_dW2 = x2;
+
+    const dLoss_dW1 = dLoss_dOutput * dOutput_dZ * dZ_dW1;
+    const dLoss_dW2 = dLoss_dOutput * dOutput_dZ * dZ_dW2;
+
+    w1 -= learningRate * dLoss_dW1;
+    w2 -= learningRate * dLoss_dW2;
+  }
+  return { w1, w2, loss: computeLoss(forward(w1, w2), target) };
+}
+
+function renderBackprop() {
+  const lr = parseFloat(document.getElementById('learningRate').value);
+  const epochs = parseInt(document.getElementById('epoch').value);
+  document.getElementById('learningRateVal').textContent = lr.toFixed(3);
+  document.getElementById('epochVal').textContent = epochs;
+
+  const result = updateWeights(lr, epochs);
+  document.getElementById('w1Val').textContent = result.w1.toFixed(2);
+  document.getElementById('w2Val').textContent = result.w2.toFixed(2);
+  document.getElementById('lossVal').textContent = result.loss.toFixed(4);
+}
+
+document.getElementById('learningRate').addEventListener('input', renderBackprop);
+document.getElementById('epoch').addEventListener('input', renderBackprop);
+renderBackprop();
+
+// ===== QUIZ =====
+document.querySelectorAll('.quiz-q').forEach(q => {
+  const correct = parseInt(q.dataset.correct);
+  const feedback = q.querySelector('.quiz-feedback');
+  q.querySelectorAll('.quiz-opt').forEach(opt => {
+    opt.addEventListener('click', () => {
+      const idx = parseInt(opt.dataset.idx);
+      q.querySelectorAll('.quiz-opt').forEach(o => o.classList.remove('correct', 'wrong'));
+      if (idx === correct) {
+        opt.classList.add('correct');
+        feedback.textContent = '✅ Correto!';
+        feedback.style.color = 'var(--success)';
+      } else {
+        opt.classList.add('wrong');
+        q.querySelector(`[data-idx="${correct}"]`).classList.add('correct');
+        feedback.textContent = '❌ Não foi dessa vez. A resposta correta está destacada.';
+        feedback.style.color = 'var(--error)';
+      }
+      feedback.style.display = 'block';
+    });
+  });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modelos Multimodais — Módulo 9 | Curso Completo de IA</title>
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --bg-2: #111827;
+    --bg-3: #1a2235;
+    --border: #2a3550;
+    --text: #e4e9f2;
+    --text-dim: #8b95a8;
+    --accent: #7c5cff;
+    --accent-2: #00d4ff;
+    --success: #10b981;
+    --warn: #f59e0b;
+    --error: #ef4444;
+    --code-bg: #0d1424;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: rgba(10, 14, 26, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100; padding: 14px 24px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  nav .logo { font-weight: 700; font-size: 18px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  nav .menu { display: flex; gap: 8px; flex-wrap: wrap; }
+  nav .menu a {
+    color: var(--text-dim); text-decoration: none; font-size: 13px;
+    padding: 6px 12px; border-radius: 6px; transition: all 0.2s;
+  }
+  nav .menu a:hover { color: var(--text); background: var(--bg-3); }
+  nav .menu .current { color: var(--accent-2); background: var(--bg-3); }
+
+  header.hero {
+    padding: 120px 24px 60px;
+    text-align: center;
+    background: radial-gradient(ellipse at top, rgba(124, 92, 255, 0.15), transparent 60%);
+    border-bottom: 1px solid var(--border);
+  }
+  header.hero .tag {
+    display: inline-block; padding: 4px 12px; background: var(--bg-3);
+    border: 1px solid var(--border); border-radius: 20px;
+    font-size: 12px; color: var(--accent-2); margin-bottom: 20px;
+  }
+  header.hero .breadcrumb {
+    font-size: 13px; color: var(--text-dim); margin-bottom: 16px;
+  }
+  header.hero .breadcrumb span { color: var(--accent); }
+  header.hero h1 {
+    font-size: clamp(32px, 5vw, 56px); font-weight: 800;
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 50%, var(--accent-2) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    margin-bottom: 16px; letter-spacing: -1px;
+  }
+  header.hero p { color: var(--text-dim); font-size: 18px; max-width: 700px; margin: 0 auto 24px; }
+  header.hero .chips { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  header.hero .chip {
+    padding: 6px 14px; background: var(--bg-2); border: 1px solid var(--border);
+    border-radius: 20px; font-size: 13px; color: var(--text-dim);
+  }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 40px 24px; }
+  section.module {
+    margin-bottom: 60px; padding: 32px;
+    background: var(--bg-2); border: 1px solid var(--border);
+    border-radius: 16px;
+  }
+  section.module h2 {
+    font-size: 28px; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  section.module h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    border-radius: 8px; font-size: 16px; font-weight: 700; color: #fff;
+  }
+  section.module .subtitle { color: var(--text-dim); margin-bottom: 24px; font-size: 15px; }
+  section.module h3 { font-size: 20px; margin: 28px 0 12px; color: var(--accent-2); }
+  section.module p { margin-bottom: 14px; color: var(--text); }
+  section.module ul { margin: 10px 0 14px 24px; }
+  section.module li { margin-bottom: 6px; color: var(--text); }
+  section.module strong { color: var(--accent-2); }
+
+  .concept-box {
+    background: linear-gradient(135deg, rgba(124, 92, 255, 0.12), rgba(0, 212, 255, 0.08));
+    border: 1px solid var(--accent);
+    border-radius: 14px;
+    padding: 22px 26px;
+    margin: 20px 0 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .concept-box::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  }
+  .concept-box .concept-label {
+    display: inline-block;
+    font-size: 11px; font-weight: 700; letter-spacing: 1px;
+    color: var(--accent-2); text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .concept-box .analogy {
+    font-size: 17px; font-weight: 600; color: var(--text);
+    margin-bottom: 10px; line-height: 1.4;
+  }
+  .concept-box .analogy .emoji { font-size: 22px; margin-right: 8px; }
+  .concept-box .explanation {
+    font-size: 14px; color: var(--text-dim); line-height: 1.6;
+  }
+
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 20px 0; }
+  .card {
+    background: var(--bg-3); border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px; transition: all 0.2s;
+  }
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .card .icon { font-size: 28px; margin-bottom: 8px; }
+  .card h4 { font-size: 16px; margin-bottom: 6px; color: var(--text); }
+  .card p { font-size: 14px; color: var(--text-dim); margin: 0; }
+
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
+  @media (max-width: 700px) { .compare { grid-template-columns: 1fr; } }
+  .compare-box {
+    padding: 16px; border-radius: 10px; border: 1px solid var(--border);
+  }
+  .compare-box.bad { background: rgba(239, 68, 68, 0.08); border-color: rgba(239, 68, 68, 0.3); }
+  .compare-box.good { background: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.3); }
+  .compare-box.neutral { background: rgba(124, 92, 255, 0.08); border-color: rgba(124, 92, 255, 0.3); }
+  .compare-box h5 { margin-bottom: 8px; font-size: 14px; }
+  .compare-box.bad h5 { color: var(--error); }
+  .compare-box.good h5 { color: var(--success); }
+  .compare-box.neutral h5 { color: var(--accent); }
+
+  pre {
+    background: var(--code-bg); border: 1px solid var(--border);
+    border-radius: 10px; padding: 18px; overflow-x: auto;
+    font-family: 'Monaco', 'Consolas', monospace; font-size: 13px;
+    margin: 14px 0; line-height: 1.6;
+  }
+  code { font-family: 'Monaco', 'Consolas', monospace; }
+  .kw { color: #c792ea; }
+  .str { color: #c3e88d; }
+  .num { color: #f78c6c; }
+  .com { color: #546e7a; font-style: italic; }
+  .fn { color: #82aaff; }
+  .var { color: #ffcb6b; }
+
+  table {
+    width: 100%; border-collapse: collapse; margin: 14px 0;
+    background: var(--bg-3); border-radius: 10px; overflow: hidden;
+  }
+  th, td { padding: 12px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px; }
+  th { background: var(--bg); color: var(--accent-2); font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+
+  .tip-box {
+    background: rgba(124, 92, 255, 0.08); border-left: 3px solid var(--accent);
+    padding: 14px 18px; border-radius: 8px; margin: 16px 0;
+    font-size: 14px;
+  }
+  .tip-box.warn { background: rgba(245, 158, 11, 0.08); border-left-color: var(--warn); }
+  .tip-box strong { color: var(--accent); }
+  .tip-box.warn strong { color: var(--warn); }
+
+  .simulator {
+    background: var(--bg-3); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px; margin: 20px 0;
+  }
+  .simulator h4 { margin-bottom: 14px; color: var(--accent-2); }
+  .slider-row { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; flex-wrap: wrap; }
+  .slider-row label { min-width: 140px; font-size: 14px; }
+  .slider-row input[type="range"] { flex: 1; accent-color: var(--accent); min-width: 150px; }
+  .slider-row select, .slider-row input[type="text"] {
+    flex: 1; padding: 10px; background: var(--bg); border: 1px solid var(--border);
+    border-radius: 6px; color: var(--text); font-size: 14px;
+  }
+  .slider-row .value {
+    min-width: 80px; text-align: right; font-family: monospace;
+    background: var(--bg); padding: 4px 10px; border-radius: 6px;
+    color: var(--accent-2); font-weight: 600;
+  }
+
+  /* IMAGE PATCHES VIZ */
+  .image-grid {
+    display: grid;
+    gap: 2px;
+    margin: 14px auto;
+    max-width: 400px;
+    background: var(--bg);
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .patch {
+    aspect-ratio: 1;
+    border-radius: 4px;
+    transition: all 0.3s;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.8);
+  }
+  .patch:hover {
+    transform: scale(1.1);
+    z-index: 10;
+    box-shadow: 0 0 12px var(--accent-2);
+  }
+  .patch.active {
+    box-shadow: 0 0 16px var(--accent-2);
+    border: 2px solid var(--accent-2);
+  }
+
+  /* ATTENTION HEATMAP */
+  .attention-heatmap {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    margin: 20px auto;
+    background: var(--bg);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    padding: 10px;
+  }
+  .heatmap-layer {
+    display: grid;
+    gap: 1px;
+  }
+  .heatmap-cell {
+    aspect-ratio: 1;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .heatmap-cell:hover {
+    transform: scale(1.05);
+    z-index: 10;
+  }
+
+  /* MODALITY CARDS */
+  .modality-card {
+    background: var(--bg-3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 14px;
+    transition: all 0.2s;
+  }
+  .modality-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .modality-card .mod-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .modality-card .mod-icon {
+    font-size: 32px;
+  }
+  .modality-card .mod-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .modality-card .mod-desc {
+    font-size: 14px;
+    color: var(--text-dim);
+    margin-bottom: 10px;
+  }
+
+  /* OCR COMPARISON */
+  .ocr-comparison {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 14px 0;
+  }
+  @media (max-width: 700px) { .ocr-comparison { grid-template-columns: 1fr; } }
+  .ocr-box {
+    background: var(--bg-3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .ocr-box .ocr-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .ocr-box.classic .ocr-label { color: var(--warn); }
+  .ocr-box.llm .ocr-label { color: var(--success); }
+  .ocr-box .ocr-content {
+    font-family: 'Monaco', monospace;
+    font-size: 12px;
+    color: var(--text);
+    background: var(--bg-2);
+    padding: 12px;
+    border-radius: 6px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+  }
+  .ocr-box .ocr-content .error {
+    color: var(--error);
+    text-decoration: line-through;
+  }
+  .ocr-box .ocr-content .correct {
+    color: var(--success);
+  }
+
+  .quiz-q {
+    background: var(--bg-3); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px; margin-bottom: 16px;
+  }
+  .quiz-q .q-text { font-weight: 600; margin-bottom: 12px; font-size: 15px; }
+  .quiz-opt {
+    display: block; padding: 10px 14px; margin-bottom: 6px;
+    background: var(--bg-2); border: 1px solid var(--border);
+    border-radius: 8px; cursor: pointer; transition: all 0.2s;
+    font-size: 14px;
+  }
+  .quiz-opt:hover { border-color: var(--accent); }
+  .quiz-opt.correct { background: rgba(16, 185, 129, 0.15); border-color: var(--success); color: var(--success); }
+  .quiz-opt.wrong { background: rgba(239, 68, 68, 0.15); border-color: var(--error); color: var(--error); }
+  .quiz-feedback { margin-top: 10px; font-size: 13px; color: var(--text-dim); display: none; }
+
+  .next-module {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(0, 212, 255, 0.08));
+    border: 1px solid var(--success);
+    border-radius: 14px;
+    padding: 22px 26px;
+    margin: 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .next-module .nm-icon { font-size: 48px; }
+  .next-module .nm-content { flex: 1; min-width: 240px; }
+  .next-module .nm-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 1px;
+    color: var(--success); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .next-module .nm-title {
+    font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 4px;
+  }
+  .next-module .nm-desc { font-size: 14px; color: var(--text-dim); }
+
+  footer {
+    text-align: center; padding: 40px 24px;
+    border-top: 1px solid var(--border); color: var(--text-dim);
+    font-size: 13px;
+  }
+  footer strong { color: var(--accent-2); }
+
+  html { scroll-behavior: smooth; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><span style="display:inline-flex; align-items:center; gap:8px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00d4ff" /><stop offset="100%" stop-color="#7c5cff" /></linearGradient></defs><path d="M12 2L2 7l10 5 10-5-10-5z" /><path d="M2 17l10 5 10-5" /><path d="M2 12l10 5 10-5" /></svg>IA do Zero</span></div>
+  <div class="menu">
+    <a href="#">Módulo 0-7</a>
+    <a href="#">Módulo 8 · Agents</a>
+    <a href="#" class="current">Módulo 9 · Multimodal</a>
+    <a href="#">Módulo 10 · Fine-Tuning</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="breadcrumb">Curso Completo de IA · <span>Fase 3: Aplicações</span> · Módulo 9 de 12</div>
+  <div class="tag">Módulo 9 · Guia Interativo · 2026</div>
+  <h1>Modelos Multimodais</h1>
+  <p>LLMs que enxergam, ouvem e falam. Vision-Language Models, OCR inteligente com LLMs, speech-to-text e RAG multimodal. Como integrar imagem, áudio e texto em um único sistema.</p>
+  <div class="chips">
+    <span class="chip">🖼️ Vision Models</span>
+    <span class="chip">🔤 OCR com LLM</span>
+    <span class="chip">🎙️ Speech</span>
+    <span class="chip">🔍 RAG Multimodal</span>
+    <span class="chip">🎨 GPT-4o / Claude 3</span>
+  </div>
+</header>
+
+<main>
+
+<!-- MÓDULO 1: O QUE SÃO MULTIMODAIS -->
+<section class="module" id="m1">
+  <h2><span class="num">1</span> O que são Modelos Multimodais?</h2>
+  <p class="subtitle">Modelos que entendem múltiplos tipos de dados — não apenas texto.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">🧠</span>Um modelo multimodal é como um <strong>humano que lê, vê e ouve ao mesmo tempo</strong>. Ele pode olhar uma foto de uma nota fiscal, ler o texto dela, e responder perguntas sobre os valores — tudo em uma única conversa.</div>
+    <div class="explanation">
+      Modelos de linguagem tradicionais (GPT-3, Llama) só entendem texto. Modelos multimodais (GPT-4o, Claude 3, Gemini) aceitam texto + imagem + áudio + vídeo como entrada, e podem gerar texto + imagem + áudio como saída. É a convergência de todas as modalidades em um único modelo.
+    </div>
+  </div>
+
+  <h3>As modalidades</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">📝</div>
+      <h4>Texto</h4>
+      <p>A modalidade original dos LLMs. Entrada e saída de texto.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🖼️</div>
+      <h4>Imagem</h4>
+      <p>Fotos, diagramas, gráficos, documentos escaneados, telas.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎙️</div>
+      <h4>Áudio</h4>
+      <p>Voz, música, sons ambientais. Speech-to-text e text-to-speech.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎬</div>
+      <h4>Vídeo</h4>
+      <p>Sequências de frames com áudio. Análise temporal.</p>
+    </div>
+  </div>
+
+  <h3>Modelos multimodais populares em 2026</h3>
+  <table>
+    <tr>
+      <th>Modelo</th>
+      <th>Entrada</th>
+      <th>Saída</th>
+      <th>Destaque</th>
+    </tr>
+    <tr>
+      <td><strong>GPT-4o</strong></td>
+      <td>Texto + Imagem + Áudio</td>
+      <td>Texto + Imagem + Áudio</td>
+      <td>Nativo multimodal, baixa latência</td>
+    </tr>
+    <tr>
+      <td><strong>Claude 3.5 Sonnet</strong></td>
+      <td>Texto + Imagem</td>
+      <td>Texto</td>
+      <td>Visão de alta qualidade, 200K context</td>
+    </tr>
+    <tr>
+      <td><strong>Gemini 1.5 Pro</strong></td>
+      <td>Texto + Imagem + Áudio + Vídeo</td>
+      <td>Texto</td>
+      <td>1M tokens de contexto, vídeo nativo</td>
+    </tr>
+    <tr>
+      <td><strong>LLaVA</strong></td>
+      <td>Texto + Imagem</td>
+      <td>Texto</td>
+      <td>Open-source, roda local</td>
+    </tr>
+    <tr>
+      <td><strong>Qwen2-VL</strong></td>
+      <td>Texto + Imagem + Vídeo</td>
+      <td>Texto</td>
+      <td>Open-source, multilíngue</td>
+    </tr>
+  </table>
+
+  <div class="tip-box">
+    <strong>💡 Por que importa para RAG:</strong> muitos documentos são imagens escaneadas (NFs, contratos, ofícios). Modelos multimodais podem ler essas imagens diretamente, sem precisar de OCR separado. Isso simplifica muito o pipeline de RAG.
+  </div>
+</section>
+
+<!-- MÓDULO 2: COMO IMAGENS VIRAM TOKENS -->
+<section class="module" id="m2">
+  <h2><span class="num">2</span> Como imagens viram tokens</h2>
+  <p class="subtitle">Vision Transformers (ViT): dividindo imagens em "palavras visuais".</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">🧩</span>Uma imagem é como um <strong>quebra-cabeça</strong>. O Vision Transformer divide a imagem em pequenos quadrados (patches), trata cada quadrado como se fosse uma "palavra", e usa a mesma arquitetura Transformer para processar tudo junto com o texto.</div>
+    <div class="explanation">
+      Assim como tokenizamos texto em palavras/subpalavras, tokenizamos imagens em patches (geralmente 16x16 pixels). Cada patch vira um vetor. Esses vetores são processados junto com os tokens de texto pelo mesmo Transformer. É assim que o modelo "enxerga" e "lê" ao mesmo tempo.
+    </div>
+  </div>
+
+  <h3>🎮 Simulador: Image → Patches → Tokens</h3>
+  <div class="simulator">
+    <h4>Veja como uma imagem é dividida em patches</h4>
+    <div class="slider-row">
+      <label>Tamanho do patch:</label>
+      <select id="patchSize" onchange="renderPatches()">
+        <option value="16">16x16 pixels (padrão ViT)</option>
+        <option value="14">14x14 pixels</option>
+        <option value="8">8x8 pixels (mais granular)</option>
+      </select>
+    </div>
+    <div class="image-grid" id="imageGrid">
+      <!-- Patches renderizados via JS -->
+    </div>
+    <div style="margin-top:14px; padding:12px; background:var(--bg); border-radius:8px; font-size:13px;">
+      <strong>Patches gerados:</strong> <span id="patchCount" style="color:var(--accent-2);">0</span><br>
+      <strong>Tokens totais:</strong> <span id="tokenCount" style="color:var(--accent-2);">0</span> (patches + [CLS] token)
+    </div>
+    <p style="font-size:12px; color:var(--text-dim); margin-top:10px;">
+      <strong>Interpretação:</strong> cada quadrado colorido é um patch que vira um token. Quanto menor o patch, mais tokens (mais detalhe, mais custo). O token [CLS] no início representa a imagem inteira.
+    </p>
+  </div>
+
+  <h3>O pipeline Vision Transformer</h3>
+  <pre><span class="com"># Pipeline simplificado de um Vision Transformer</span>
+
+<span class="com"># 1. Imagem de entrada: 224x224 pixels, 3 canais (RGB)</span>
+image = load_image(<span class="str">"nota_fiscal.jpg"</span>)  <span class="com"># shape: (224, 224, 3)</span>
+
+<span class="com"># 2. Divide em patches de 16x16</span>
+patches = image.<span class="fn">reshape</span>(<span class="num">14</span>, <span class="num">16</span>, <span class="num">14</span>, <span class="num">16</span>, <span class="num">3</span>)  <span class="com"># 14x14 = 196 patches</span>
+patches = patches.<span class="fn">reshape</span>(<span class="num">196</span>, <span class="num">16</span>*<span class="num">16</span>*<span class="num">3</span>)  <span class="com"># cada patch: 768 números</span>
+
+<span class="com"># 3. Projeção linear: cada patch vira um vetor de 768 dimensões</span>
+patch_embeddings = <span class="fn">Linear</span>(<span class="num">768</span>, <span class="num">768</span>)(patches)
+
+<span class="com"># 4. Adiciona [CLS] token (representa a imagem inteira)</span>
+cls_token = <span class="fn">Parameter</span>(randn(<span class="num">1</span>, <span class="num">768</span>))
+embeddings = <span class="fn">concat</span>([cls_token, patch_embeddings])  <span class="com"># 197 tokens</span>
+
+<span class="com"># 5. Adiciona positional encoding (ordem dos patches importa)</span>
+embeddings = embeddings + positional_encoding
+
+<span class="com"># 6. Passa pelo Transformer (self-attention entre patches)</span>
+features = <span class="fn">TransformerEncoder</span>(embeddings)
+
+<span class="com"># 7. Combina com texto (se for modelo multimodal)</span>
+text_tokens = <span class="fn">tokenize</span>(<span class="str">"Qual o valor total?"</span>)
+combined = <span class="fn">concat</span>([features, text_tokens])
+output = <span class="fn">TransformerDecoder</span>(combined)
+
+<span class="com"># 8. Gera resposta</span>
+answer = <span class="fn">decode</span>(output)
+<span class="com"># → "O valor total da nota fiscal é R$ 48.500,00"</span></pre>
+
+  <h3>Por que patches e não pixels individuais?</h3>
+  <div class="compare">
+    <div class="compare-box bad">
+      <h5>❌ Pixel por pixel</h5>
+      <p style="font-size:13px;">Imagem 224x224 = <strong>50.176 tokens</strong></p>
+      <p style="font-size:13px;">Inviável computacionalmente.</p>
+      <p style="font-size:12px; color:var(--error); margin-top:8px;">Muito custo, pouco ganho.</p>
+    </div>
+    <div class="compare-box good">
+      <h5>✅ Patches 16x16</h5>
+      <p style="font-size:13px;">Imagem 224x224 = <strong>196 tokens</strong></p>
+      <p style="font-size:13px;">Cada patch captura um "conceito visual".</p>
+      <p style="font-size:12px; color:var(--success); margin-top:8px;">Equilíbrio ideal entre detalhe e eficiência.</p>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 No RAG multimodal:</strong> quando você envia uma imagem de NF ao Claude 3 ou GPT-4o, internamente ela é dividida em ~1000 patches. Cada patch vira um token. Por isso imagens "custam" tokens no context window!
+  </div>
+</section>
+
+<!-- MÓDULO 3: OCR INTELIGENTE -->
+<section class="module" id="m3">
+  <h2><span class="num">3</span> OCR inteligente com LLMs</h2>
+  <p class="subtitle">Esqueça o OCR clássico — LLMs multimodais leem documentos diretamente.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">📖</span>OCR clássico é como <strong>reconhecer letras uma por uma</strong>. LLM multimodal é como <strong>um humano lendo o documento</strong> — ele entende o layout, as tabelas, o contexto, e responde perguntas sobre o conteúdo.</div>
+    <div class="explanation">
+      OCR tradicional (Tesseract, ABBYY) converte imagem em texto caractere por caractere. Funciona bem para texto limpo, mas falha em tabelas complexas, layouts mistos, manuscritos. LLMs multimodais "enxergam" a imagem inteira e entendem o contexto — muito mais robusto.
+    </div>
+  </div>
+
+  <h3>🎮 Comparação: OCR clássico vs LLM multimodal</h3>
+  <p style="font-size:13px; color:var(--text-dim); margin-bottom:14px;">Veja como cada abordagem extrai informação de uma nota fiscal escaneada.</p>
+
+  <div class="ocr-comparison">
+    <div class="ocr-box classic">
+      <div class="ocr-label">🔤 OCR Clássico (Tesseract)</div>
+      <div class="ocr-content">NF n° 12345
+Fornecedor: Tech Ltda
+CNPJ: <span class="error">00.00O/O001-O0</span>
+Data: 03/06/2025
+Valor: R$ 48.5OO,O0
+Itens:
+- swltches gerenciáveis (x4)
+- access points Wi-Fl 6 (x8)
+<span class="error">Total geral: R$ 48.5OO</span></div>
+      <p style="font-size:12px; color:var(--error); margin-top:10px;">❌ Erros em O/0, S/5, valores numéricos. Sem compreensão do layout.</p>
+    </div>
+    <div class="ocr-box llm">
+      <div class="ocr-label">🧠 LLM Multimodal (Claude 3)</div>
+      <div class="ocr-content"><span class="correct">Esta é uma Nota Fiscal Eletrônica (NF-e) número 12345, emitida em 03/06/2025 pelo fornecedor Tech Ltda (CNPJ: 00.000/0001-00).
+
+Valor total: R$ 48.500,00
+
+Itens relacionados:
+• 4 switches gerenciáveis
+• 8 access points Wi-Fi 6
+
+O documento contém timbre do almoxarifado indicando recebimento em 05/06/2025.</span></div>
+      <p style="font-size:12px; color:var(--success); margin-top:10px;">✅ Sem erros, entende contexto, layout e informações implícitas.</p>
+    </div>
+  </div>
+
+  <h3>Exemplo: extraindo dados de NF com Claude 3</h3>
+  <pre><span class="kw">import</span> anthropic
+<span class="kw">import</span> base64
+
+client = anthropic.<span class="fn">Anthropic</span>()
+
+<span class="com"># Carrega imagem da NF</span>
+<span class="kw">with</span> <span class="fn">open</span>(<span class="str">"nf_12345.jpg"</span>, <span class="str">"rb"</span>) <span class="kw">as</span> f:
+    image_data = base64.<span class="fn">standard_b64encode</span>(f.<span class="fn">read</span>()).<span class="fn">decode</span>(<span class="str">"utf-8"</span>)
+
+<span class="com"># Chama Claude 3 com imagem</span>
+response = client.messages.<span class="fn">create</span>(
+    model=<span class="str">"claude-3-5-sonnet-20251022"</span>,
+    max_tokens=<span class="num">1024</span>,
+    messages=[{
+        <span class="str">"role"</span>: <span class="str">"user"</span>,
+        <span class="str">"content"</span>: [
+            {
+                <span class="str">"type"</span>: <span class="str">"image"</span>,
+                <span class="str">"source"</span>: {
+                    <span class="str">"type"</span>: <span class="str">"base64"</span>,
+                    <span class="str">"media_type"</span>: <span class="str">"image/jpeg"</span>,
+                    <span class="str">"data"</span>: image_data
+                }
+            },
+            {
+                <span class="str">"type"</span>: <span class="str">"text"</span>,
+                <span class="str">"text"</span>: <span class="str">"""Extraia os seguintes dados desta nota fiscal em JSON:
+- numero_nf
+- fornecedor
+- cnpj
+- data_emissao
+- valor_total
+- itens (lista com descrição e quantidade)
+
+Responda APENAS com o JSON, sem explicação."""</span>
+            }
+        ]
+    }]
+)
+
+<span class="com"># Resultado</span>
+<span class="fn">print</span>(response.content[<span class="num">0</span>].text)
+<span class="com"># {</span>
+<span class="com">#   "numero_nf": "12345",</span>
+<span class="com">#   "fornecedor": "Tech Ltda",</span>
+<span class="com">#   "cnpj": "00.000/0001-00",</span>
+<span class="com">#   "data_emissao": "2025-06-03",</span>
+<span class="com">#   "valor_total": 48500.00,</span>
+<span class="com">#   "itens": [</span>
+<span class="com">#     {"descricao": "Switch gerenciável", "quantidade": 4},</span>
+<span class="com">#     {"descricao": "Access point Wi-Fi 6", "quantidade": 8}</span>
+<span class="com">#   ]</span>
+<span class="com"># }</span></pre>
+
+  <h3>Quando usar cada abordagem</h3>
+  <table>
+    <tr>
+      <th>Situação</th>
+      <th>Recomendação</th>
+      <th>Por quê?</th>
+    </tr>
+    <tr>
+      <td>Texto limpo, digitado, alto volume</td>
+      <td>🔤 OCR clássico (Tesseract)</td>
+      <td>Rápido, barato, bom o suficiente</td>
+    </tr>
+    <tr>
+      <td>Tabelas complexas, layouts mistos</td>
+      <td>🧠 LLM multimodal</td>
+      <td>Entende estrutura, não só texto</td>
+    </tr>
+    <tr>
+      <td>Manuscritos, formulários</td>
+      <td>🧠 LLM multimodal</td>
+      <td>OCR clássico falha muito</td>
+    </tr>
+    <tr>
+      <td>Precisa responder perguntas sobre o doc</td>
+      <td>🧠 LLM multimodal</td>
+      <td>OCR só extrai texto, não responde</td>
+    </tr>
+    <tr>
+      <td>10.000 documentos/dia, orçamento limitado</td>
+      <td>🔤 OCR + LLM só nos casos difíceis</td>
+      <td>Híbrido: OCR barato + LLM quando necessário</td>
+    </tr>
+  </table>
+
+  <div class="tip-box warn">
+    <strong>⚠️ Custo:</strong> imagens consomem muitos tokens. Uma imagem de NF pode custar ~1000 tokens no Claude 3. Para alto volume, considere OCR clássico + LLM apenas para validação ou casos complexos.
+  </div>
+</section>
+
+<!-- MÓDULO 4: ATTENTION EM IMAGENS -->
+<section class="module" id="m4">
+  <h2><span class="num">4</span> Attention em imagens — o que o modelo "olha"</h2>
+  <p class="subtitle">Visualizando quais regiões da imagem o modelo considera importantes.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">👁️</span>Assim como self-attention em texto mostra quais palavras o modelo considera importantes, em imagens podemos visualizar <strong>quais regiões da imagem</strong> o modelo "olha" ao responder uma pergunta. É como ver o foco de atenção do modelo.</div>
+  </div>
+
+  <h3>🎮 Simulador: Heatmap de atenção</h3>
+  <p style="font-size:13px; color:var(--text-dim); margin-bottom:14px;">Passe o mouse sobre as células para ver o peso de atenção. Cores mais quentes = mais atenção.</p>
+
+  <div class="simulator">
+    <h4>Pergunta: "Qual o valor total da nota fiscal?"</h4>
+    <div class="slider-row">
+      <label>Camada de atenção:</label>
+      <select id="attentionLayer" onchange="renderHeatmap()">
+        <option value="early">Camadas iniciais (detalhes locais)</option>
+        <option value="mid" selected>Camadas médias (estruturas)</option>
+        <option value="late">Camadas finais (conceitos globais)</option>
+      </select>
+    </div>
+    <div class="attention-heatmap" id="heatmapViz">
+      <!-- Heatmap renderizado via JS -->
+    </div>
+    <div style="margin-top:14px; padding:12px; background:var(--bg); border-radius:8px; font-size:13px;">
+      <strong>Região de maior atenção:</strong> <span id="hotspot" style="color:var(--accent-2);">campo "Valor Total"</span><br>
+      <strong>Interpretação:</strong> <span id="interpretation">O modelo foca no campo onde está o valor, ignorando cabeçalhos e rodapés.</span>
+    </div>
+  </div>
+
+  <h3>Por que isso importa?</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">🔍</div>
+      <h4>Debug de erros</h4>
+      <p>Se o modelo errou, o heatmap mostra onde ele "olhou". Talvez tenha focado no lugar errado.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📊</div>
+      <h4>Confiança</h4>
+      <p>Ver o modelo focando no campo certo aumenta confiança na resposta.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎯</div>
+      <h4>Otimização</h4>
+      <p>Se o modelo sempre ignora uma região, talvez possamos cortar essa parte da imagem.</p>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 Diferença das camadas:</strong> camadas iniciais focam em bordas e texturas. Camadas médias em estruturas (linhas de tabela, campos). Camadas finais em conceitos semânticos (o campo "Valor Total" especificamente).
+  </div>
+</section>
+
+<!-- MÓDULO 5: ÁUDIO E FALA -->
+<section class="module" id="m5">
+  <h2><span class="num">5</span> Áudio e Fala</h2>
+  <p class="subtitle">Speech-to-text, text-to-speech e modelos de voz nativos.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">🎙️</span>Áudio é como <strong>uma onda sonora transformada em "palavras sonoras"</strong>. Modelos de áudio dividem o som em janelas de tempo, extraem características (frequência, intensidade) e tratam cada janela como um token.</div>
+  </div>
+
+  <h3>As 3 tarefas principais</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">🎙️</div>
+      <h4>Speech-to-Text (STT)</h4>
+      <p>Transcrever áudio em texto. Ex: Whisper, Google Speech-to-Text.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔊</div>
+      <h4>Text-to-Speech (TTS)</h4>
+      <p>Gerar fala a partir de texto. Ex: ElevenLabs, OpenAI TTS.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎤</div>
+      <h4>Voz nativa em LLMs</h4>
+      <p>GPT-4o conversando em tempo real, entendendo tom e emoção.</p>
+    </div>
+  </div>
+
+  <h3>Whisper — o padrão open-source</h3>
+  <pre><span class="kw">import</span> whisper
+
+<span class="com"># Carrega modelo (tiny, base, small, medium, large)</span>
+model = whisper.<span class="fn">load_model</span>(<span class="str">"medium"</span>)  <span class="com"># bom equilíbrio</span>
+
+<span class="com"># Transcreve áudio</span>
+result = model.<span class="fn">transcribe</span>(<span class="str">"reuniao_2025-06-20.mp3"</span>)
+
+<span class="fn">print</span>(result[<span class="str">"text"</span>])
+<span class="com"># "Bom dia, equipe. Vamos discutir os tickets de suporte da última semana..."</span>
+
+<span class="com"># Com timestamps</span>
+<span class="kw">for</span> segment <span class="kw">in</span> result[<span class="str">"segments"</span>]:
+    <span class="fn">print</span>(<span class="str">f"[{segment['start']:.1f}s - {segment['end']:.1f}s] {segment['text']}"</span>)
+<span class="com"># [0.0s - 4.5s] Bom dia, equipe.</span>
+<span class="com"># [4.5s - 9.2s] Vamos discutir os tickets de suporte...</span></pre>
+
+  <h3>Casos de uso na Nimbus Cloud</h3>
+  <table>
+    <tr>
+      <th>Caso de uso</th>
+      <th>Modalidade</th>
+      <th>Ferramenta</th>
+    </tr>
+    <tr>
+      <td>Transcrever reuniões de equipe</td>
+      <td>🎙️ Áudio → Texto</td>
+      <td>Whisper</td>
+    </tr>
+    <tr>
+      <td>Atendimento por voz</td>
+      <td>🎤 Voz nativa</td>
+      <td>GPT-4o voice</td>
+    </tr>
+    <tr>
+      <td>Narrar respostas do RAG</td>
+      <td>🔊 Texto → Áudio</td>
+      <td>ElevenLabs</td>
+    </tr>
+    <tr>
+      <td>Indexar podcasts internos</td>
+      <td>🎙️ Áudio → Texto → RAG</td>
+      <td>Whisper + ChromaDB</td>
+    </tr>
+  </table>
+
+  <div class="tip-box">
+    <strong>💡 RAG com áudio:</strong> transcreva reuniões/podcasts com Whisper, indexe no Vector DB junto com documentos. Agora seu RAG pode responder perguntas sobre o que foi dito em reuniões!
+  </div>
+</section>
+
+<!-- MÓDULO 6: RAG MULTIMODAL -->
+<section class="module" id="m6">
+  <h2><span class="num">6</span> RAG Multimodal</h2>
+  <p class="subtitle">Indexar não só texto, mas imagens, tabelas e diagramas.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Analogia</div>
+    <div class="analogy"><span class="emoji">📚</span>RAG multimodal é como ter uma <strong>biblioteca que organiza livros, fotos, vídeos e áudios juntos</strong>. Você pergunta algo e o sistema busca no formato certo — seja um parágrafo de contrato, uma tabela de NF ou um diagrama técnico.</div>
+  </div>
+
+  <h3>Abordagens de RAG multimodal</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">🖼️</div>
+      <h4>Imagens como tokens</h4>
+      <p>Envia a imagem direto ao LLM multimodal. Simples, mas caro em tokens.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔤</div>
+      <h4>Imagem → Texto → RAG</h4>
+      <p>Usa LLM para descrever a imagem em texto, indexa o texto. Mais barato.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔢</div>
+      <h4>Embeddings multimodais</h4>
+      <p>Modelos como CLIP geram vetores de imagem e texto no mesmo espaço.</p>
+    </div>
+  </div>
+
+  <h3>Exemplo: RAG com imagens de NFs</h3>
+  <pre><span class="kw">from</span> PIL <span class="kw">import</span> Image
+<span class="kw">import</span> chromadb
+<span class="kw">import</span> ollama
+
+<span class="com"># 1. Extrai descrição textual da imagem com LLM multimodal</span>
+<span class="kw">def</span> <span class="fn">describe_image</span>(image_path):
+    <span class="kw">with</span> <span class="fn">open</span>(image_path, <span class="str">"rb"</span>) <span class="kw">as</span> f:
+        image_data = f.<span class="fn">read</span>()
+    
+    response = ollama.<span class="fn">chat</span>(
+        model=<span class="str">"llava:13b"</span>,  <span class="com"># LLM multimodal local</span>
+        messages=[{
+            <span class="str">"role"</span>: <span class="str">"user"</span>,
+            <span class="str">"content"</span>: <span class="str">"Descreva em detalhes o conteúdo deste documento. Inclua todos os números, datas, valores e nomes mencionados."</span>,
+            <span class="str">"images"</span>: [image_data]
+        }]
+    )
+    <span class="kw">return</span> response[<span class="str">"message"</span>][<span class="str">"content"</span>]
+
+<span class="com"># 2. Indexa a descrição no Vector DB</span>
+db = chromadb.<span class="fn">Client</span>()
+collection = db.<span class="fn">get_or_create_collection</span>(<span class="str">"nimbus_multimodal"</span>)
+
+<span class="kw">for</span> nf_image <span class="kw">in</span> <span class="fn">list_nf_images</span>():
+    description = <span class="fn">describe_image</span>(nf_image)
+    embedding = ollama.<span class="fn">embed</span>(
+        model=<span class="str">"nomic-embed-text"</span>,
+        input=description
+    )
+    collection.<span class="fn">add</span>(
+        ids=[nf_image],
+        embeddings=[embedding[<span class="str">"embeddings"</span>][<span class="num">0</span>]],
+        documents=[description],
+        metadatas=[{<span class="str">"type"</span>: <span class="str">"nota_fiscal"</span>, <span class="str">"image_path"</span>: nf_image}]
+    )
+
+<span class="com"># 3. Consulta multimodal</span>
+question = <span class="str">"Quais notas fiscais de equipamentos de rede chegaram em junho?"</span>
+results = collection.<span class="fn">query</span>(
+    query_embeddings=[ollama.<span class="fn">embed</span>(<span class="str">"nomic-embed-text"</span>, question)[<span class="str">"embeddings"</span>][<span class="num">0</span>]],
+    n_results=<span class="num">3</span>
+)
+
+<span class="com"># 4. Retorna imagens + descrições</span>
+<span class="kw">for</span> result <span class="kw">in</span> results[<span class="str">"metadatas"</span>][<span class="num">0</span>]:
+    <span class="fn">print</span>(<span class="str">f"Imagem: {result['image_path']}"</span>)
+    <span class="fn">print</span>(<span class="str">f"Descrição: {result['document']}"</span>)</pre>
+
+  <h3>CLIP — embeddings multimodais unificados</h3>
+  <pre><span class="kw">import</span> clip
+<span class="kw">import</span> torch
+<span class="kw">from</span> PIL <span class="kw">import</span> Image
+
+<span class="com"># Carrega modelo CLIP (OpenAI)</span>
+model, preprocess = clip.<span class="fn">load</span>(<span class="str">"ViT-B/32"</span>)
+
+<span class="com"># Imagem e texto no MESMO espaço vetorial!</span>
+image = preprocess(Image.<span class="fn">open</span>(<span class="str">"nf_12345.jpg"</span>)).<span class="fn">unsqueeze</span>(<span class="num">0</span>)
+text = clip.<span class="fn">tokenize</span>([<span class="str">"nota fiscal de equipamentos de rede"</span>])
+
+<span class="kw">with</span> torch.<span class="fn">no_grad</span>():
+    image_features = model.<span class="fn">encode_image</span>(image)
+    text_features = model.<span class="fn">encode_text</span>(text)
+
+<span class="com"># Similaridade direta entre imagem e texto!</span>
+similarity = torch.nn.functional.<span class="fn">cosine_similarity</span>(
+    image_features, text_features
+)
+<span class="fn">print</span>(<span class="str">f"Similaridade: {similarity.item():.3f}"</span>)  <span class="com"># 0.28</span>
+
+<span class="com"># Busca: "quais imagens são sobre notas fiscais?"</span>
+<span class="com"># CLIP compara o texto com todas as imagens diretamente!</span></pre>
+
+  <div class="tip-box">
+    <strong>💡 Vantagem do CLIP:</strong> você pode buscar imagens por descrição textual, sem precisar descrever cada imagem antes. O modelo entende que "nota fiscal" e a imagem de uma NF estão relacionados.
+  </div>
+</section>
+
+<!-- MÓDULO 7: FERRAMENTAS PRÁTICAS -->
+<section class="module" id="m7">
+  <h2><span class="num">7</span> Ferramentas e APIs práticas</h2>
+  <p class="subtitle">Como usar modelos multimodais no dia a dia.</p>
+
+  <h3>APIs comerciais</h3>
+  <table>
+    <tr>
+      <th>API</th>
+      <th>Modalidades</th>
+      <th>Preço</th>
+      <th>Uso ideal</th>
+    </tr>
+    <tr>
+      <td><strong>OpenAI GPT-4o</strong></td>
+      <td>Texto + Imagem + Áudio</td>
+      <td>$$$</td>
+      <td>Máxima qualidade, voz nativa</td>
+    </tr>
+    <tr>
+      <td><strong>Anthropic Claude 3.5</strong></td>
+      <td>Texto + Imagem</td>
+      <td>$$</td>
+      <td>Visão de alta qualidade, documentos</td>
+    </tr>
+    <tr>
+      <td><strong>Google Gemini 1.5</strong></td>
+      <td>Texto + Imagem + Áudio + Vídeo</td>
+      <td>$$</td>
+      <td>Vídeo longo, 1M tokens</td>
+    </tr>
+    <tr>
+      <td><strong>ElevenLabs</strong></td>
+      <td>Texto → Áudio</td>
+      <td>$$</td>
+      <td>Voz ultra-realista</td>
+    </tr>
+  </table>
+
+  <h3>Modelos locais (open-source)</h3>
+  <table>
+    <tr>
+      <th>Modelo</th>
+      <th>Modalidades</th>
+      <th>Tamanho</th>
+      <th>Como rodar</th>
+    </tr>
+    <tr>
+      <td><strong>LLaVA 13B</strong></td>
+      <td>Texto + Imagem</td>
+      <td>~8 GB</td>
+      <td>Ollama: <code>ollama run llava:13b</code></td>
+    </tr>
+    <tr>
+      <td><strong>Qwen2-VL 7B</strong></td>
+      <td>Texto + Imagem + Vídeo</td>
+      <td>~5 GB</td>
+      <td>Ollama: <code>ollama run qwen2-vl</code></td>
+    </tr>
+    <tr>
+      <td><strong>Whisper Medium</strong></td>
+      <td>Áudio → Texto</td>
+      <td>~1.5 GB</td>
+      <td>Python: <code>whisper.load_model("medium")</code></td>
+    </tr>
+    <tr>
+      <td><strong>Piper TTS</strong></td>
+      <td>Texto → Áudio</td>
+      <td>~75 MB</td>
+      <td>Local, rápido, várias vozes</td>
+    </tr>
+  </table>
+
+  <h3>Exemplo completo: assistente multimodal local</h3>
+  <pre><span class="kw">import</span> ollama
+<span class="kw">import</span> whisper
+<span class="kw">from</span> PIL <span class="kw">import</span> Image
+
+<span class="com"># 1. Transcreve áudio de pergunta</span>
+whisper_model = whisper.<span class="fn">load_model</span>(<span class="str">"medium"</span>)
+audio_result = whisper_model.<span class="fn">transcribe</span>(<span class="str">"pergunta.mp3"</span>)
+question = audio_result[<span class="str">"text"</span>]
+<span class="fn">print</span>(<span class="str">f"Pergunta: {question}"</span>)
+
+<span class="com"># 2. Carrega imagem relevante</span>
+image = Image.<span class="fn">open</span>(<span class="str">"documento.jpg"</span>)
+
+<span class="com"># 3. Chama LLM multimodal com imagem + pergunta</span>
+<span class="kw">with</span> <span class="fn">open</span>(<span class="str">"documento.jpg"</span>, <span class="str">"rb"</span>) <span class="kw">as</span> f:
+    image_data = f.<span class="fn">read</span>()
+
+response = ollama.<span class="fn">chat</span>(
+    model=<span class="str">"llava:13b"</span>,
+    messages=[{
+        <span class="str">"role"</span>: <span class="str">"user"</span>,
+        <span class="str">"content"</span>: question,
+        <span class="str">"images"</span>: [image_data]
+    }]
+)
+
+answer = response[<span class="str">"message"</span>][<span class="str">"content"</span>]
+<span class="fn">print</span>(<span class="str">f"Resposta: {answer}"</span>)
+
+<span class="com"># 4. Opcional: narra a resposta em áudio</span>
+<span class="com"># (usando Piper TTS ou similar)</span></pre>
+
+  <div class="tip-box">
+    <strong>💡 Stack multimodal local:</strong> Ollama (LLaVA para visão) + Whisper (áudio) + Piper (TTS) + ChromaDB (vetores). Tudo roda no seu hardware, sem enviar dados para a nuvem.
+  </div>
+</section>
+
+<!-- MÓDULO 8: CONEXÃO COM RAG -->
+<section class="module" id="m8">
+  <h2><span class="num">8</span> Conexão com RAG e próximos passos</h2>
+  <p class="subtitle">Como multimodal expande o RAG — e o que vem depois.</p>
+
+  <div class="concept-box">
+    <div class="concept-label">💡 Conexão</div>
+    <div class="analogy"><span class="emoji">🔗</span>RAG multimodal permite indexar e buscar não só texto, mas imagens, tabelas, diagramas e até transcrições de áudio. É a evolução natural do RAG tradicional — especialmente útil para documentos escaneados como NFs, contratos e ofícios.</div>
+  </div>
+
+  <h3>Evolução do RAG</h3>
+  <table>
+    <tr>
+      <th>Estágio</th>
+      <th>Capacidade</th>
+      <th>Exemplo</th>
+    </tr>
+    <tr>
+      <td><strong>RAG básico</strong></td>
+      <td>Busca em texto</td>
+      <td>Chunks de PDFs textuais</td>
+    </tr>
+    <tr>
+      <td><strong>RAG com OCR</strong></td>
+      <td>Busca em documentos escaneados</td>
+      <td>Tesseract + Vector DB</td>
+    </tr>
+    <tr>
+      <td><strong>RAG multimodal</strong></td>
+      <td>Busca em imagens, tabelas, diagramas</td>
+      <td>CLIP embeddings + Vector DB</td>
+    </tr>
+    <tr>
+      <td><strong>RAG + Agent</strong></td>
+      <td>Decide quando e como buscar</td>
+      <td>Agentic RAG com múltiplas ferramentas</td>
+    </tr>
+  </table>
+
+  <h3>Casos de uso na Nimbus Cloud</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">📄</div>
+      <h4>Indexar NFs escaneadas</h4>
+      <p>LLM multimodal extrai dados, Vector DB indexa. Busca por "NF de junho" encontra a imagem.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📊</div>
+      <h4>Buscar em tabelas</h4>
+      <p>Diagramas e tabelas de relatórios técnicos indexados como imagens + descrição textual.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎙️</div>
+      <h4>Transcrever reuniões</h4>
+      <p>Whisper transcreve, Vector DB indexa. Busca por "decisão sobre timeout" acha o trecho.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎨</div>
+      <h4>Diagramas técnicos</h4>
+      <p>Arquiteturas de rede, fluxogramas — buscáveis por descrição semântica.</p>
+    </div>
+  </div>
+
+  <h3>Desafios do RAG multimodal</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">💰</div>
+      <h4>Custo de tokens</h4>
+      <p>Imagens consomem muitos tokens. Para alto volume, use OCR + LLM híbrido.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🐌</div>
+      <h4>Latência</h4>
+      <p>Processar imagens é mais lento que texto. Cache resultados quando possível.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎯</div>
+      <h4>Precisão</h4>
+      <p>LLMs multimodais podem "alucinar" detalhes visuais. Valide com OCR quando crítico.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔒</div>
+      <h4>Privacidade</h4>
+      <p>APIs comerciais enviam imagens para a nuvem. Use modelos locais para dados sensíveis.</p>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 Recomendação:</strong> comece com RAG textual (Módulo 7). Quando encontrar casos onde documentos são imagens escaneadas ou tabelas complexas, adicione multimodal de forma incremental. Não tente fazer tudo multimodal desde o início.
+  </div>
+</section>
+
+<!-- MÓDULO 9: QUIZ -->
+<section class="module" id="quiz">
+  <h2><span class="num">🎯</span> Quiz — teste seu conhecimento</h2>
+  <p class="subtitle">Clique em uma alternativa para ver se acertou.</p>
+
+  <div class="quiz-q" data-correct="1">
+    <div class="q-text">1. O que é um modelo multimodal?</div>
+    <div class="quiz-opt" data-idx="0">Um modelo que roda em múltiplos dispositivos</div>
+    <div class="quiz-opt" data-idx="1">Um modelo que entende múltiplos tipos de dados (texto, imagem, áudio)</div>
+    <div class="quiz-opt" data-idx="2">Um modelo que usa múltiplas GPUs</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="2">
+    <div class="q-text">2. Como Vision Transformers processam imagens?</div>
+    <div class="quiz-opt" data-idx="0">Pixel por pixel</div>
+    <div class="quiz-opt" data-idx="1">Como um único vetor</div>
+    <div class="quiz-opt" data-idx="2">Dividindo em patches (ex: 16x16 pixels) que viram tokens</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="0">
+    <div class="q-text">3. Qual a vantagem de LLM multimodal sobre OCR clássico?</div>
+    <div class="quiz-opt" data-idx="0">Entende contexto, layout e responde perguntas sobre o documento</div>
+    <div class="quiz-opt" data-idx="1">É mais rápido</div>
+    <div class="quiz-opt" data-idx="2">É mais barato</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="1">
+    <div class="q-text">4. O que é CLIP?</div>
+    <div class="quiz-opt" data-idx="0">Um modelo de OCR</div>
+    <div class="quiz-opt" data-idx="1">Um modelo que gera embeddings de imagem e texto no mesmo espaço vetorial</div>
+    <div class="quiz-opt" data-idx="2">Um modelo de text-to-speech</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="2">
+    <div class="q-text">5. Qual ferramenta open-source é padrão para speech-to-text?</div>
+    <div class="quiz-opt" data-idx="0">Tesseract</div>
+    <div class="quiz-opt" data-idx="1">GPT-4o</div>
+    <div class="quiz-opt" data-idx="2">Whisper</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="0">
+    <div class="q-text">6. Por que imagens "custam" tokens em LLMs multimodais?</div>
+    <div class="quiz-opt" data-idx="0">Porque são divididas em patches, cada um virando um token</div>
+    <div class="quiz-opt" data-idx="1">Porque são comprimidas em texto</div>
+    <div class="quiz-opt" data-idx="2">Porque usam mais memória RAM</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="1">
+    <div class="q-text">7. Qual a melhor abordagem para RAG com NFs escaneadas?</div>
+    <div class="quiz-opt" data-idx="0">OCR clássico + Vector DB</div>
+    <div class="quiz-opt" data-idx="1">LLM multimodal para extrair dados + Vector DB para indexar descrições</div>
+    <div class="quiz-opt" data-idx="2">Enviar todas as imagens ao LLM a cada pergunta</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="2">
+    <div class="q-text">8. O que heatmap de atenção em imagens mostra?</div>
+    <div class="quiz-opt" data-idx="0">A qualidade da imagem</div>
+    <div class="quiz-opt" data-idx="1">O tamanho dos patches</div>
+    <div class="quiz-opt" data-idx="2">Quais regiões da imagem o modelo considerou importantes ao responder</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="0">
+    <div class="q-text">9. Qual modelo open-source roda local com visão + texto?</div>
+    <div class="quiz-opt" data-idx="0">LLaVA</div>
+    <div class="quiz-opt" data-idx="1">GPT-4o</div>
+    <div class="quiz-opt" data-idx="2">Whisper</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="quiz-q" data-correct="1">
+    <div class="q-text">10. Como indexar reuniões de áudio no RAG?</div>
+    <div class="quiz-opt" data-idx="0">Enviar áudio direto ao Vector DB</div>
+    <div class="quiz-opt" data-idx="1">Transcrever com Whisper, indexar texto no Vector DB</div>
+    <div class="quiz-opt" data-idx="2">Ignorar áudio, só indexar atas escritas</div>
+    <div class="quiz-feedback"></div>
+  </div>
+</section>
+
+<!-- PRÓXIMO MÓDULO -->
+<section class="module" id="next">
+  <h2><span class="num">→</span> O que vem a seguir?</h2>
+  <p class="subtitle">Agora que você entende modelos multimodais, vamos aprender a adaptá-los ao seu domínio.</p>
+
+  <div class="next-module">
+    <div class="nm-icon">🎯</div>
+    <div class="nm-content">
+      <div class="nm-label">Próximo módulo</div>
+      <div class="nm-title">Módulo 10 · Fine-Tuning e Treinamento Próprio</div>
+      <div class="nm-desc">Quando RAG não basta — adaptar o modelo ao seu domínio. LoRA, QLoRA, datasets de treinamento, avaliação de modelos fine-tuned. O combo RAG + Fine-tuning.</div>
+    </div>
+  </div>
+
+  <h3>Conceitos que vamos construir aqui</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">🎯</div>
+      <h4>Quando fine-tuning</h4>
+      <p>RAG vs Fine-tuning: quando usar cada um.</p>
+    </div>
+    <div class="card">
+      <div class="icon">⚡</div>
+      <h4>LoRA / QLoRA</h4>
+      <p>Fine-tuning eficiente: ajusta só 1% dos parâmetros.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📊</div>
+      <h4>Datasets</h4>
+      <p>Como preparar dados de treinamento de qualidade.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔬</div>
+      <h4>Avaliação</h4>
+      <p>Métricas para saber se o fine-tuning funcionou.</p>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 Conexão final:</strong> RAG + Fine-tuning é o combo poderoso. O modelo entende seu domínio (fine-tuning) e tem acesso a documentos atualizados (RAG). No próximo módulo, você vai aprender a treinar seu próprio modelo especializado!
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p><strong>Curso Completo de IA</strong> · Módulo 9: Modelos Multimodais · 2026</p>
+  <p style="margin-top:8px;">Fase 3: Aplicações → Módulo 8: Agents → Módulo 9: Multimodal → Módulo 10: Fine-Tuning</p>
+</footer>
+
+<script>
+// ===== IMAGE PATCHES SIMULATOR =====
+function renderPatches() {
+  const patchSize = parseInt(document.getElementById('patchSize').value);
+  const gridSize = 224 / patchSize;
+  const container = document.getElementById('imageGrid');
+  
+  container.style.gridTemplateColumns = `repeat(${gridSize}, 1fr)`;
+  
+  let html = '';
+  const colors = [
+    '#7c5cff', '#00d4ff', '#10b981', '#f59e0b', '#ef4444', '#ec4899',
+    '#8b5cf6', '#06b6d4', '#14b8a6', '#f97316'
+  ];
+  
+  for (let i = 0; i < gridSize * gridSize; i++) {
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    const opacity = 0.3 + Math.random() * 0.5;
+    html += `<div class="patch" style="background:${color}; opacity:${opacity};" title="Patch ${i+1}">${i+1}</div>`;
+  }
+  
+  container.innerHTML = html;
+  
+  const patchCount = gridSize * gridSize;
+  document.getElementById('patchCount').textContent = patchCount;
+  document.getElementById('tokenCount').textContent = patchCount + 1; // +1 para [CLS]
+}
+
+renderPatches();
+
+// ===== ATTENTION HEATMAP =====
+function renderHeatmap() {
+  const layer = document.getElementById('attentionLayer').value;
+  const container = document.getElementById('heatmapViz');
+  const gridSize = 14;
+  
+  let html = `<div class="heatmap-layer" style="grid-template-columns: repeat(${gridSize}, 1fr);">`;
+  
+  // Simula diferentes padrões de atenção por camada
+  let attentionWeights = [];
+  for (let i = 0; i < gridSize * gridSize; i++) {
+    let weight;
+    if (layer === 'early') {
+      // Camadas iniciais: atenção distribuída (bordas, texturas)
+      weight = Math.random() * 0.4 + 0.1;
+    } else if (layer === 'mid') {
+      // Camadas médias: atenção em estruturas (linhas de tabela)
+      const row = Math.floor(i / gridSize);
+      const col = i % gridSize;
+      if (row === 5 || row === 9) {
+        weight = 0.7 + Math.random() * 0.3; // linhas da tabela
+      } else {
+        weight = Math.random() * 0.3 + 0.1;
+      }
+    } else {
+      // Camadas finais: atenção em conceitos específicos (campo "Valor Total")
+      const row = Math.floor(i / gridSize);
+      const col = i % gridSize;
+      if (row >= 8 && row <= 10 && col >= 6 && col <= 12) {
+        weight = 0.8 + Math.random() * 0.2; // campo "Valor Total"
+      } else {
+        weight = Math.random() * 0.2 + 0.05;
+      }
+    }
+    attentionWeights.push(weight);
+    
+    // Cor: azul (baixo) → vermelho (alto)
+    const r = Math.round(weight * 255);
+    const g = Math.round((1 - weight) * 100);
+    const b = Math.round((1 - weight) * 255);
+    const color = `rgb(${r}, ${g}, ${b})`;
+    
+    html += `<div class="heatmap-cell" style="background:${color};" title="Peso: ${weight.toFixed(2)}"></div>`;
+  }
+  
+  html += `</div>`;
+  container.innerHTML = html;
+  
+  // Atualiza interpretação
+  const hotspot = document.getElementById('hotspot');
+  const interpretation = document.getElementById('interpretation');
+  
+  if (layer === 'early') {
+    hotspot.textContent = 'bordas e texturas';
+    interpretation.textContent = 'O modelo está detectando características visuais básicas: bordas, linhas, contrastes.';
+  } else if (layer === 'mid') {
+    hotspot.textContent = 'linhas da tabela';
+    interpretation.textContent = 'O modelo identificou a estrutura da tabela, focando nas linhas que separam os campos.';
+  } else {
+    hotspot.textContent = 'campo "Valor Total"';
+    interpretation.textContent = 'O modelo foca no campo específico onde está o valor, ignorando cabeçalhos e rodapés. É aqui que ele "lê" o número.';
+  }
+}
+
+renderHeatmap();
+
+// ===== QUIZ =====
+document.querySelectorAll('.quiz-q').forEach(q => {
+  const correct = parseInt(q.dataset.correct);
+  const feedback = q.querySelector('.quiz-feedback');
+  q.querySelectorAll('.quiz-opt').forEach(opt => {
+    opt.addEventListener('click', () => {
+      const idx = parseInt(opt.dataset.idx);
+      q.querySelectorAll('.quiz-opt').forEach(o => o.classList.remove('correct', 'wrong'));
+      if (idx === correct) {
+        opt.classList.add('correct');
+        feedback.textContent = '✅ Correto!';
+        feedback.style.color = 'var(--success)';
+      } else {
+        opt.classList.add('wrong');
+        q.querySelector(`[data-idx="${correct}"]`).classList.add('correct');
+        feedback.textContent = '❌ Não foi dessa vez. A resposta correta está destacada.';
+        feedback.style.color = 'var(--error)';
+      }
+      feedback.style.display = 'block';
+    });
+  });
+});
+</script>
+
+</body>
+</html>
